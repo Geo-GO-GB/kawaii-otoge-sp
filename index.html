@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>HOMEMADE RHYTHM GAME - スマホ版試作 v1</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版試作 v2</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body {
@@ -59,7 +59,7 @@
 
   <div id="gate">
     <div class="logo"><div class="t1"><b class="h">H</b>OMEMADE <b class="r">R</b>HYTHM <b class="g">G</b>AME<span class="badge">HRG!</span></div></div>
-    <div class="sub">5KEY POP RHYTHM ・ スマホ版 試作 v1</div>
+    <div class="sub">5KEY POP RHYTHM ・ スマホ版 試作 v2</div>
     <div class="settings">
       <label><span>リードタイム</span><input id="lead" type="range" min="1200" max="3200" step="100" value="2100"><output id="leadV">2100ms</output></label>
       <label><span>遠近の強さ</span><input id="persp" type="range" min="1.1" max="2.6" step="0.1" value="1.7"><output id="perspV">1.7</output></label>
@@ -198,9 +198,9 @@ window.addEventListener("resize", resize); resize();
 
 const LANE_COL = ["#ffffff","#2fd65a","#ff4545","#2fd65a","#ffffff"];
 function laneGeom(p){ // p:0=奥 1=判定ライン
-  const cx = W / 2, farY = H * 0.16, judgeY = H * 0.86;
+  const cx = W / 2, farY = H * 0.13, judgeY = H * 0.79;
   const y = farY + (judgeY - farY) * Math.pow(p, S.persp);
-  const halfFar = Math.min(W * 0.13, 190), halfNear = Math.min(W * 0.36, 560);
+  const halfNear = Math.min(W * 0.295, 470), halfFar = halfNear / 5;
   const half = halfFar + (halfNear - halfFar) * Math.pow(p, S.persp);
   return { y, x0: cx - half, x1: cx + half, laneW: (half * 2) / 5 };
 }
@@ -230,12 +230,12 @@ function draw(now){
   // レーン台形
   const gFar = laneGeom(0), gNear = laneGeom(1);
   ctx.beginPath();
-  ctx.moveTo(gFar.x0, gFar.y); ctx.lineTo(gFar.x1, gFar.y); ctx.lineTo(gNear.x1, gNear.y + H*0.07); ctx.lineTo(gNear.x0, gNear.y + H*0.07); ctx.closePath();
+  ctx.moveTo(gFar.x0, gFar.y); ctx.lineTo(gFar.x1, gFar.y); ctx.lineTo(gNear.x1, gNear.y + H*0.055); ctx.lineTo(gNear.x0, gNear.y + H*0.055); ctx.closePath();
   ctx.fillStyle = "rgba(30,30,60,.9)"; ctx.fill();
   for (let i = 0; i <= 5; i++) {
     const fx = gFar.x0 + gFar.laneW * i, nx = gNear.x0 + gNear.laneW * i;
     ctx.strokeStyle = "rgba(190,190,215,.55)"; ctx.lineWidth = i === 0 || i === 5 ? 3 : 1.5;
-    ctx.beginPath(); ctx.moveTo(fx, gFar.y); ctx.lineTo(nx, gNear.y + H*0.07); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(fx, gFar.y); ctx.lineTo(nx, gNear.y + H*0.055); ctx.stroke();
   }
   for (const t of [0.25, 0.5, 0.75]) {
     const g = laneGeom(t); ctx.strokeStyle = "rgba(140,140,180,.3)"; ctx.lineWidth = 1.5;
@@ -246,7 +246,7 @@ function draw(now){
   for (let i = 0; i < 5; i++) {
     const x = gNear.x0 + gNear.laneW * i;
     ctx.strokeStyle = LANE_COL[i]; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(x + 4, gNear.y + 12, gNear.laneW - 8, H * 0.075, 9); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(x + 4, gNear.y + 10, gNear.laneW - 8, H * 0.06, 9); ctx.stroke();
     if (lanePress[i] && performance.now() - lanePress[i] < 130) {
       ctx.fillStyle = "rgba(255,255,255,.28)"; ctx.fill();
     }
