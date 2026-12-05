@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>HOMEMADE RHYTHM GAME - スマホ版 試作・縦 v1</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    width:100%; height:100%; overflow:hidden; background:#0b0b22; position:fixed; inset:0;
+    touch-action:none; overscroll-behavior:none;
+    -webkit-user-select:none; user-select:none;
+    -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    color:#fff;
+  }
+  #wrap { position:absolute; inset:0; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  /* ---------- gate ---------- */
+  #gate { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    background:radial-gradient(circle at 50% 35%, #2a2a6e 0%, #0b0b22 70%); z-index:20; padding:10px; }
+  .logo { background:#fff; color:#222; border-radius:14px; padding:10px 26px 12px; transform:rotate(-1.5deg);
+    box-shadow:6px 6px 0 #37b6ff, 12px 12px 0 #ff5da2; text-align:center; }
+  .logo .t1 { font-weight:900; font-size:clamp(20px,4.5vw,40px); letter-spacing:1px; }
+  .logo .t1 b.h{color:#e33} .logo .t1 b.r{color:#1a9e4b} .logo .t1 b.g{color:#2266dd}
+  .logo .badge { display:inline-block; background:#ffcf3f; border:2px solid #222; border-radius:10px; padding:0 8px;
+    font-weight:900; transform:rotate(6deg); margin-left:8px; font-size:.62em; vertical-align:middle; }
+  .sub { background:#111; border-radius:8px; padding:3px 14px; font-size:clamp(11px,1.8vw,15px); letter-spacing:3px; }
+  #startBtn { margin-top:6px; background:#ff5da2; color:#fff; border:3px solid #fff; border-radius:999px;
+    font-size:clamp(17px,3vw,24px); font-weight:900; padding:12px 44px; box-shadow:0 5px 0 #b23368; }
+  #startBtn:active { transform:translateY(3px); box-shadow:0 2px 0 #b23368; }
+  .settings { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); border-radius:12px;
+    padding:10px 16px; font-size:clamp(11px,1.7vw,14px); display:flex; flex-direction:column; gap:7px; min-width:min(480px,86vw); }
+  .settings label { display:flex; align-items:center; gap:10px; }
+  .settings label span { width:8.5em; }
+  .settings output { width:4.5em; text-align:right; font-variant-numeric:tabular-nums; }
+  .settings input[type=range] { flex:1; accent-color:#ff5da2; }
+  .note { font-size:clamp(10px,1.6vw,13px); opacity:.85; text-align:center; line-height:1.7; }
+  .credit { position:absolute; right:12px; bottom:8px; font-size:12px; opacity:.9; }
+  /* ---------- HUD overlays ---------- */
+  #rotate { position:absolute; inset:0; background:rgba(5,5,20,.92); z-index:40; display:none;
+    flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:20px; }
+  #rotate .big { font-size:26px; font-weight:900; }
+  #rotate .phone { font-size:52px; animation:rot 1.6s ease-in-out infinite; }
+  @keyframes rot { 0%,25%{transform:rotate(0)} 60%,100%{transform:rotate(90deg)} }
+  #result { position:absolute; inset:0; background:rgba(5,5,20,.9); z-index:30; display:none;
+    flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; }
+  #result .big { font-size:clamp(22px,4vw,34px); font-weight:900; }
+  #result table { font-size:clamp(13px,2.2vw,18px); border-spacing:10px 3px; }
+  #retryBtn { background:#ff5da2; color:#fff; border:3px solid #fff; border-radius:999px; font-weight:900;
+    font-size:17px; padding:10px 34px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+
+  <div id="gate">
+    <div class="logo"><div class="t1"><b class="h">H</b>OMEMADE <b class="r">R</b>HYTHM <b class="g">G</b>AME<span class="badge">HRG!</span></div></div>
+    <div class="sub">5KEY POP RHYTHM ・ スマホ版 試作・縦 v1</div>
+    <div class="settings">
+      <label><span>リードタイム</span><input id="lead" type="range" min="1200" max="3200" step="100" value="2100"><output id="leadV">2100ms</output></label>
+      <label style="display:none"><span>遠近の強さ</span><input id="persp" type="range" min="1.1" max="2.6" step="0.1" value="1.7"><output id="perspV">1.7</output></label>
+      <label><span>判定オフセット</span><input id="offs" type="range" min="-100" max="100" step="5" value="0"><output id="offsV">0ms</output></label>
+    </div>
+    <button id="startBtn">▶ タップでスタート</button>
+    <div class="note">縦持ち・両親指想定。同時押しは最大2つまで（近場ペアのみ）。<br>デモ曲（シンセ生成）で、平面レーン／タッチ判定の感触を見る試作です。</div>
+    <div class="credit">© 2026 じょじお</div>
+  </div>
+
+  <div id="rotate">
+    <div class="phone">📱</div>
+    <div class="big">縦にしてね！</div>
+    <div>この試作は縦持ち専用です。<br>縦にすると自動で再開します。</div>
+  </div>
+
+  <div id="result">
+    <div class="big" id="resTitle">RESULT</div>
+    <table>
+      <tr><td>SCORE</td><td id="rScore">0</td></tr>
+      <tr><td>MAX COMBO</td><td id="rCombo">0</td></tr>
+      <tr><td>PERFECT / GREAT / GOOD</td><td id="rJudge">0 / 0 / 0</td></tr>
+      <tr><td>MISS / 空POOR</td><td id="rMiss">0 / 0</td></tr>
+    </table>
+    <button id="retryBtn">もう一度</button>
+    <div class="credit">© 2026 じょじお</div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= 誤操作抑制セット ================= */
+document.addEventListener("gesturestart", e => e.preventDefault());
+document.addEventListener("gesturechange", e => e.preventDefault());
+document.addEventListener("gestureend", e => e.preventDefault());
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("dblclick", e => e.preventDefault());
+document.addEventListener("touchmove", e => e.preventDefault(), { passive:false });
+document.addEventListener("touchstart", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive:false });
+
+/* ================= 設定 ================= */
+const S = { lead:2100, persp:1.7, offs:0 };
+const bind = (id, out, key, fmt) => {
+  const el = document.getElementById(id), o = document.getElementById(out);
+  el.addEventListener("input", () => { S[key] = parseFloat(el.value); o.textContent = fmt(S[key]); });
+};
+bind("lead","leadV","lead", v => v + "ms");
+bind("persp","perspV","persp", v => v.toFixed(1));
+bind("offs","offsV","offs", v => v + "ms");
+
+/* ================= 曲・譜面（デモ生成：最大2同時／ペアは左右に分ける） ================= */
+const BPM = 132, BEAT = 60 / BPM, STEP = BEAT / 4, BARS = 26;
+const side = l => l < 2 ? 0 : (l === 2 ? 1 : 2); // 0左 1中 2右
+const MOTIF = [2,1,2,3, 2,4,3,2, 2,1,2,3, 4,3,2,1];
+const notes = []; // {t, lane, hit, judged}
+(function buildChart(){
+  for (let bar = 0; bar < BARS; bar++) {
+    for (let s = 0; s < 16; s++) {
+      const stepIdx = bar * 16 + s, t = stepIdx * STEP;
+      if (bar < 2) continue;                    // 2小節イントロ
+      if (bar >= BARS - 1 && s > 7) continue;    // 終端は空ける
+      if (s % 2 === 0) {                        // 8分メロディ
+        const lane = MOTIF[(stepIdx >> 1) % 16];
+        notes.push({ t, lane, hit:false, judged:false });
+        if (s === 0 || s === 8) {               // 小節頭などに同時ペア（左右に分ける）
+          const PP = {0:[2,3],1:[3,2],2:[0,4],3:[1,2],4:[2,1]}[lane]; const partner = PP[bar % PP.length];
+          if (partner !== lane) notes.push({ t, lane:partner, hit:false, judged:false });
+        }
+      } else if (s === 7 || s === 15) {         // 裏のアクセント単発
+        notes.push({ t, lane:(bar % 2 ? 0 : 4), hit:false, judged:false });
+      }
+    }
+  }
+})();
+const SONG_LEN = BARS * 16 * STEP + 1.5;
+
+/* ================= 音声（WebAudio シンセ） ================= */
+let AC = null, master, noiseBuf;
+function initAudio(){
+  AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint:"interactive" });
+  master = AC.createGain(); master.gain.value = 0.8; master.connect(AC.destination);
+  noiseBuf = AC.createBuffer(1, AC.sampleRate * 0.1, AC.sampleRate);
+  const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+function tone(freq, t, dur, vol, type="triangle"){
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+}
+function kick(t){ const o = AC.createOscillator(), g = AC.createGain();
+  o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+  g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.16); }
+function hat(t, vol=0.12){ const src = AC.createBufferSource(), g = AC.createGain(), f = AC.createBiquadFilter();
+  src.buffer = noiseBuf; f.type = "highpass"; f.frequency.value = 7000;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+  src.connect(f); f.connect(g); g.connect(master); src.start(t); src.stop(t + 0.06); }
+const BASS = [110, 0, 110, 0, 130.8, 0, 98, 0, 110, 0, 110, 0, 164.8, 0, 146.8, 0];
+function scheduleBacking(fromStep, startAt){
+  for (let i = fromStep; i < BARS * 16; i++) {
+    const t = startAt + i * STEP, s = i % 16;
+    if (s % 4 === 0) kick(t);
+    if (s % 4 === 2) hat(t);
+    if (s % 2 === 1) hat(t, 0.05);
+    const b = BASS[s]; if (b) tone(b, t, 0.22, 0.20, "sawtooth");
+    if (s === 0) { tone(220, t, 1.4, 0.05, "sine"); tone(277, t, 1.4, 0.04, "sine"); tone(330, t, 1.4, 0.04, "sine"); }
+  }
+}
+const LANE_FREQ = [523.25, 587.33, 659.25, 783.99, 880.0];
+function keySound(lane, vol=0.35){ if (!AC) return; tone(LANE_FREQ[lane], AC.currentTime, 0.28, vol, "triangle"); tone(LANE_FREQ[lane] * 2, AC.currentTime, 0.12, vol * 0.3, "sine"); }
+
+/* ================= ゲーム状態 ================= */
+let playing = false, paused = false, startAt = 0, raf = 0;
+let score, combo, maxCombo, gauge, judgeCnt, lastNoteByLane;
+function resetState(){
+  score = 0; combo = 0; maxCombo = 0; gauge = 60;
+  judgeCnt = { PERFECT:0, GREAT:0, GOOD:0, MISS:0, POOR:0 };
+  lastNoteByLane = [-1,-1,-1,-1,-1];
+  notes.forEach(n => { n.hit = false; n.judged = false; });
+}
+let judgeFlash = { text:"", color:"#fff", until:0 };
+function flash(text, color){ judgeFlash = { text, color, until: performance.now() + 260 }; }
+let charaReact = { who:"", until:0 };
+
+/* ================= 描画 ================= */
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener("resize", resize); resize();
+
+const LANE_COL = ["#ffffff","#2fd65a","#ff4545","#2fd65a","#ffffff"];
+function laneGeom(p){ // p:0=奥 1=判定ライン
+  const cx = W / 2, farY = H * 0.21, judgeY = H * 0.80;
+  const y = farY + (judgeY - farY) * p;
+  const half = W * 0.47;
+  return { y, x0: cx - half, x1: cx + half, laneW: (half * 2) / 5 };
+}
+function drawChara(x, y, s, label, col, react, isRival){
+  const bounce = Math.abs(Math.sin(performance.now() / 190)) * (react ? 10 : 4);
+  ctx.save(); ctx.translate(x, y - bounce);
+  ctx.fillStyle = col; ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(-s/2, -s/2, s, s, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff5f8"; ctx.beginPath(); ctx.arc(0, -s*0.08, s*0.26, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "#78506e"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = "#2b2b3c";
+  const ey = react === "miss" ? -s*0.02 : -s*0.1;
+  ctx.beginPath(); ctx.arc(-s*0.09, ey, s*0.035, 0, Math.PI*2); ctx.arc(s*0.09, ey, s*0.035, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "#c85078"; ctx.lineWidth = 2.5; ctx.beginPath();
+  if (react === "miss") ctx.arc(0, s*0.14, s*0.09, Math.PI*1.15, Math.PI*1.85);
+  else ctx.arc(0, s*0.02, s*0.1, Math.PI*0.15, Math.PI*0.85);
+  ctx.stroke();
+  ctx.fillStyle = "#5a3050"; ctx.font = `700 ${Math.max(11, s*0.16)}px sans-serif`; ctx.textAlign = "center";
+  ctx.fillText(label, 0, s*0.38);
+  ctx.restore();
+}
+function draw(now){
+  ctx.clearRect(0, 0, W, H);
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#171736"); bg.addColorStop(1, "#0b0b22");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  // レーン台形
+  const gFar = laneGeom(0), gNear = laneGeom(1);
+  ctx.beginPath();
+  ctx.moveTo(gFar.x0, gFar.y); ctx.lineTo(gFar.x1, gFar.y); ctx.lineTo(gNear.x1, gNear.y + H*0.055); ctx.lineTo(gNear.x0, gNear.y + H*0.055); ctx.closePath();
+  ctx.fillStyle = "rgba(30,30,60,.9)"; ctx.fill();
+  for (let i = 0; i <= 5; i++) {
+    const fx = gFar.x0 + gFar.laneW * i, nx = gNear.x0 + gNear.laneW * i;
+    ctx.strokeStyle = "rgba(190,190,215,.55)"; ctx.lineWidth = i === 0 || i === 5 ? 3 : 1.5;
+    ctx.beginPath(); ctx.moveTo(fx, gFar.y); ctx.lineTo(nx, gNear.y + H*0.055); ctx.stroke();
+  }
+  for (const t of [0.25, 0.5, 0.75]) {
+    const g = laneGeom(t); ctx.strokeStyle = "rgba(140,140,180,.3)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(g.x0, g.y); ctx.lineTo(g.x1, g.y); ctx.stroke();
+  }
+  // 判定ライン＋レーンキー
+  ctx.fillStyle = "#ffdc3c"; ctx.fillRect(gNear.x0, gNear.y, gNear.x1 - gNear.x0, 5);
+  for (let i = 0; i < 5; i++) {
+    const x = gNear.x0 + gNear.laneW * i;
+    ctx.strokeStyle = LANE_COL[i]; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(x + 4, gNear.y + 10, gNear.laneW - 8, H * 0.06, 9); ctx.stroke();
+    if (lanePress[i] && performance.now() - lanePress[i] < 130) {
+      ctx.fillStyle = "rgba(255,255,255,.28)"; ctx.fill();
+    }
+  }
+  // ノーツ
+  if (playing && AC) {
+    const nowT = AC.currentTime;
+    for (const n of notes) {
+      if (n.judged) continue;
+      const dt = n.t + startAt - nowT;
+      if (dt > S.lead / 1000) continue;
+      const p = 1 - dt / (S.lead / 1000);
+      if (p < 0) continue;
+      const g = laneGeom(Math.min(p, 1));
+      const x = g.x0 + g.laneW * n.lane, h = 7 + 20 * Math.pow(p, S.persp);
+      ctx.fillStyle = LANE_COL[n.lane]; ctx.strokeStyle = "#10101e"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x + 3, g.y - h / 2, g.laneW - 6, h, h / 2); ctx.fill(); ctx.stroke();
+    }
+  }
+  // キャラ／ライバル（小さめ・左右）
+  const cs = Math.min(H * 0.11, W * 0.21, 96);
+  const react = performance.now() < charaReact.until ? charaReact.who : "";
+  drawChara(W * 0.135, H * 0.115, cs, "じぶん", "#ffd9ec", react === "me" ? "hit" : (react === "meMiss" ? "miss" : ""), false);
+  drawChara(W * 0.865, H * 0.115, cs, "ライバル", "#d9e6ff", react === "rival" ? "hit" : "", true);
+  // HUD
+  ctx.fillStyle = "#ffe97a"; ctx.font = "700 17px sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("SCORE " + String(Math.floor(score)).padStart(7, "0"), 14, 26);
+  ctx.textAlign = "center"; ctx.fillStyle = "#ff7aa8"; ctx.font = "800 20px sans-serif";
+  if (combo >= 2) ctx.fillText(combo + " COMBO", W / 2, 28);
+  ctx.fillStyle = "#3c3c5a"; ctx.fillRect(W - 214, 14, 200, 13);
+  ctx.fillStyle = gauge >= 30 ? "#50dc78" : "#ff5050"; ctx.fillRect(W - 214, 14, 200 * gauge / 100, 13);
+  ctx.fillStyle = "#ddd"; ctx.font = "11px sans-serif"; ctx.textAlign = "right"; ctx.fillText("ゲージ", W - 14, 40);
+  if (performance.now() < judgeFlash.until) {
+    ctx.fillStyle = judgeFlash.color; ctx.font = "900 30px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(judgeFlash.text, W / 2, H * 0.62);
+  }
+  if (playing && AC) {
+    const pr = Math.min(1, Math.max(0, (AC.currentTime - startAt) / SONG_LEN));
+    ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(0, H - 4, W, 4);
+    ctx.fillStyle = "#ff5da2"; ctx.fillRect(0, H - 4, W * pr, 4);
+  }
+}
+
+/* ================= 判定 ================= */
+const WIN = { PERFECT:0.045, GREAT:0.085, GOOD:0.135 };
+const lanePress = [0,0,0,0,0];
+function hitLane(lane){
+  lanePress[lane] = performance.now();
+  if (!playing || paused || !AC) return;
+  const nowT = AC.currentTime + S.offs / 1000;
+  let best = null, bestAbs = 1e9;
+  for (const n of notes) {
+    if (n.judged || n.lane !== lane) continue;
+    const dt = nowT - (n.t + startAt), a = Math.abs(dt);
+    if (a < bestAbs) { bestAbs = a; best = n; }
+  }
+  if (best && bestAbs <= WIN.GOOD) {
+    best.judged = true; best.hit = true;
+    const j = bestAbs <= WIN.PERFECT ? "PERFECT" : (bestAbs <= WIN.GREAT ? "GREAT" : "GOOD");
+    judgeCnt[j]++; combo++; maxCombo = Math.max(maxCombo, combo);
+    score += j === "PERFECT" ? 1000 : (j === "GREAT" ? 700 : 400);
+    gauge = Math.min(100, gauge + 1.3);
+    flash(j, j === "PERFECT" ? "#7af0ff" : (j === "GREAT" ? "#ffe97a" : "#b8ffb0"));
+    charaReact = { who:"me", until: performance.now() + 200 };
+    keySound(lane, 0.35);
+  } else {
+    // 空打ち：単発は無罰寄り（空POOR・ゲージ-1）＋通り過ぎた直前の音を小さく鳴らす（アドリブ）
+    judgeCnt.POOR++; gauge = Math.max(0, gauge - 1);
+    flash("POOR", "#aaa"); keySound(lane, 0.16);
+  }
+}
+function missCheck(){
+  if (!AC) return;
+  const nowT = AC.currentTime + S.offs / 1000;
+  for (const n of notes) {
+    if (n.judged) continue;
+    if (nowT - (n.t + startAt) > WIN.GOOD) {
+      n.judged = true; judgeCnt.MISS++; combo = 0; gauge = Math.max(0, gauge - 4);
+      flash("MISS", "#ff6060"); charaReact = { who:"meMiss", until: performance.now() + 300 };
+    } else break;
+  }
+}
+
+/* ================= 入力（マルチタッチ） ================= */
+function laneFromPoint(x, y){
+  const g = laneGeom(1);
+  if (y < H * 0.30) return -1;
+  const idx = Math.floor((x - g.x0) / g.laneW);
+  return idx >= 0 && idx < 5 ? idx : -1;
+}
+cv.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  const lane = laneFromPoint(e.clientX, e.clientY);
+  if (lane >= 0) hitLane(lane);
+}, { passive:false });
+const KEYMAP = { KeyS:0, KeyD:1, Space:2, KeyJ:3, KeyK:4, Digit1:0, Digit2:1, Digit3:2, Digit4:3, Digit5:4 };
+window.addEventListener("keydown", e => {
+  if (e.repeat) return;
+  const lane = KEYMAP[e.code]; if (lane !== undefined) { e.preventDefault(); hitLane(lane); }
+});
+
+/* ================= 進行 ================= */
+function loop(){
+  if (playing && !paused) {
+    missCheck();
+    if (AC && AC.currentTime - startAt > SONG_LEN) { finish(); return; }
+  }
+  draw(performance.now());
+  raf = requestAnimationFrame(loop);
+}
+function startGame(){
+  if (!AC) initAudio();
+  AC.resume();
+  resetState();
+  document.getElementById("gate").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  startAt = AC.currentTime + 1.2;
+  scheduleBacking(0, startAt);
+  playing = true; paused = false;
+  // Android等：可能ならフルスクリーン＋横ロック（Safariは未対応なので失敗しても進む）
+  try {
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen().then(() => {
+      if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
+    }).catch(() => {});
+  } catch (_) {}
+  cancelAnimationFrame(raf); loop();
+}
+function finish(){
+  playing = false;
+  document.getElementById("rScore").textContent = Math.floor(score);
+  document.getElementById("rCombo").textContent = maxCombo;
+  document.getElementById("rJudge").textContent = judgeCnt.PERFECT + " / " + judgeCnt.GREAT + " / " + judgeCnt.GOOD;
+  document.getElementById("rMiss").textContent = judgeCnt.MISS + " / " + judgeCnt.POOR;
+  document.getElementById("resTitle").textContent = gauge >= 30 ? "♪ CLEAR! ♪" : "RESULT";
+  document.getElementById("result").style.display = "flex";
+}
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("retryBtn").addEventListener("click", startGame);
+
+/* 縦検知：案内画面＋一時停止 */
+const rotateEl = document.getElementById("rotate");
+function checkOrientation(){
+  const landscape = window.innerWidth > window.innerHeight;
+  rotateEl.style.display = landscape ? "flex" : "none";
+  if (!AC) return;
+  if (landscape && playing && !paused) { paused = true; AC.suspend(); }
+  else if (!landscape && paused) { paused = false; AC.resume(); }
+}
+window.addEventListener("resize", checkOrientation);
+window.addEventListener("orientationchange", checkOrientation);
+checkOrientation();
+loop();
+</script>
+</body>
+</html>
