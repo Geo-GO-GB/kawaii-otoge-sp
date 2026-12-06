@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.1</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.2</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -121,8 +121,11 @@
   .fixedbar { flex:none; }
   #jukeProg { cursor:pointer; }
   .jbbtn { flex:1; margin-top:0; padding:8px 0; font-size:14px; }
-  /* v7.1：曲選択の担当キャラ表示＋オート設定 */
-  #rivalCv { width:100%; height:104px; display:block; }
+  /* v7.2：曲カード右端の担当キャラ顔＋オート設定 */
+  .songcard { display:flex; align-items:center; gap:10px; }
+  .songcard .songinfo { flex:1; min-width:0; }
+  .songcard .songtitle { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .songcard img.songface { flex:none; width:50px; height:50px; object-fit:contain; }
   .optrow { display:flex; gap:10px; margin-top:10px; }
   .optchk { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 0;
     border:3px solid var(--k); background:#fff; color:var(--k); font-family:"DelaGothic",sans-serif;
@@ -138,7 +141,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.1</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.2</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -166,7 +169,6 @@
   <div class="hdr"><div class="back" data-back="chara">◀ もどる</div><div class="ttl">曲を選ぶ</div></div>
   <div class="scrollarea"><div class="songlist" id="songList" style="margin-bottom:2px;"></div></div>
   <div class="card fixedbar" style="margin-top:12px;">
-    <canvas id="rivalCv" width="800" height="208"></canvas>
     <div class="optrow">
       <label class="optchk" id="lblAuto"><input type="checkbox" id="chkAuto">オート</label>
       <label class="optchk" id="lblKeyOnly"><input type="checkbox" id="chkKeyOnly">ノーツ音のみ</label>
@@ -232,7 +234,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.1：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／曲選択で担当キャラがアニメ表示／キャラ選択で全カードアニメ表示。<br>
+    スマホ版 v7.2：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -297,7 +299,7 @@ function show(name){
   if (name !== "juke") jbStopAll();
   if (name === "songs") startPreview();
   if (name === "juke") openJuke();
-  if (typeof uiStart === "function") uiStart(); // v7.1：選曲ライバル／キャラカードのアニメループ
+  if (typeof uiStart === "function") uiStart(); // キャラカードのアニメループ
 }
 document.querySelectorAll("[data-back]").forEach(el =>
   el.addEventListener("click", () => show(el.dataset.back)));
@@ -466,8 +468,12 @@ function renderSongList(){
   SONGS.forEach((s, i) => {
     const d = document.createElement("div");
     d.className = "songcard" + (i === SET.song ? " sel" : "");
-    d.innerHTML = `<div class="songtitle">${s.title}</div><div class="songmeta">${songMetaHTML(s)}</div>` +
-      `<div class="lvline">EASY Lv${s.levels.easy} ・ NORMAL Lv${s.levels.normal} ・ HARD Lv${s.levels.hard}</div>`;
+    d.innerHTML = `<div class="songinfo"><div class="songtitle">${s.title}</div><div class="songmeta">${songMetaHTML(s)}</div>` +
+      `<div class="lvline">EASY Lv${s.levels.easy} ・ NORMAL Lv${s.levels.normal} ・ HARD Lv${s.levels.hard}</div></div>` +
+      `<img class="songface" alt="">`;
+    const fimg = d.querySelector("img.songface");
+    const fu = window.__IMG && window.__IMG[(s.chara || "dummy") + "_face"];
+    if (fu) fimg.src = fu; else fimg.style.display = "none";
     d.addEventListener("click", () => selectSong(i));
     el.appendChild(d);
   });
@@ -487,7 +493,6 @@ function selectSong(i){
   if (i === SET.song) { renderSongList(); return; }
   SET.song = i; SONG = SONGS[i]; saveSet();
   stopPreview();
-  rivalSet(SONG.chara || "dummy");
   renderSongList(); renderDifs();
   setAudioSrcs().then(() => { if ($("scr-songs").classList.contains("on")) startPreview(); });
 }
@@ -697,46 +702,12 @@ $("jukeProg").addEventListener("click", e => {
 });
 renderSongList(); renderDifs(); setAudioSrcs();
 
-/* ===== v7.1：曲選択の担当キャラ（ライバル）アニメ表示（feverループ＋0.15秒クロスフェード） ===== */
-const rivalView = { id:null, cur:null, prev:null, fadeT0:0 };
-function rivalSet(id){
-  if (rivalView.id === id && rivalView.cur) return;
-  rivalView.prev = rivalView.cur;
-  rivalView.cur = { id, since:performance.now() };
-  rivalView.id = id; rivalView.fadeT0 = performance.now();
-  ensureCharaSheets(id); // feverシートは表示時にオンデマンド読み込み（以降はキャッシュ）
-}
-function drawRival(now){
-  const cvs = $("rivalCv"); if (!cvs || !rivalView.cur) return;
-  const x = cvs.getContext("2d");
-  x.clearRect(0, 0, cvs.width, cvs.height);
-  const drawOne = (a, alpha) => {
-    x.save(); x.globalAlpha = alpha;
-    drawStripFit(x, a.id, "fever", (now - a.since) / 1000, cvs.width, cvs.height, 0, 26);
-    x.restore();
-  };
-  const k = Math.min(1, (now - rivalView.fadeT0) / 150);
-  if (rivalView.prev && k < 1) drawOne(rivalView.prev, 1 - k);
-  drawOne(rivalView.cur, rivalView.prev ? k : 1);
-  if (k >= 1) rivalView.prev = null;
-  const c = CHARAS.find(cc => cc.id === rivalView.id);
-  if (c) {
-    x.save();
-    x.font = "700 25px 'MPlusRounded',sans-serif"; x.textAlign = "center";
-    x.lineJoin = "round"; x.lineWidth = 5; x.strokeStyle = "#1b1030";
-    const label = "RIVAL： " + c.name;
-    x.strokeText(label, cvs.width / 2, cvs.height - 4);
-    x.fillStyle = "#fff"; x.fillText(label, cvs.width / 2, cvs.height - 4);
-    x.restore();
-  }
-}
-rivalSet(SONG.chara || "dummy");
-/* 選曲／キャラ選択 共通のアニメループ（表示中画面のものだけ描く） */
+
+/* キャラ選択のアニメループ（表示中だけ描く） */
 let uiRaf = 0;
 function uiTick(now){
   uiRaf = 0;
-  if ($("scr-songs").classList.contains("on")) { drawRival(now); uiRaf = requestAnimationFrame(uiTick); }
-  else if ($("scr-chara").classList.contains("on")) { drawCharaCards(now); uiRaf = requestAnimationFrame(uiTick); }
+  if ($("scr-chara").classList.contains("on")) { drawCharaCards(now); uiRaf = requestAnimationFrame(uiTick); }
 }
 function uiStart(){ if (!uiRaf) uiRaf = requestAnimationFrame(uiTick); }
 
