@@ -5,66 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v3</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v4</title>
 <style>
+  :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html, body { height:100%; overflow:hidden; background:#0b0b22; }
-  body { font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:#fff;
+  html, body { height:100%; overflow:hidden; background:var(--k); }
+  body { font-family:"MPlusRounded","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:#fff;
     touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
     overscroll-behavior:none; position:fixed; inset:0; }
   .scr { position:absolute; inset:0; display:none; flex-direction:column; align-items:center;
-    background:linear-gradient(180deg,#1b1b3d 0%,#10102a 55%,#0b0b22 100%); padding:18px 16px calc(14px + env(safe-area-inset-bottom)); overflow:hidden; }
+    background:linear-gradient(135deg,#2ed8ff 0%,#7a6bff 30%,#ff3fa4 58%,#ff8a1f 80%,#ffe23a 100%);
+    padding:18px 16px calc(14px + env(safe-area-inset-bottom)); overflow:hidden; }
+  .scr::before { content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(-28deg,transparent 0 140px,#ffe23a33 140px 210px,transparent 210px 240px,#9be22d2e 240px 280px,transparent 280px 420px,#2ed8ff33 420px 470px); }
+  .scr > * { position:relative; z-index:1; }
   .scr.on { display:flex; }
-  .logo { background:#fff; color:#222; border-radius:14px; padding:10px 22px 12px; transform:rotate(-1.5deg);
-    font-weight:900; font-size:27px; letter-spacing:.5px; box-shadow:0 6px 24px rgba(0,0,0,.45); text-align:center; line-height:1.15; margin-top:26px; }
-  .logo .hrg { display:inline-block; background:#ffcf3f; color:#7a2d00; border-radius:8px; padding:0 8px;
-    font-weight:900; transform:rotate(6deg); margin-left:8px; font-size:.62em; vertical-align:middle; }
-  .sub { margin-top:12px; font-size:13px; color:#ffd9ec; font-weight:700; letter-spacing:2px; }
-  .menu { margin-top:38px; display:flex; flex-direction:column; gap:14px; width:min(300px,80vw); }
-  .mbtn { background:linear-gradient(180deg,#3a3a6e,#26264e); border:2px solid #6a6ab0; color:#fff; border-radius:999px;
-    font-size:18px; font-weight:900; padding:13px 0; text-align:center; cursor:pointer; letter-spacing:3px; }
-  .mbtn:active { background:#56569a; transform:scale(.98); }
-  .mbtn.main { background:linear-gradient(180deg,#ff7ab0,#f04e8e); border-color:#ffb3d1; font-size:21px; }
-  .credit { position:absolute; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); font-size:12px; color:#9a9ac8; }
+  /* 本家ロゴ再現（game_template .hrglogo） */
+  .hrgwrap { position:relative; display:flex; justify-content:center; margin-top:30px; }
+  .hrgburst { position:absolute; left:50%; top:50%; width:560px; height:560px; transform:translate(-50%,-50%);
+    background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.30) 0deg 7deg,transparent 7deg 14deg); border-radius:50%;
+    -webkit-mask-image:radial-gradient(circle,#000 0 52%,transparent 70%); mask-image:radial-gradient(circle,#000 0 52%,transparent 70%); pointer-events:none; }
+  .hrglogo { position:relative; transform:rotate(-2deg); background:#fff; border:5px solid var(--k); border-radius:18px;
+    box-shadow:0 0 0 6px #fff,0 0 0 11px var(--k),12px 15px 0 11px rgba(0,0,0,.30); padding:14px 26px 12px; text-align:center; }
+  .hrglogo .l1 { font-family:"DelaGothic",sans-serif; font-size:37px; line-height:1.05; color:var(--k); white-space:nowrap; }
+  .hrglogo .l1 .h { color:#d9a400; }
+  .hrglogo .l2 { font-family:"DelaGothic",sans-serif; font-size:31px; line-height:1.12; color:var(--k); letter-spacing:2px; white-space:nowrap; }
+  .hrglogo .l2 .r { color:var(--p); } .hrglogo .l2 .g { color:#0aa6cc; }
+  .hrglogo .jp { display:inline-block; margin-top:8px; background:var(--k); color:#fff; font-family:"MPlusRounded",sans-serif;
+    font-size:14px; padding:3px 14px; transform:skewX(-10deg); letter-spacing:2px; }
+  .hrgbadge { position:absolute; top:-22px; right:-18px; background:var(--p); color:#fff; font-family:"DelaGothic",sans-serif;
+    font-size:19px; padding:5px 9px; border:3px solid #fff; outline:3px solid var(--k); transform:rotate(14deg); box-shadow:4px 4px 0 var(--k); z-index:3; }
+  .sub { font-family:"MPlusRounded",sans-serif; font-size:14px; color:#fff; background:var(--k); padding:4px 16px;
+    transform:skewX(-12deg); margin-top:20px; letter-spacing:1px; box-shadow:4px 4px 0 var(--p); }
+  .menu { margin-top:40px; display:flex; flex-direction:column; gap:16px; width:min(300px,80vw); align-items:center; }
+  .mbtn { font-family:"DelaGothic",sans-serif; cursor:pointer; letter-spacing:1px; border:3px solid var(--k);
+    background:var(--c); color:var(--k); box-shadow:4px 4px 0 var(--k); transform:skewX(-14deg) rotate(-3deg);
+    font-size:19px; padding:10px 0; text-align:center; width:78%; }
+  .mbtn:active { transform:skewX(-14deg) rotate(-3deg) scale(.97); }
+  .mbtn.main { background:var(--y); font-size:27px; padding:12px 0; border-width:4px; width:100%;
+    box-shadow:8px 8px 0 var(--p),8px 8px 0 4px var(--k); animation:bl 1s steps(2) infinite; }
+  @keyframes bl { 50% { background:var(--c); } }
+  .credit { position:absolute; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); font-size:13px; font-weight:700; color:#fff;
+    letter-spacing:1px; text-shadow:0 1px 3px rgba(0,0,0,.6); z-index:5; }
   .hdr { width:100%; display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-  .back { background:#26264e; border:2px solid #6a6ab0; color:#fff; border-radius:10px; font-size:15px; font-weight:900; padding:7px 14px; cursor:pointer; }
-  .hdr .ttl { font-size:19px; font-weight:900; letter-spacing:2px; }
-  .card { width:100%; max-width:430px; background:linear-gradient(180deg,#262657,#1a1a3e); border:2px solid #55559a; border-radius:16px; padding:16px; }
-  .songtitle { font-size:22px; font-weight:900; color:#ffe97a; line-height:1.3; }
-  .songmeta { margin-top:6px; font-size:13px; color:#c9c9f2; line-height:1.7; }
+  .back { background:#fff; border:3px solid var(--k); box-shadow:3px 3px 0 var(--k); color:var(--k); font-family:"DelaGothic",sans-serif;
+    font-size:14px; padding:6px 14px; cursor:pointer; transform:skewX(-10deg); }
+  .hdr .ttl { font-family:"DelaGothic",sans-serif; font-size:21px; letter-spacing:2px; color:#fff; text-shadow:3px 3px 0 var(--k); }
+  .card { width:100%; max-width:430px; background:#fff; color:var(--k); border:5px solid var(--k);
+    box-shadow:10px 10px 0 var(--p),10px 10px 0 5px var(--k); padding:16px; transform:skewX(-3deg); }
+  .card > * { transform:skewX(3deg); }
+  .songtitle { font-family:"DelaGothic",sans-serif; font-size:22px; color:var(--k); line-height:1.3; }
+  .songmeta { margin-top:6px; font-size:13px; color:#5a4a78; line-height:1.7; font-weight:700; }
   .difrow { display:flex; gap:8px; margin-top:14px; }
-  .dif { flex:1; text-align:center; padding:9px 0; border-radius:10px; border:2px solid #55559a; background:#17173a; font-weight:900; font-size:14px; cursor:pointer; color:#c9c9f2; }
-  .dif small { display:block; font-size:11px; margin-top:2px; color:#9a9ac8; }
-  .dif.selE { background:#1d5c38; border-color:#2fd65a; color:#fff; }
-  .dif.selN { background:#8a6d1a; border-color:#ffcf3f; color:#fff; }
-  .dif.selH { background:#8c2f4e; border-color:#ff5f8f; color:#fff; }
-  .bigbtn { margin-top:16px; width:100%; background:linear-gradient(180deg,#ff7ab0,#f04e8e); border:2px solid #ffb3d1; color:#fff;
-    border-radius:999px; font-size:20px; font-weight:900; padding:14px 0; cursor:pointer; letter-spacing:2px; }
-  .bigbtn:active { transform:scale(.98); }
-  .subbtn { margin-top:10px; width:100%; background:#26264e; border:2px solid #6a6ab0; color:#fff; border-radius:999px;
-    font-size:15px; font-weight:900; padding:11px 0; cursor:pointer; }
-  .best { margin-top:10px; font-size:12px; color:#9a9ac8; text-align:center; min-height:16px; }
+  .dif { flex:1; text-align:center; padding:8px 0; border:3px solid var(--k); background:#fff; font-family:"DelaGothic",sans-serif;
+    font-size:14px; cursor:pointer; color:var(--k); box-shadow:3px 3px 0 var(--k); transform:skewX(-8deg); }
+  .dif small { display:block; font-size:10px; margin-top:2px; color:#5a4a78; font-family:"MPlusRounded",sans-serif; font-weight:700; }
+  .dif.selE { background:var(--l); } .dif.selE small { color:var(--k); }
+  .dif.selN { background:var(--y); } .dif.selN small { color:var(--k); }
+  .dif.selH { background:var(--p); color:#fff; } .dif.selH small { color:#fff; }
+  .bigbtn { margin-top:16px; width:100%; background:var(--y); border:4px solid var(--k); color:var(--k);
+    box-shadow:6px 6px 0 var(--p),6px 6px 0 3px var(--k); font-family:"DelaGothic",sans-serif;
+    font-size:21px; padding:10px 0; cursor:pointer; letter-spacing:2px; transform:skewX(-8deg); }
+  .bigbtn:active { transform:skewX(-8deg) scale(.98); }
+  .subbtn { margin-top:12px; width:100%; background:var(--c); border:3px solid var(--k); color:var(--k);
+    box-shadow:4px 4px 0 var(--k); font-family:"DelaGothic",sans-serif;
+    font-size:15px; padding:9px 0; cursor:pointer; transform:skewX(-8deg); }
+  .best { margin-top:10px; font-size:12px; color:#5a4a78; text-align:center; min-height:16px; font-weight:700; }
   .chararow { display:flex; gap:10px; width:100%; max-width:430px; }
-  .chara { flex:1; background:#1a1a3e; border:2px solid #55559a; border-radius:14px; padding:12px 6px 10px; text-align:center; cursor:pointer; }
-  .chara.sel { border-color:#ffcf3f; background:#262657; }
-  .face { width:64px; height:64px; border-radius:50%; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-size:30px; border:3px solid rgba(255,255,255,.75); }
-  .chara .nm { font-size:14px; font-weight:900; }
-  .chara .ds { font-size:10px; color:#9a9ac8; margin-top:3px; line-height:1.4; }
-  .srow { width:100%; max-width:430px; display:flex; align-items:center; gap:10px; padding:11px 2px; border-bottom:1px solid #2c2c58; font-size:14px; font-weight:700; }
-  .srow span { flex:0 0 108px; color:#c9c9f2; }
-  .srow output { flex:0 0 62px; text-align:right; color:#ffe97a; font-weight:900; }
-  input[type=range] { flex:1; accent-color:#ff5f9e; height:28px; }
-  #jukeProg { width:100%; max-width:430px; height:10px; background:#26264e; border-radius:5px; margin-top:18px; overflow:hidden; }
-  #jukeBar { height:100%; width:0%; background:linear-gradient(90deg,#ff7ab0,#ffcf3f); }
-  .credbox { width:100%; max-width:430px; font-size:13px; line-height:2; color:#c9c9f2; }
-  .credbox b { color:#ffe97a; }
+  .chara { flex:1; background:#fff; border:4px solid var(--k); box-shadow:5px 5px 0 var(--k); padding:10px 4px 8px; text-align:center; cursor:pointer; color:var(--k); }
+  .chara.sel { background:#fff6b0; box-shadow:7px 7px 0 var(--p),7px 7px 0 4px var(--k); }
+  .chara .faceimg { width:100%; height:132px; object-fit:contain; display:block; }
+  .chara .nm { font-family:"DelaGothic",sans-serif; font-size:15px; margin-top:2px; }
+  .chara .ds { font-size:10px; color:#5a4a78; margin-top:3px; line-height:1.4; font-weight:700; }
+  .panelw { width:100%; max-width:430px; background:#fff; color:var(--k); border:5px solid var(--k); box-shadow:10px 10px 0 var(--p),10px 10px 0 5px var(--k); padding:6px 16px 12px; }
+  .srow { display:flex; align-items:center; gap:10px; padding:11px 2px; border-bottom:2px solid #e4dcf5; font-size:14px; font-weight:700; }
+  .srow span { flex:0 0 108px; color:var(--k); }
+  .srow output { flex:0 0 62px; text-align:right; color:#d0104c; font-family:"DelaGothic",sans-serif; }
+  input[type=range] { flex:1; accent-color:var(--p); height:28px; }
+  #jukeProg { width:100%; height:12px; background:#e4dcf5; border:3px solid var(--k); margin-top:18px; overflow:hidden; }
+  #jukeBar { height:100%; width:0%; background:linear-gradient(90deg,var(--p),var(--y)); }
+  .credbox { width:100%; max-width:430px; font-size:13px; line-height:2; color:var(--k); font-weight:700;
+    background:#fff; border:5px solid var(--k); box-shadow:10px 10px 0 var(--p),10px 10px 0 5px var(--k); padding:14px 18px; }
+  .credbox b { color:#d0104c; font-family:"DelaGothic",sans-serif; }
+  #resChara { height:190px; max-width:80%; object-fit:contain; display:block; margin:2px auto 0; }
   #cv { position:absolute; inset:0; display:none; }
-  #rotate { position:absolute; inset:0; background:rgba(5,5,20,.93); z-index:60; display:none; flex-direction:column;
+  #rotate { position:absolute; inset:0; background:rgba(27,16,48,.94); z-index:60; display:none; flex-direction:column;
     align-items:center; justify-content:center; gap:12px; text-align:center; padding:20px; }
-  #rotate .big { font-size:26px; font-weight:900; }
+  #rotate .big { font-size:26px; font-family:"DelaGothic",sans-serif; }
   #rotate .phone { font-size:52px; }
-  #load { position:absolute; inset:0; background:rgba(5,5,20,.88); z-index:70; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
-  .spin { width:44px; height:44px; border-radius:50%; border:5px solid #3a3a6e; border-top-color:#ff7ab0; animation:sp 0.9s linear infinite; }
+  #load { position:absolute; inset:0; background:rgba(27,16,48,.9); z-index:70; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+  .spin { width:44px; height:44px; border-radius:50%; border:5px solid #3a3a6e; border-top-color:var(--p); animation:sp 0.9s linear infinite; }
   @keyframes sp { to { transform:rotate(360deg); } }
 </style>
 </head>
@@ -72,8 +102,8 @@
 <canvas id="cv"></canvas>
 
 <div class="scr on" id="scr-title">
-  <div class="logo">HOMEMADE<br>RHYTHM GAME<span class="hrg">HRG!</span></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v3</div>
+  <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v4</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -86,7 +116,7 @@
 <div class="scr" id="scr-chara">
   <div class="hdr"><div class="back" data-back="title">◀ もどる</div><div class="ttl">キャラ選択</div></div>
   <div class="chararow" id="charaRow"></div>
-  <div style="font-size:12px;color:#9a9ac8;margin-top:12px;line-height:1.7;text-align:center;">試作版では見た目と名前だけ変わります。<br>ライバルは仮キャラ固定です。</div>
+  <div style="font-size:12px;color:#fff;margin-top:14px;line-height:1.7;text-align:center;font-weight:700;text-shadow:2px 2px 0 var(--k);">選んだキャラがプレイ画面とリザルトに登場します。<br>ライバルはダミー固定です。</div>
 </div>
 
 <div class="scr" id="scr-songs">
@@ -103,25 +133,27 @@
     <button class="subbtn" id="btnChara">キャラ選択（<span id="charaName"></span>）</button>
     <div class="best" id="bestLine"></div>
   </div>
-  <div style="font-size:12px;color:#9a9ac8;margin-top:12px;">選曲中はプレビューが流れます</div>
+  <div style="font-size:12px;color:#fff;margin-top:14px;font-weight:700;text-shadow:2px 2px 0 var(--k);">選曲中はプレビューが流れます</div>
 </div>
 
 <div class="scr" id="scr-set">
   <div class="hdr"><div class="back" data-back="title">◀ もどる</div><div class="ttl">設 定</div></div>
+  <div class="panelw">
   <div class="srow"><span>ノーツ速度</span><input id="setLead" type="range" min="1200" max="3400" step="50"><output id="setLeadV"></output></div>
   <div class="srow"><span>判定オフセット</span><input id="setOff" type="range" min="-150" max="150" step="1"><output id="setOffV"></output></div>
   <div class="srow"><span>BGM音量</span><input id="setBgm" type="range" min="0" max="100" step="1"><output id="setBgmV"></output></div>
   <div class="srow"><span>キー音量</span><input id="setKey" type="range" min="0" max="100" step="1"><output id="setKeyV"></output></div>
-  <button class="bigbtn" id="btnCalib" style="max-width:430px;">遅延調整（タップで測る）</button>
-  <div style="font-size:12px;color:#9a9ac8;margin-top:12px;line-height:1.7;max-width:430px;">ノーツ速度は「見えてから判定ラインまでの時間」です。小さいほど速くなります。判定オフセットは端末の音の遅れ補正に使います。</div>
+  <button class="bigbtn" id="btnCalib">遅延調整（タップで測る）</button>
+  </div>
+  <div style="font-size:12px;color:#fff;margin-top:14px;line-height:1.7;max-width:430px;font-weight:700;text-shadow:1px 1px 0 var(--k);">ノーツ速度は「見えてから判定ラインまでの時間」です。小さいほど速くなります。判定オフセットは端末の音の遅れ補正に使います。</div>
 </div>
 
 <div class="scr" id="scr-calib">
   <div class="hdr"><div class="back" data-back="set">◀ やめる</div><div class="ttl">遅延調整</div></div>
-  <div style="text-align:center;margin-top:26px;line-height:2;font-size:15px;">一定のリズムで音が鳴ります。<br>音に合わせてボタンをタップしてください（8回）。</div>
-  <button class="bigbtn" id="btnCalibGo" style="max-width:300px;margin-top:26px;">スタート</button>
-  <button class="bigbtn" id="btnTap" style="max-width:300px;margin-top:26px;display:none;background:linear-gradient(180deg,#2fd65a,#1d9e42);border-color:#8ff0ab;">TAP</button>
-  <div id="calibMsg" style="margin-top:18px;font-size:14px;color:#ffe97a;font-weight:900;min-height:22px;"></div>
+  <div style="text-align:center;margin-top:26px;line-height:2;font-size:15px;color:#fff;font-weight:700;text-shadow:2px 2px 0 var(--k);">一定のリズムで音が鳴ります。<br>音に合わせてボタンをタップしてください（8回）。</div>
+  <button class="bigbtn" id="btnCalibGo" style="max-width:300px;">スタート</button>
+  <button class="bigbtn" id="btnTap" style="max-width:300px;display:none;background:var(--l);">TAP</button>
+  <div id="calibMsg" style="margin-top:18px;font-size:14px;color:#fff;font-family:'DelaGothic',sans-serif;min-height:22px;text-shadow:2px 2px 0 var(--k);"></div>
 </div>
 
 <div class="scr" id="scr-juke">
@@ -133,7 +165,7 @@
     <div class="songmeta" id="jukeTime" style="text-align:right;">0:00 / 0:00</div>
     <button class="bigbtn" id="btnJukePlay">▶ 再生</button>
   </div>
-  <div style="font-size:12px;color:#9a9ac8;margin-top:12px;">インスト曲のため歌詞はありません</div>
+  <div style="font-size:12px;color:#fff;margin-top:14px;font-weight:700;text-shadow:2px 2px 0 var(--k);">インスト曲のため歌詞はありません</div>
 </div>
 
 <div class="scr" id="scr-cred">
@@ -143,7 +175,7 @@
     企画・制作：じょじお<br>
     収録曲：スターライト・ラッシュ<br>
     ジャンル：bright synth-pop (instrumental)<br>
-    スマホ版試作 v3：本家の曲・キー音データを共通利用し、譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>
+    スマホ版 v4：本家の曲・キー音データとキャラ素材を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -151,9 +183,10 @@
 <div class="scr" id="scr-result">
   <div class="hdr"><div class="ttl">RESULT</div></div>
   <div class="card" style="text-align:center;">
-    <div id="resRank" style="font-size:64px;font-weight:900;color:#ffcf3f;line-height:1;">S</div>
-    <div id="resClear" style="font-size:17px;font-weight:900;margin-top:4px;">CLEAR!</div>
-    <div id="resScore" style="font-size:26px;font-weight:900;margin-top:10px;">0</div>
+    <img id="resChara" alt="">
+    <div id="resRank" style="font-size:60px;font-family:'DelaGothic',sans-serif;color:var(--p);line-height:1;text-shadow:3px 3px 0 var(--k),6px 6px 0 var(--y);">S</div>
+    <div id="resClear" style="font-size:17px;font-family:'DelaGothic',sans-serif;margin-top:6px;">CLEAR!</div>
+    <div id="resScore" style="font-size:26px;font-family:'DelaGothic',sans-serif;margin-top:10px;">0</div>
     <div class="songmeta" id="resDetail" style="text-align:left;margin-top:12px;"></div>
     <button class="bigbtn" id="btnRetry">↻ リトライ</button>
     <button class="subbtn" id="btnToSongs">曲選択へ</button>
@@ -164,6 +197,10 @@
 <div id="load"><div class="spin"></div><div style="font-weight:900;">読み込み中…</div></div>
 <audio id="audPreview" loop preload="auto"></audio>
 <audio id="audMix" preload="auto"></audio>
+<script src="fonts.js"></script>
+<script src="img_muse.js"></script>
+<script src="img_ako.js"></script>
+<script src="img_dummy.js"></script>
 <script src="songdata.js"></script>
 <script src="d_backing.js"></script>
 <script src="d_mix.js"></script>
@@ -199,18 +236,18 @@ bindRange("setOff","setOffV", v => (v>0?"+":"")+v+"ms", v => SET.off = v);
 bindRange("setBgm","setBgmV", v => v+"%", v => SET.bgm = v);
 bindRange("setKey","setKeyV", v => v+"%", v => SET.key = v);
 
-/* ===== キャラ ===== */
+/* ===== キャラ（本家素材） ===== */
 const CHARAS = [
-  { name:"ミュズ", col:"#aee2ff", face:"◕‿◕", ds:"HRGの顔。冬仕様" },
-  { name:"アコ", col:"#ffd9ec", face:"◕‿◕", ds:"エア弾き語り女子" },
-  { name:"ダミー", col:"#d8d8e8", face:"・‿・", ds:"仮キャラ" },
+  { id:"muse", name:"ミュズ", ds:"HRGの顔。冬仕様" },
+  { id:"ako", name:"アコ", ds:"エア弾き語り女子" },
+  { id:"dummy", name:"ダミー", ds:"対戦用の仮キャラ" },
 ];
 function renderCharas(){
   $("charaRow").innerHTML = "";
   CHARAS.forEach((c, i) => {
     const d = document.createElement("div");
     d.className = "chara" + (SET.chara === i ? " sel" : "");
-    d.innerHTML = `<div class="face" style="background:${c.col}">${c.face}</div><div class="nm">${c.name}</div><div class="ds">${c.ds}</div>`;
+    d.innerHTML = `<img class="faceimg" src="${window.__IMG[c.id + "_face"]}" alt=""><div class="nm">${c.name}</div><div class="ds">${c.ds}</div>`;
     d.addEventListener("click", () => { SET.chara = i; saveSet(); renderCharas(); $("charaName").textContent = CHARAS[SET.chara].name; });
     $("charaRow").appendChild(d);
   });
@@ -341,13 +378,15 @@ let W = 0, H = 0, DPR = 1;
 function resize(){
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = window.innerWidth; H = window.innerHeight;
-  cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  cv.width = W * DPR; cv.height = H * DPR;
+  cv.style.width = W + "px"; cv.style.height = H + "px";
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 window.addEventListener("resize", resize); resize();
 const LANE_COL = ["#ffffff","#2fd65a","#ff4545","#2fd65a","#ffffff"];
 let playing = false, paused = false, startStamp = 0, notes = [], autoList = [], autoPtr = 0;
 let score = 0, combo = 0, maxCombo = 0, gauge = 0, counts = { P:0, G:0, GD:0, PR:0, M:0 };
-let judgeFx = null, laneFlash = [0,0,0,0,0], charaReact = { who:"", until:0 }, schedTimer = null;
+let judgeFx = null, laneFlash = [0,0,0,0,0], schedTimer = null;
 const pos = () => AC.currentTime - startStamp;
 const effDelta = nt => (pos() - nt) - SET.off / 1000;
 
@@ -362,6 +401,7 @@ async function startGame(){
   autoPtr = 0;
   score = 0; combo = 0; maxCombo = 0; gauge = 0;
   counts = { P:0, G:0, GD:0, PR:0, M:0 }; judgeFx = null;
+  playerActor = makeActor(CHARAS[SET.chara].id); rivalActor = makeActor("dummy");
   startStamp = AC.currentTime + 0.4;
   playSeg(backingBuf, startStamp, trimSec, SONG.length + 1, SET.bgm / 100 * 0.9);
   playing = true; paused = false;
@@ -392,10 +432,11 @@ function finishGame(){
   const pct = max ? score / max * 100 : 0;
   const rank = pct >= 92 ? "S" : pct >= 82 ? "A" : pct >= 70 ? "B" : pct >= 55 ? "C" : "D";
   const clear = gauge >= 70;
+  $("resChara").src = window.__IMG[CHARAS[SET.chara].id + (clear ? "_win0" : "_lose0")];
   $("resRank").textContent = rank;
-  $("resRank").style.color = rank === "S" ? "#ffcf3f" : rank === "A" ? "#ff7ab0" : "#fff";
+  $("resRank").style.color = rank === "S" ? "#ff3fa4" : rank === "A" ? "#d0104c" : "#1b1030";
   $("resClear").textContent = clear ? "★ CLEAR! ★" : "FAILED…";
-  $("resClear").style.color = clear ? "#2fd65a" : "#ff5f5f";
+  $("resClear").style.color = clear ? "#1d9e42" : "#e02020";
   $("resScore").textContent = score.toLocaleString();
   $("resDetail").innerHTML =
     `難易度：${SET.dif.toUpperCase()}（Lv ${SONG.charts[SET.dif].level}）<br>MAX COMBO：${maxCombo}<br>` +
@@ -416,7 +457,7 @@ function judge(note, delta){
   if (kind === "PR") combo = 0; else { combo++; maxCombo = Math.max(maxCombo, combo); }
   gauge = Math.max(0, Math.min(100, gauge));
   judgeFx = { kind, until: performance.now() + 420 };
-  charaReact = { who: kind === "PR" ? "meMiss" : "me", until: performance.now() + 260 };
+  if (kind === "PR") triggerMiss(performance.now());
   if (kind !== "PR") playUnit(note.i, AC.currentTime);
 }
 function laneFromX(x){ const g = laneGeom(1); const l = Math.floor((x - g.x0) / g.laneW); return l >= 0 && l < 5 ? l : -1; }
@@ -434,7 +475,7 @@ function tapLane(lane){
   else if (!best || bestAbs > 0.22) {
     counts.PR++; combo = 0; gauge = Math.max(0, gauge - 1);
     judgeFx = { kind:"PR", until: performance.now() + 420 };
-    charaReact = { who:"meMiss", until: performance.now() + 260 };
+    triggerMiss(performance.now());
   }
 }
 cv.addEventListener("pointerdown", e => {
@@ -453,28 +494,42 @@ function laneGeom(p){
   const y = farY + (judgeY - farY) * p, half = W * 0.47;
   return { y, x0: cx - half, x1: cx + half, laneW: half * 2 / 5, judgeY };
 }
-function drawChip(x, y, s, label, col, miss){
-  ctx.save(); ctx.translate(x, y);
-  ctx.fillStyle = col; ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(-s/2, -s/2, s, s, 12); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#fff5f8"; ctx.beginPath(); ctx.arc(0, -s*0.08, s*0.26, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = "#78506e"; ctx.beginPath(); ctx.arc(0, -s*0.08, s*0.26, 0, Math.PI*2); ctx.stroke();
-  ctx.fillStyle = "#2b2b3c";
-  ctx.beginPath(); ctx.arc(-s*0.09, -s*0.1, s*0.035, 0, Math.PI*2); ctx.arc(s*0.09, -s*0.1, s*0.035, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = "#c85078"; ctx.lineWidth = 2.2; ctx.beginPath();
-  if (miss) ctx.arc(0, s*0.15, s*0.09, Math.PI*1.15, Math.PI*1.85); else ctx.arc(0, s*0.02, s*0.1, Math.PI*0.15, Math.PI*0.85);
-  ctx.stroke();
-  ctx.fillStyle = "#40284e"; ctx.font = `700 ${Math.max(10, s*0.17)}px sans-serif`; ctx.textAlign = "center";
-  ctx.fillText(label, 0, s*0.40);
-  ctx.restore();
+/* ===== キャラスプライト（本家アニメ素材・meta.json準拠） ===== */
+const ANIM = {
+  muse:  { fw:168, fh:210, states:{ idle:{n:12,fps:12,loop:true}, miss:{n:13,fps:12,loop:false}, fever:{n:16,fps:12,loop:true} } },
+  ako:   { fw:138, fh:210, states:{ idle:{n:12,fps:12,loop:true}, miss:{n:13,fps:12,loop:false}, fever:{n:16,fps:12,loop:true} } },
+  dummy: { fw:204, fh:210, states:{ idle:{n:12,fps:12,loop:true}, miss:{n:13,fps:12,loop:false}, fever:{n:16,fps:12,loop:true} } },
+};
+const spriteImgs = {};
+function spriteImg(id, st){
+  const key = id + "_" + st;
+  if (!spriteImgs[key]) { const im = new Image(); im.src = window.__IMG[key]; spriteImgs[key] = im; }
+  return spriteImgs[key];
 }
+function makeActor(id){ return { id, state:"idle", since:performance.now() }; }
+function actorSet(a, st, now){ if (a.state !== st) { a.state = st; a.since = now; } }
+function drawActor(a, cx, topY, now, label){
+  const meta = ANIM[a.id], st = meta.states[a.state];
+  const el = (now - a.since) / 1000;
+  let f = Math.floor(el * st.fps);
+  if (st.loop) f %= st.n; else f = Math.min(f, st.n - 1);
+  let dw = 96, dh = dw * meta.fh / meta.fw;
+  if (dh > 130) { dw = dw * 130 / dh; dh = 130; }
+  const img = spriteImg(a.id, a.state);
+  if (img.complete && img.naturalWidth) ctx.drawImage(img, f * meta.fw, 0, meta.fw, meta.fh, cx - dw / 2, topY, dw, dh);
+  ctx.fillStyle = "#fff"; ctx.font = "700 11px 'MPlusRounded',sans-serif"; ctx.textAlign = "center";
+  ctx.fillText(label, cx, topY + dh + 13);
+  return !st.loop && el >= st.n / st.fps;
+}
+let playerActor = makeActor("muse"), rivalActor = makeActor("dummy");
+function triggerMiss(now){ if (playerActor.state !== "miss") actorSet(playerActor, "miss", now); }
 function drawLoop(){
   if (!playing && cv.style.display === "none") return;
   requestAnimationFrame(drawLoop);
   const now = performance.now(), p = playing ? pos() : 0;
   ctx.clearRect(0, 0, W, H);
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#171736"); bg.addColorStop(1, "#0b0b22");
+  bg.addColorStop(0, "#241545"); bg.addColorStop(1, "#1b1030");
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const gF = laneGeom(0), gN = laneGeom(1);
   ctx.fillStyle = "#12122c"; ctx.beginPath();
@@ -496,7 +551,7 @@ function drawLoop(){
     if (n.judged) continue;
     const d = effDelta(n.t);
     if (d > 0.135) { n.judged = true; counts.M++; combo = 0; gauge = Math.max(0, gauge - 4.5);
-      judgeFx = { kind:"M", until: now + 420 }; charaReact = { who:"meMiss", until: now + 260 }; continue; }
+      judgeFx = { kind:"M", until: now + 420 }; triggerMiss(now); continue; }
     const pr = 1 - ((n.t - p) - SET.off / 1000) / (SET.lead / 1000);
     if (pr < -0.05 || pr > 1.12) continue;
     const g = laneGeom(Math.max(0, Math.min(1, pr)));
@@ -512,20 +567,25 @@ function drawLoop(){
     ctx.fillStyle = now < laneFlash[i] ? "rgba(255,255,255,.4)" : "rgba(20,20,45,.65)";
     ctx.beginPath(); ctx.roundRect(x + 4, gN.y + 10, gN.laneW - 8, H * 0.058, 9); ctx.fill(); ctx.stroke();
   }
-  // キャラ
-  const react = now < charaReact.until ? charaReact.who : "";
-  drawChip(W * 0.135, H * 0.115, 62, CHARAS[SET.chara].name, CHARAS[SET.chara].col, react === "meMiss");
-  drawChip(W * 0.865, H * 0.115, 62, "ライバル", "#d9e6ff", false);
+  // キャラ（本家スプライト）
+  const baseState = gauge >= 70 ? "fever" : "idle";
+  if (playerActor.state === "miss") {
+    if (drawActor(playerActor, W * 0.15, 46, now, CHARAS[SET.chara].name)) actorSet(playerActor, baseState, now);
+  } else {
+    actorSet(playerActor, baseState, now);
+    drawActor(playerActor, W * 0.15, 46, now, CHARAS[SET.chara].name);
+  }
+  drawActor(rivalActor, W * 0.85, 46, now, "ライバル");
   // HUD
-  ctx.fillStyle = "#ffe97a"; ctx.font = "700 16px sans-serif"; ctx.textAlign = "center";
+  ctx.fillStyle = "#ffe23a"; ctx.font = "16px 'DelaGothic',sans-serif"; ctx.textAlign = "center";
   ctx.fillText("SCORE " + String(score).padStart(7, "0"), W / 2, 24);
   ctx.fillStyle = "#26264e"; ctx.fillRect(W * 0.27, 32, W * 0.46, 9);
   ctx.fillStyle = gauge >= 70 ? "#2fd65a" : "#ff5f5f"; ctx.fillRect(W * 0.27, 32, W * 0.46 * gauge / 100, 9);
   ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.strokeRect(W * 0.27 + W * 0.46 * 0.7, 30, 1.5, 13);
-  if (combo >= 2) { ctx.fillStyle = "#fff"; ctx.font = "900 24px sans-serif"; ctx.fillText(combo + " COMBO", W / 2, H * 0.30); }
+  if (combo >= 2) { ctx.fillStyle = "#fff"; ctx.font = "24px 'DelaGothic',sans-serif"; ctx.fillText(combo + " COMBO", W / 2, H * 0.30); }
   if (judgeFx && now < judgeFx.until) {
-    const J = { P:["PERFECT","#ffd23f"], G:["GREAT","#ff7ab0"], GD:["GOOD","#6ec3ff"], PR:["POOR","#b9a7ff"], M:["MISS","#ff5f5f"] }[judgeFx.kind];
-    ctx.fillStyle = J[1]; ctx.font = "900 30px sans-serif"; ctx.fillText(J[0], W / 2, H * 0.70);
+    const J = { P:["PERFECT","#ffe23a"], G:["GREAT","#ff3fa4"], GD:["GOOD","#2ed8ff"], PR:["POOR","#b9a7ff"], M:["MISS","#ff5f5f"] }[judgeFx.kind];
+    ctx.fillStyle = J[1]; ctx.font = "30px 'DelaGothic',sans-serif"; ctx.fillText(J[0], W / 2, H * 0.70);
   }
   ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "900 19px sans-serif"; ctx.textAlign = "right";
   ctx.fillText(paused ? "▶" : "⏸", W - 12, 30);
