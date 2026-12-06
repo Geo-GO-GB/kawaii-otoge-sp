@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v6</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v6.2</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -125,7 +125,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v6</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v6.2</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -956,7 +956,7 @@ function quitPlay(){
 $("btnResume").addEventListener("click", () => beginResume());
 $("btnQuitPlay").addEventListener("click", () => quitPlay());
 function laneGeom(p){
-  const cx = W / 2, farY = H * 0.30, judgeY = H * 0.80;
+  const cx = W / 2, farY = H * 0.16, judgeY = H * 0.80;
   const y = farY + (judgeY - farY) * p, half = W * 0.47;
   return { y, x0: cx - half, x1: cx + half, laneW: half * 2 / 5, judgeY };
 }
@@ -1147,7 +1147,7 @@ function drawHUDHonke(){
   ctx.font = "30px 'DelaGothic',sans-serif"; ctx.textAlign = "center";
   ctx.fillStyle = CYN; ctx.fillText(sc, W/2 + 4, 60);
   outlineText(sc, W/2, 60, YEL, PK, 5);
-  const gx = W * 0.24, gw = W * 0.52, gy = 70;
+  const gx = W * 0.25, gw = W * 0.50, gy = 70;
   ctx.fillStyle = PK; paraPath(gx - 3, gy - 3, gw + 6, 24, 8); ctx.fill();
   ctx.fillStyle = "#3a2c5e"; paraPath(gx, gy, gw, 18, 6); ctx.fill();
   const seg = 24;
@@ -1182,8 +1182,8 @@ function drawActor(a, cx, topY, now, label){
   if (st.loop === true) f %= st.n;
   else if (st.loop === "hold") f = f < st.n ? f : st.ls + ((f - st.n) % (st.n - st.ls));
   else f = Math.min(f, st.n - 1);
-  let dw = 96, dh = dw * meta.fh / meta.fw;
-  if (dh > 118) { dw = dw * 118 / dh; dh = 118; }
+  let dw = 88, dh = dw * meta.fh / meta.fw;
+  if (dh > 96) { dw = dw * 96 / dh; dh = 96; }
   const key = a.id + "_" + a.state;
   const vsrc = a.vi ? varCanvas(key, a.vi) : null;
   const img = vsrc || spriteImg(a.id, a.state);
@@ -1251,21 +1251,21 @@ function drawLoop(){
   // HUD（本家 drawHUD 風）
   drawHUDHonke();
   // キャラ（本家スプライト）：HUD帯の下・レーン出現ラインの上に収める（レーンに被らない）
-  const charaTop = 104;
+  const charaTop = 8;
   if (outro) {
     actorSet(playerActor, outroClear ? "win" : "lose", now);
     actorSet(rivalActor, outroClear ? "lose" : "win", now);
-    drawActor(playerActor, W * 0.15, charaTop, now, CHARAS[SET.chara].name);
-    drawActor(rivalActor, W * 0.85, charaTop, now, "ライバル");
+    drawActor(playerActor, W * 0.135, charaTop, now, CHARAS[SET.chara].name);
+    drawActor(rivalActor, W * 0.865, charaTop, now, "ライバル");
   } else {
     const baseState = fever ? "fever" : "idle";
     if (playerActor.state === "miss") {
-      if (drawActor(playerActor, W * 0.15, charaTop, now, CHARAS[SET.chara].name)) actorSet(playerActor, baseState, now);
+      if (drawActor(playerActor, W * 0.135, charaTop, now, CHARAS[SET.chara].name)) actorSet(playerActor, baseState, now);
     } else {
       actorSet(playerActor, baseState, now);
-      drawActor(playerActor, W * 0.15, charaTop, now, CHARAS[SET.chara].name);
+      drawActor(playerActor, W * 0.135, charaTop, now, CHARAS[SET.chara].name);
     }
-    drawActor(rivalActor, W * 0.85, charaTop, now, "ライバル");
+    drawActor(rivalActor, W * 0.865, charaTop, now, "ライバル");
   }
   // アウトロ（本家仕様）：曲終了−0.4sで残ノーツを強制MISS＋勝敗ポーズ、8秒アドリブ→リザルト
   if (playing && !outro && p > SONG.length - 0.4) {
