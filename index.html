@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v4</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v5</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -82,6 +82,13 @@
   .srow span { flex:0 0 108px; color:var(--k); }
   .srow output { flex:0 0 62px; text-align:right; color:#d0104c; font-family:"DelaGothic",sans-serif; }
   input[type=range] { flex:1; accent-color:var(--p); height:28px; }
+  .songlist { width:100%; max-width:430px; display:flex; flex-direction:column; gap:12px; margin-bottom:14px; }
+  .songcard { background:#fff; color:var(--k); border:4px solid var(--k); box-shadow:6px 6px 0 var(--k); padding:12px 14px; cursor:pointer; transform:skewX(-3deg); }
+  .songcard > * { transform:skewX(3deg); }
+  .songcard.sel { background:#fff6b0; box-shadow:8px 8px 0 var(--p),8px 8px 0 4px var(--k); }
+  .songcard .songtitle { font-size:19px; }
+  .songcard .lvline { margin-top:6px; font-size:11px; font-weight:700; color:#5a4a78; }
+  #jukeLyr { margin-top:12px; min-height:24px; text-align:center; font-weight:700; font-size:15px; color:#d0104c; line-height:1.5; }
   #jukeProg { width:100%; height:12px; background:#e4dcf5; border:3px solid var(--k); margin-top:18px; overflow:hidden; }
   #jukeBar { height:100%; width:0%; background:linear-gradient(90deg,var(--p),var(--y)); }
   .credbox { width:100%; max-width:430px; font-size:13px; line-height:2; color:var(--k); font-weight:700;
@@ -103,7 +110,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v4</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v5</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -121,10 +128,9 @@
 
 <div class="scr" id="scr-songs">
   <div class="hdr"><div class="back" data-back="title">◀ もどる</div><div class="ttl">曲を選ぶ</div></div>
+  <div class="songlist" id="songList"></div>
   <div class="card">
-    <div class="songtitle" id="songTitle"></div>
-    <div class="songmeta" id="songMeta"></div>
-    <div class="difrow" id="difRow">
+    <div class="difrow" id="difRow" style="margin-top:0;">
       <div class="dif" data-d="easy">EASY<small></small></div>
       <div class="dif" data-d="normal">NORMAL<small></small></div>
       <div class="dif" data-d="hard">HARD<small></small></div>
@@ -163,9 +169,10 @@
     <div class="songmeta" id="jukeMeta"></div>
     <div id="jukeProg"><div id="jukeBar"></div></div>
     <div class="songmeta" id="jukeTime" style="text-align:right;">0:00 / 0:00</div>
+    <div id="jukeLyr"></div>
     <button class="bigbtn" id="btnJukePlay">▶ 再生</button>
   </div>
-  <div style="font-size:12px;color:#fff;margin-top:14px;font-weight:700;text-shadow:2px 2px 0 var(--k);">インスト曲のため歌詞はありません</div>
+  <div id="jukeNote" style="font-size:12px;color:#fff;margin-top:14px;font-weight:700;text-shadow:2px 2px 0 var(--k);">インスト曲のため歌詞はありません</div>
 </div>
 
 <div class="scr" id="scr-cred">
@@ -173,9 +180,8 @@
   <div class="credbox">
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
-    収録曲：スターライト・ラッシュ<br>
-    ジャンル：bright synth-pop (instrumental)<br>
-    スマホ版 v4：本家の曲・キー音データとキャラ素材を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>
+    収録曲：スターライト・ラッシュ／HELLO, MUSE<br>
+    スマホ版 v5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -222,7 +228,7 @@ document.querySelectorAll("[data-back]").forEach(el =>
   el.addEventListener("click", () => show(el.dataset.back)));
 
 /* ===== 設定（保存つき） ===== */
-const SET = Object.assign({ lead:2100, off:0, bgm:80, key:95, dif:"normal", chara:0 },
+const SET = Object.assign({ lead:2100, off:0, bgm:80, key:95, dif:"normal", chara:0, song:0 },
   JSON.parse(localStorage.getItem("hrgsp_set") || "{}"));
 function saveSet(){ localStorage.setItem("hrgsp_set", JSON.stringify(SET)); }
 function bindRange(id, out, fmt, apply){
@@ -256,40 +262,97 @@ function renderCharas(){
 renderCharas();
 $("btnChara").addEventListener("click", () => show("chara"));
 
-/* ===== 曲情報 ===== */
-$("songTitle").textContent = SONG.title;
-$("jukeTitle").textContent = SONG.title;
-const meta = `${SONG.genre}<br>BPM ${SONG.bpm} ・ ${Math.floor(SONG.length/60)}:${String(Math.floor(SONG.length%60)).padStart(2,"0")}`;
-$("songMeta").innerHTML = meta; $("jukeMeta").innerHTML = meta;
+/* ===== 曲情報（複数曲対応） ===== */
+let SONG = SONGS[Math.min(SET.song || 0, SONGS.length - 1)];
+SET.song = SONGS.indexOf(SONG);
+function songMetaHTML(s){ return `${s.genre}<br>BPM ${s.bpm} ・ ${Math.floor(s.length/60)}:${String(Math.floor(s.length%60)).padStart(2,"0")}`; }
+function renderSongList(){
+  const el = $("songList"); el.innerHTML = "";
+  SONGS.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "songcard" + (i === SET.song ? " sel" : "");
+    d.innerHTML = `<div class="songtitle">${s.title}</div><div class="songmeta">${songMetaHTML(s)}</div>` +
+      `<div class="lvline">EASY Lv${s.charts.easy.level} ・ NORMAL Lv${s.charts.normal.level} ・ HARD Lv${s.charts.hard.level}</div>`;
+    d.addEventListener("click", () => selectSong(i));
+    el.appendChild(d);
+  });
+}
 function renderDifs(){
   document.querySelectorAll("#difRow .dif").forEach(el => {
     const d = el.dataset.d;
     el.querySelector("small").textContent = "Lv " + SONG.charts[d].level + " / " + SONG.charts[d].notes.length + " notes";
     el.className = "dif" + (SET.dif === d ? (d === "easy" ? " selE" : d === "normal" ? " selN" : " selH") : "");
   });
-  const best = JSON.parse(localStorage.getItem("hrgsp_best_" + SET.dif) || "null");
+  const best = JSON.parse(localStorage.getItem("hrgsp_best_" + SONG.id + "_" + SET.dif) || "null");
   $("bestLine").textContent = best ? `ベスト: ${best.score.toLocaleString()}（${best.rank}）MAX ${best.combo}` : "ベスト: まだありません";
 }
 document.querySelectorAll("#difRow .dif").forEach(el =>
   el.addEventListener("click", () => { SET.dif = el.dataset.d; saveSet(); renderDifs(); }));
-renderDifs();
+function renderJukeInfo(){
+  $("jukeTitle").textContent = SONG.title;
+  $("jukeMeta").innerHTML = songMetaHTML(SONG);
+  $("jukeNote").textContent = SONG.lyr ? "歌詞表示つきで再生します" : "インスト曲のため歌詞はありません";
+  $("jukeLyr").textContent = "";
+}
+function selectSong(i){
+  if (i === SET.song) { renderSongList(); return; }
+  SET.song = i; SONG = SONGS[i]; saveSet();
+  stopPreview(); stopJuke();
+  renderSongList(); renderDifs(); renderJukeInfo();
+  setAudioSrcs().then(() => { if ($("scr-songs").classList.contains("on")) startPreview(); });
+}
+/* 歌詞：現在のフレーズ（本家の lyrAt と同じく表示窓で判定） */
+function phraseAt(t){
+  if (!SONG.lyr) return null;
+  let best = null;
+  for (const ph of SONG.lyr.phrases) if (t >= ph.ws && t <= ph.we && (!best || ph.ws > best.ws)) best = ph;
+  return best;
+}
+function inInterlude(t){ return !!SONG.lyr && SONG.lyr.inter.some(iv => t >= iv[0] && t <= iv[1]); }
 
 /* ===== プレビュー / JUKEBOX ===== */
-const AUDIO_B64 = { backing: B64_BACKING, mix: B64_MIX, preview: B64_PREVIEW, keys: window.__KB.join("") };
-function b64Bytes(name){
-  const bin = atob(AUDIO_B64[name]), u8 = new Uint8Array(bin.length);
+function songB64(){
+  if (SONG.audio === "s2") { const j = a => (a || []).join(""); return { backing: j(window.__S2B), mix: j(window.__S2M), preview: j(window.__S2P), keys: j(window.__S2K) }; }
+  return { backing: B64_BACKING, mix: B64_MIX, preview: B64_PREVIEW, keys: window.__KB.join("") };
+}
+function b64Bytes(b64){
+  const bin = atob(b64), u8 = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
   return u8;
 }
 const audP = $("audPreview"), audM = $("audMix");
-audP.src = URL.createObjectURL(new Blob([b64Bytes("preview")], { type:"audio/mp4" }));
-audM.src = URL.createObjectURL(new Blob([b64Bytes("mix")], { type:"audio/mp4" }));
-function startPreview(){ audP.volume = 0.5; audP.play().catch(()=>{}); }
+const blobURLs = {};
+function audioURL(kind){
+  const key = SONG.id + "_" + kind;
+  if (!blobURLs[key]) blobURLs[key] = URL.createObjectURL(new Blob([b64Bytes(songB64()[kind])], { type:"audio/mp4" }));
+  return blobURLs[key];
+}
+/* 曲ごとの音声スクリプトを必要な時だけ動的ロード */
+const scriptLoads = {};
+function loadScriptOnce(src){
+  if (!scriptLoads[src]) scriptLoads[src] = new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+  return scriptLoads[src];
+}
+const songScriptPs = {};
+function ensureSongScripts(){
+  if (SONG.audio !== "s2") return Promise.resolve();
+  if (!songScriptPs[SONG.id]) songScriptPs[SONG.id] = Promise.all(SONG.files.map(loadScriptOnce));
+  return songScriptPs[SONG.id];
+}
+async function setAudioSrcs(){
+  await ensureSongScripts();
+  audP.src = audioURL("preview"); audM.src = audioURL("mix");
+}
+function startPreview(){ if (audP.src) { audP.volume = 0.5; audP.play().catch(()=>{}); } }
 function stopPreview(){ audP.pause(); }
 let jukePlaying = false;
 function stopJuke(){ audM.pause(); jukePlaying = false; $("btnJukePlay").textContent = "▶ 再生"; }
-$("btnJukePlay").addEventListener("click", () => {
+$("btnJukePlay").addEventListener("click", async () => {
   if (jukePlaying) { stopJuke(); return; }
+  await setAudioSrcs();
   audM.volume = SET.bgm / 100; audM.play().catch(()=>{});
   jukePlaying = true; $("btnJukePlay").textContent = "⏸ 一時停止";
 });
@@ -299,7 +362,12 @@ audM.addEventListener("timeupdate", () => {
   $("jukeBar").style.width = (audM.currentTime / audM.duration * 100) + "%";
   const f = s => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
   $("jukeTime").textContent = f(audM.currentTime) + " / " + f(audM.duration);
+  if (SONG.lyr) {
+    const ph = phraseAt(audM.currentTime);
+    $("jukeLyr").textContent = ph ? ph.evs.map(e => e[1]).join("") : (inInterlude(audM.currentTime) ? "♪" : "");
+  }
 });
+renderSongList(); renderDifs(); renderJukeInfo(); setAudioSrcs();
 
 /* ===== 画面遷移 ===== */
 $("btnStart").addEventListener("click", () => show("songs"));
@@ -308,21 +376,27 @@ $("btnSet").addEventListener("click", () => show("set"));
 $("btnCred").addEventListener("click", () => show("cred"));
 $("btnToSongs").addEventListener("click", () => show("songs"));
 
-/* ===== 音声ロード ===== */
+/* ===== 音声ロード（曲ごとにデコードしてキャッシュ） ===== */
 let AC = null, backingBuf = null, keysBuf = null, trimSec = 0, audioReady = false;
+const audioCache = {};
 async function ensureAudio(){
-  if (audioReady) return;
+  const c = audioCache[SONG.id];
+  if (c) { backingBuf = c.b; keysBuf = c.k; trimSec = c.trim; audioReady = true; return; }
+  audioReady = false;
   $("load").style.display = "flex";
   try {
     if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint:"interactive" }); }
-    const b = b64Bytes("backing"), k = b64Bytes("keys");
-    [backingBuf, keysBuf] = await Promise.all([
+    await ensureSongScripts();
+    const b64 = songB64();
+    const b = b64Bytes(b64.backing), k = b64Bytes(b64.keys);
+    const [bb, kk] = await Promise.all([
       AC.decodeAudioData(b.buffer.slice(0)), AC.decodeAudioData(k.buffer.slice(0))]);
     // AACの先頭無音（エンコーダ遅延）を実測して補正量にする
-    const d = backingBuf.getChannelData(0), sr = backingBuf.sampleRate;
-    trimSec = 0;
-    for (let i = 0; i < Math.min(d.length, sr * 0.3); i++) { if (Math.abs(d[i]) > 0.01) { trimSec = i / sr; break; } }
-    audioReady = true;
+    const d = bb.getChannelData(0), sr = bb.sampleRate;
+    let trim = 0;
+    for (let i = 0; i < Math.min(d.length, sr * 0.3); i++) { if (Math.abs(d[i]) > 0.01) { trim = i / sr; break; } }
+    audioCache[SONG.id] = { b: bb, k: kk, trim };
+    backingBuf = bb; keysBuf = kk; trimSec = trim; audioReady = true;
   } finally { $("load").style.display = "none"; }
 }
 function playSeg(buf, when, off, dur, vol){
@@ -383,10 +457,9 @@ function resize(){
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 window.addEventListener("resize", resize); resize();
-const LANE_COL = ["#ffffff","#2fd65a","#ff4545","#2fd65a","#ffffff"];
 let playing = false, paused = false, startStamp = 0, notes = [], autoList = [], autoPtr = 0;
 let score = 0, combo = 0, maxCombo = 0, gauge = 0, counts = { P:0, G:0, GD:0, PR:0, M:0 };
-let judgeFx = null, laneFlash = [0,0,0,0,0], schedTimer = null;
+let laneFlash = [-1e9,-1e9,-1e9,-1e9,-1e9], schedTimer = null;
 const pos = () => AC.currentTime - startStamp;
 const effDelta = nt => (pos() - nt) - SET.off / 1000;
 
@@ -400,7 +473,8 @@ async function startGame(){
   autoList = ch.auto.map(i => SONG.units[i]).sort((a, b) => a.t - b.t);
   autoPtr = 0;
   score = 0; combo = 0; maxCombo = 0; gauge = 0;
-  counts = { P:0, G:0, GD:0, PR:0, M:0 }; judgeFx = null;
+  counts = { P:0, G:0, GD:0, PR:0, M:0 }; judgePops = []; hitFx = [];
+  laneFlash = [-1e9,-1e9,-1e9,-1e9,-1e9];
   playerActor = makeActor(CHARAS[SET.chara].id); rivalActor = makeActor("dummy");
   startStamp = AC.currentTime + 0.4;
   playSeg(backingBuf, startStamp, trimSec, SONG.length + 1, SET.bgm / 100 * 0.9);
@@ -441,8 +515,8 @@ function finishGame(){
   $("resDetail").innerHTML =
     `難易度：${SET.dif.toUpperCase()}（Lv ${SONG.charts[SET.dif].level}）<br>MAX COMBO：${maxCombo}<br>` +
     `PERFECT ${counts.P} / GREAT ${counts.G} / GOOD ${counts.GD}<br>POOR ${counts.PR} / MISS ${counts.M}<br>ゲージ：${Math.floor(gauge)}%`;
-  const prev = JSON.parse(localStorage.getItem("hrgsp_best_" + SET.dif) || "null");
-  if (!prev || score > prev.score) localStorage.setItem("hrgsp_best_" + SET.dif, JSON.stringify({ score, rank, combo: maxCombo }));
+  const prev = JSON.parse(localStorage.getItem("hrgsp_best_" + SONG.id + "_" + SET.dif) || "null");
+  if (!prev || score > prev.score) localStorage.setItem("hrgsp_best_" + SONG.id + "_" + SET.dif, JSON.stringify({ score, rank, combo: maxCombo }));
   renderDifs();
   show("result");
 }
@@ -456,14 +530,16 @@ function judge(note, delta){
   counts[kind]++;
   if (kind === "PR") combo = 0; else { combo++; maxCombo = Math.max(maxCombo, combo); }
   gauge = Math.max(0, Math.min(100, gauge));
-  judgeFx = { kind, until: performance.now() + 420 };
+  judgePops.push({ l: note.lane, j: kind === "GD" ? "O" : kind, t0: performance.now(), dt: delta });
+  lastJudgeAt = performance.now();
+  if (kind !== "PR") hitFx.push({ l: note.lane, j: kind, t0: performance.now() });
   if (kind === "PR") triggerMiss(performance.now());
   if (kind !== "PR") playUnit(note.i, AC.currentTime);
 }
 function laneFromX(x){ const g = laneGeom(1); const l = Math.floor((x - g.x0) / g.laneW); return l >= 0 && l < 5 ? l : -1; }
 function tapLane(lane){
   if (!playing || paused || lane < 0) return;
-  laneFlash[lane] = performance.now() + 110;
+  laneFlash[lane] = performance.now();
   let best = null, bestAbs = 1e9;
   for (const n of notes) {
     if (n.judged || n.lane !== lane) continue;
@@ -474,7 +550,8 @@ function tapLane(lane){
   if (best && bestAbs <= 0.135) { best.n.judged = true; judge(best.n, best.d); }
   else if (!best || bestAbs > 0.22) {
     counts.PR++; combo = 0; gauge = Math.max(0, gauge - 1);
-    judgeFx = { kind:"PR", until: performance.now() + 420 };
+    judgePops.push({ l: lane, j: "PR", t0: performance.now(), dt: 0 });
+    lastJudgeAt = performance.now();
     triggerMiss(performance.now());
   }
 }
@@ -493,6 +570,207 @@ function laneGeom(p){
   const cx = W / 2, farY = H * 0.21, judgeY = H * 0.80;
   const y = farY + (judgeY - farY) * p, half = W * 0.47;
   return { y, x0: cx - half, x1: cx + half, laneW: half * 2 / 5, judgeY };
+}
+/* ===== 本家プレイ画面の描画部品（game_template.html の drawNote/drawReceptor/drawJudgePops/drawLanes/drawBG/drawHUD を移植） ===== */
+const COL = ["#FFFFFF","#FFD54A","#FF5FA2","#45D6F5","#FF8C3A"], SYM = ["circle","diamond","star","heart","tri"], NAVY = "#1E1B3A";
+const PK = "#1b1030", YEL = "#ffe23a", PNK = "#ff3fa4", CYN = "#2ed8ff", ORG = "#ff8a1f", LIM = "#9be22d";
+let judgePops = [], hitFx = [], lastJudgeAt = -1e9;
+function pillPath(x, y, w, h){
+  const r = h / 2;
+  ctx.beginPath();
+  ctx.moveTo(x - w/2 + r, y - h/2); ctx.lineTo(x + w/2 - r, y - h/2);
+  ctx.arc(x + w/2 - r, y, r, -Math.PI/2, Math.PI/2);
+  ctx.lineTo(x - w/2 + r, y + h/2);
+  ctx.arc(x - w/2 + r, y, r, Math.PI/2, Math.PI*1.5);
+  ctx.closePath();
+}
+function drawSymbol(kind, x, y, s, fill){
+  ctx.fillStyle = fill; ctx.beginPath();
+  if (kind === "circle") ctx.arc(x, y, s*0.5, 0, 7);
+  else if (kind === "diamond"){ ctx.moveTo(x, y-s*0.62); ctx.lineTo(x+s*0.5, y); ctx.lineTo(x, y+s*0.62); ctx.lineTo(x-s*0.5, y); ctx.closePath(); }
+  else if (kind === "star"){ for (let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, rr=i%2?s*0.27:s*0.64; ctx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr+s*0.05); } ctx.closePath(); }
+  else if (kind === "heart"){ const r=s*0.3; ctx.moveTo(x, y+s*0.52);
+    ctx.bezierCurveTo(x-s*0.15, y+s*0.36, x-s*0.62, y+s*0.12, x-s*0.6, y-s*0.16);
+    ctx.arc(x-r, y-s*0.16, r, Math.PI, 0); ctx.arc(x+r, y-s*0.16, r, Math.PI, 0);
+    ctx.bezierCurveTo(x+s*0.62, y+s*0.12, x+s*0.15, y+s*0.36, x, y+s*0.52); ctx.closePath(); }
+  else if (kind === "tri"){ ctx.moveTo(x, y-s*0.55); ctx.lineTo(x+s*0.6, y+s*0.45); ctx.lineTo(x-s*0.6, y+s*0.45); ctx.closePath(); }
+  ctx.fill();
+}
+function starPath(x, y, r){
+  ctx.beginPath();
+  for (let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, rr=i%2?r*0.45:r; ctx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); }
+  ctx.closePath(); ctx.fill();
+}
+function paraPath(x, y, w, h, sk){
+  ctx.beginPath(); ctx.moveTo(x+sk, y); ctx.lineTo(x+w, y); ctx.lineTo(x+w-sk, y+h); ctx.lineTo(x, y+h); ctx.closePath();
+}
+function outlineText(s, x, y, fill, stroke, lw){
+  ctx.lineJoin = "round"; ctx.lineWidth = lw || 6; ctx.strokeStyle = stroke || PK;
+  ctx.strokeText(s, x, y); ctx.fillStyle = fill; ctx.fillText(s, x, y);
+}
+let dotPat = null, dotPatK = null;
+function halftone(dark){
+  if (dark && dotPatK) return dotPatK; if (!dark && dotPat) return dotPat;
+  const c = document.createElement("canvas"); c.width = c.height = 14;
+  const x = c.getContext("2d"); x.fillStyle = dark ? PNK : "#fff";
+  x.beginPath(); x.arc(7, 7, 3.6, 0, 7); x.fill();
+  const pt = ctx.createPattern(c, "repeat");
+  if (dark) dotPatK = pt; else dotPat = pt;
+  return pt;
+}
+function bounceAt(t){ const ph = (((t / (60 / SONG.bpm)) % 1) + 1) % 1; return Math.exp(-ph * 5); }
+function drawBGPlay(t, fever){
+  const gr = ctx.createLinearGradient(0, 0, W, H);
+  if (fever){ const h = (t * 60) % 360;
+    gr.addColorStop(0, `hsl(${h},95%,62%)`); gr.addColorStop(0.5, `hsl(${(h+120)%360},95%,62%)`); gr.addColorStop(1, `hsl(${(h+240)%360},95%,62%)`);
+  } else {
+    gr.addColorStop(0, CYN); gr.addColorStop(0.35, "#8a6bff"); gr.addColorStop(0.62, PNK); gr.addColorStop(0.82, ORG); gr.addColorStop(1, YEL);
+  }
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W/2, H*0.42); ctx.rotate(t*0.12); ctx.fillStyle = "rgba(255,255,255,.16)";
+  for (let i=0;i<12;i++){ ctx.rotate(Math.PI/6); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(1500,-150); ctx.lineTo(1500,150); ctx.fill(); }
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = halftone(false); ctx.translate((t*20)%14, 0);
+  ctx.beginPath(); ctx.moveTo(-14,0); ctx.lineTo(520,0); ctx.lineTo(-14,520); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W+14,H); ctx.lineTo(W-540,H); ctx.lineTo(W+14,H-540); ctx.fill(); ctx.restore();
+  ctx.save(); const o = (t*60)%600; const sc = [YEL, LIM, CYN, PNK];
+  for (let k=-1;k<3;k++){ const x = k*600+o; ctx.globalAlpha = 0.55; ctx.fillStyle = sc[(k+4)%4];
+    ctx.beginPath(); ctx.moveTo(x,H); ctx.lineTo(x+70,H); ctx.lineTo(x+370,0); ctx.lineTo(x+330,0); ctx.fill(); }
+  ctx.restore();
+  if (fever){ ctx.save(); ctx.globalAlpha = 0.2 * bounceAt(t); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+}
+function drawNotePill(x, y, l, chord, laneW){
+  const NWp = laneW - 8, nh = laneW * 0.36, kw = NWp / 82, kh = nh / 36;
+  ctx.save();
+  pillPath(x + 2, y + 4, NWp + 6*kw, nh + 6*kh); ctx.fillStyle = "rgba(0,0,0,.33)"; ctx.fill();   // drop shadow
+  pillPath(x, y, NWp + 6*kw, nh + 6*kh); ctx.fillStyle = NAVY; ctx.fill();                        // navy outline
+  pillPath(x, y, NWp, nh); ctx.fillStyle = chord ? "#ffc400" : "#fff"; ctx.fill();                // rim (gold = simultaneous)
+  pillPath(x, y, NWp - 12*kw, nh - 12*kh); ctx.fillStyle = COL[l]; ctx.fill();                    // inner fill
+  if (l === 0){ ctx.strokeStyle = "#c9c6dc"; ctx.lineWidth = 1.5; ctx.stroke(); }                 // white lane visibility
+  ctx.save(); pillPath(x, y, NWp - 12*kw, nh - 12*kh); ctx.clip();                                // gloss
+  ctx.fillStyle = "rgba(255,255,255,.4)";
+  ctx.fillRect(x - NWp/2, y - nh/2, NWp, Math.max(0, (nh - 12*kh)/2 - 3)); ctx.restore();
+  drawSymbol(SYM[l], x, y + 1, 17 * kh, NAVY);
+  ctx.restore();
+}
+function drawReceptorPill(x, y, l, on, laneW){
+  const NWp = laneW - 8, nh = laneW * 0.36, kw = NWp / 82, kh = nh / 36;
+  ctx.save();
+  pillPath(x, y, NWp + 6*kw, nh + 6*kh); ctx.fillStyle = NAVY; ctx.fill();
+  pillPath(x, y, NWp, nh); ctx.fillStyle = on ? COL[l] : "#2c2650"; ctx.fill();
+  ctx.lineWidth = 4 * kw; ctx.strokeStyle = COL[l]; ctx.stroke();
+  drawSymbol(SYM[l], x, y + 1, 17 * kh, on ? NAVY : COL[l]);
+  ctx.restore();
+}
+function drawKeyChip(cx, cy, l, on, laneW){
+  const w = Math.min(laneW - 8, 84), h = 40, p = on ? 5 : 0;
+  ctx.save();
+  ctx.fillStyle = PK; paraPath(cx - w/2, cy - h/2 + 7, w, h, 12); ctx.fill();
+  ctx.fillStyle = COL[l]; paraPath(cx - w/2, cy - h/2 + p, w, h, 12); ctx.fill();
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = "rgba(255,255,255,.47)"; paraPath(cx - w/2 + 8, cy - h/2 + 4 + p, w - 26, 9, 6); ctx.fill();
+  drawSymbol(SYM[l], cx, cy + 2 + p, 15, NAVY);
+  ctx.restore();
+}
+const POPNAME = { P:"PERFECT", G:"GREAT", O:"GOOD", PR:"POOR", M:"MISS" };
+const POPCOL = { P:YEL, G:PNK, O:LIM, PR:"#b9a7ff", M:"#9a94b8" };
+function drawJudgePops(now, judgeY){
+  const g = laneGeom(1);
+  for (let i = judgePops.length - 1; i >= 0; i--){
+    const pp = judgePops[i], k = (now - pp.t0) / 1000;
+    if (k > 0.5){ judgePops.splice(i, 1); continue; }
+    const x = Math.max(58, Math.min(W - 58, g.x0 + g.laneW * pp.l + g.laneW / 2)), y = judgeY - 54 - k * 34;
+    const sc = k < 0.08 ? 1.3 - 0.3 * (k / 0.08) : 1;
+    ctx.save();
+    ctx.globalAlpha = k > 0.35 ? Math.max(0, (0.5 - k) / 0.15) : 1;
+    ctx.translate(x, y); ctx.scale(sc, sc);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "23px 'DelaGothic',sans-serif";
+    ctx.fillStyle = pp.j === "P" ? PNK : CYN; ctx.fillText(POPNAME[pp.j], 2, 2);
+    outlineText(POPNAME[pp.j], 0, 0, POPCOL[pp.j], PK, 4);
+    if (pp.j === "G" || pp.j === "O"){ ctx.font = "12px 'DelaGothic',sans-serif"; outlineText(pp.dt < 0 ? "FAST" : "SLOW", 0, 21, pp.dt < 0 ? CYN : ORG, PK, 3); }
+    ctx.restore();
+  }
+}
+function drawHitFx(now, judgeY){
+  const g = laneGeom(1);
+  for (let i = hitFx.length - 1; i >= 0; i--){
+    const f = hitFx[i], k = (now - f.t0) / 350;
+    if (k >= 1){ hitFx.splice(i, 1); continue; }
+    const x = g.x0 + g.laneW * f.l + g.laneW / 2, laneW = g.laneW, ks = laneW / 88;
+    ctx.save(); ctx.globalAlpha = 1 - k;
+    ctx.strokeStyle = f.j === "P" ? YEL : (f.l === 0 ? "#fff" : COL[f.l]);
+    ctx.lineWidth = 8 * (1 - k) + 2;
+    pillPath(x, judgeY, (laneW - 2) + 55 * k, laneW * 0.36 + 42 * k); ctx.stroke();
+    for (let s = 0; s < 8; s++){
+      const a = s * Math.PI / 4 + k * 2, r = (30 + 62 * k) * ks;
+      ctx.fillStyle = [YEL, PNK, CYN, LIM][s % 4];
+      starPath(x + Math.cos(a) * r, judgeY + Math.sin(a) * r, (9 * (1 - k) + 2) * ks);
+    }
+    ctx.restore();
+  }
+}
+function drawComboOverlay(now){
+  if (combo < 3) return;
+  const fever = gauge >= 70;
+  const k = Math.max(0, 0.12 - (now - lastJudgeAt) / 1000) * 2.5;
+  ctx.save();
+  ctx.globalAlpha = 0.36; ctx.translate(W / 2, H * 0.44); ctx.scale(1 + k, 1 + k);
+  ctx.transform(1, 0, -0.18, 1, 0, 0);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const fs = Math.min(120, W * 0.30);
+  ctx.font = fs + "px 'DelaGothic',sans-serif";
+  ctx.fillStyle = fever ? CYN : PNK; ctx.fillText(combo, 8, 8);
+  ctx.fillStyle = fever ? YEL : "#fff"; ctx.fillText(combo, 0, 0);
+  ctx.font = (fs * 0.22) + "px 'DelaGothic',sans-serif"; ctx.fillStyle = YEL;
+  ctx.fillText("COMBO", 0, fs * 0.62);
+  ctx.restore();
+}
+function drawLyricsPlay(p){
+  if (!SONG.lyr) return;
+  const ph = phraseAt(p);
+  if (!ph && !inInterlude(p)) return;
+  ctx.save();
+  ctx.font = "700 17px 'MPlusRounded',sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  const text = ph ? ph.evs.map(e => e[1]).join("") : "♪";
+  let fs = 17, tw = ctx.measureText(text).width;
+  while (tw > W * 0.86 && fs > 10){ fs--; ctx.font = `700 ${fs}px 'MPlusRounded',sans-serif`; tw = ctx.measureText(text).width; }
+  const y = H * 0.245, pw = tw + 28;
+  ctx.fillStyle = "rgba(27,16,48,.85)";
+  ctx.beginPath(); ctx.roundRect(W/2 - pw/2, y - 15, pw, 30, 15); ctx.fill();
+  ctx.strokeStyle = PK; ctx.lineWidth = 2; ctx.stroke();
+  if (!ph){ ctx.fillStyle = PNK; ctx.textAlign = "center"; ctx.fillText("♪", W/2, y + 1); }
+  else {
+    let x = W/2 - tw/2;
+    for (const e of ph.evs){
+      const w = ctx.measureText(e[1]).width;
+      ctx.fillStyle = p >= e[0] ? PNK : "rgba(255,255,255,.45)";
+      ctx.fillText(e[1], x, y + 1); x += w;
+    }
+  }
+  ctx.restore();
+}
+function drawHUDHonke(){
+  ctx.save(); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = PNK; paraPath(W/2 - 64, 6, 64, 20, 7); ctx.fill();
+  ctx.strokeStyle = PK; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.font = "13px 'DelaGothic',sans-serif"; ctx.fillText("SCORE", W/2 - 54, 21);
+  const sc = String(Math.round(score)).padStart(7, "0");
+  ctx.font = "30px 'DelaGothic',sans-serif"; ctx.textAlign = "center";
+  ctx.fillStyle = CYN; ctx.fillText(sc, W/2 + 4, 60);
+  outlineText(sc, W/2, 60, YEL, PK, 5);
+  const gx = W * 0.24, gw = W * 0.52, gy = 70;
+  ctx.fillStyle = PK; paraPath(gx - 3, gy - 3, gw + 6, 24, 8); ctx.fill();
+  ctx.fillStyle = "#3a2c5e"; paraPath(gx, gy, gw, 18, 6); ctx.fill();
+  const seg = 24;
+  for (let i = 0; i < seg; i++){
+    if (gauge / 100 * seg <= i) break;
+    ctx.fillStyle = i / seg >= 0.7 ? PNK : CYN;
+    ctx.fillRect(gx + 8 + i * (gw - 16) / seg, gy + 3, (gw - 16) / seg - 2, 12);
+  }
+  ctx.fillStyle = PNK; ctx.fillRect(gx + gw * 0.7, gy - 6, 3, 30);
+  ctx.font = "10px 'DelaGothic',sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#fff";
+  ctx.fillText("CLEAR", gx + gw * 0.7 + 6, gy + 33);
+  ctx.restore();
 }
 /* ===== キャラスプライト（本家アニメ素材・meta.json準拠） ===== */
 const ANIM = {
@@ -517,8 +795,10 @@ function drawActor(a, cx, topY, now, label){
   if (dh > 130) { dw = dw * 130 / dh; dh = 130; }
   const img = spriteImg(a.id, a.state);
   if (img.complete && img.naturalWidth) ctx.drawImage(img, f * meta.fw, 0, meta.fw, meta.fh, cx - dw / 2, topY, dw, dh);
-  ctx.fillStyle = "#fff"; ctx.font = "700 11px 'MPlusRounded',sans-serif"; ctx.textAlign = "center";
-  ctx.fillText(label, cx, topY + dh + 13);
+  ctx.font = "700 11px 'MPlusRounded',sans-serif"; ctx.textAlign = "center";
+  ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = "#1b1030";
+  ctx.strokeText(label, cx, topY + dh + 13);
+  ctx.fillStyle = "#fff"; ctx.fillText(label, cx, topY + dh + 13);
   return !st.loop && el >= st.n / st.fps;
 }
 let playerActor = makeActor("muse"), rivalActor = makeActor("dummy");
@@ -527,48 +807,59 @@ function drawLoop(){
   if (!playing && cv.style.display === "none") return;
   requestAnimationFrame(drawLoop);
   const now = performance.now(), p = playing ? pos() : 0;
-  ctx.clearRect(0, 0, W, H);
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#241545"); bg.addColorStop(1, "#1b1030");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const gF = laneGeom(0), gN = laneGeom(1);
-  ctx.fillStyle = "#12122c"; ctx.beginPath();
-  ctx.moveTo(gF.x0, gF.y); ctx.lineTo(gF.x1, gF.y); ctx.lineTo(gN.x1, gN.y + H*0.055); ctx.lineTo(gN.x0, gN.y + H*0.055); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = "rgba(190,190,255,.4)"; ctx.lineWidth = 1.4;
-  for (let i = 0; i <= 5; i++) {
-    ctx.beginPath(); ctx.moveTo(gF.x0 + gF.laneW * i, gF.y); ctx.lineTo(gN.x0 + gN.laneW * i, gN.y + H*0.055); ctx.stroke();
+  const fever = gauge >= 70;
+  drawBGPlay(p, fever);
+  const gF = laneGeom(0), gN = laneGeom(1), judgeY = gN.y;
+  // ハイウェイ枠（本家 drawLanes：PK→白→#211640 の三重枠）
+  const top = gF.y - 12, bottom = judgeY + 84;
+  ctx.fillStyle = PK; ctx.fillRect(gN.x0 - 12, top, gN.laneW * 5 + 24, bottom - top);
+  ctx.fillStyle = "#fff"; ctx.fillRect(gN.x0 - 7, top + 5, gN.laneW * 5 + 14, bottom - top - 10);
+  ctx.fillStyle = "#211640"; ctx.fillRect(gN.x0 - 3, top + 9, gN.laneW * 5 + 6, bottom - top - 18);
+  for (let l = 0; l < 5; l++) {
+    const x = gN.x0 + gN.laneW * l;
+    ctx.fillStyle = COL[l] + "16"; ctx.fillRect(x, top + 9, gN.laneW, judgeY - top - 9);
+    const fl = Math.max(now < laneFlash[l] + 110 ? 0.55 : 0, 1 - (now - laneFlash[l]) / 250);
+    if (fl > 0) {
+      const gr = ctx.createLinearGradient(0, judgeY, 0, judgeY - 300);
+      gr.addColorStop(0, COL[l] + "bb"); gr.addColorStop(1, COL[l] + "00");
+      ctx.save(); ctx.globalAlpha = Math.min(1, fl); ctx.fillStyle = gr;
+      ctx.fillRect(x, judgeY - 300, gN.laneW, 300); ctx.restore();
+    }
+    ctx.strokeStyle = "rgba(255,255,255,.19)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, top + 9); ctx.lineTo(x, judgeY); ctx.stroke();
   }
-  const beat = 60 / SONG.bpm;
-  ctx.strokeStyle = "rgba(190,190,255,.14)";
-  for (let b = Math.max(0, Math.floor(p / beat)); b * beat < p + SET.lead / 1000 + beat; b++) {
-    const pr = 1 - (b * beat - p) / (SET.lead / 1000);
-    if (pr < 0 || pr > 1) continue;
-    const g = laneGeom(pr);
-    ctx.beginPath(); ctx.moveTo(g.x0, g.y); ctx.lineTo(g.x1, g.y); ctx.stroke();
-  }
-  // ノーツ
+  drawComboOverlay(now);
+  // ノーツ（同時押しは金リム）
+  const vis = [];
   for (const n of notes) {
     if (n.judged) continue;
     const d = effDelta(n.t);
     if (d > 0.135) { n.judged = true; counts.M++; combo = 0; gauge = Math.max(0, gauge - 4.5);
-      judgeFx = { kind:"M", until: now + 420 }; triggerMiss(now); continue; }
+      judgePops.push({ l: n.lane, j: "M", t0: now, dt: 0.2 }); lastJudgeAt = now; triggerMiss(now); continue; }
     const pr = 1 - ((n.t - p) - SET.off / 1000) / (SET.lead / 1000);
     if (pr < -0.05 || pr > 1.12) continue;
-    const g = laneGeom(Math.max(0, Math.min(1, pr)));
-    const x = g.x0 + g.laneW * n.lane, h = g.laneW * 0.34;
-    ctx.fillStyle = LANE_COL[n.lane]; ctx.strokeStyle = "#10101e"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(x + 3, g.y - h / 2, g.laneW - 6, h, h / 2); ctx.fill(); ctx.stroke();
+    vis.push({ n, y: laneGeom(Math.max(0, Math.min(1, pr))).y });
   }
-  // 判定ライン＋ボタン
-  ctx.fillStyle = "#ffd23f"; ctx.fillRect(gN.x0 - 4, gN.y - 2, gN.laneW * 5 + 8, 4);
-  for (let i = 0; i < 5; i++) {
-    const x = gN.x0 + gN.laneW * i;
-    ctx.strokeStyle = LANE_COL[i]; ctx.lineWidth = 3;
-    ctx.fillStyle = now < laneFlash[i] ? "rgba(255,255,255,.4)" : "rgba(20,20,45,.65)";
-    ctx.beginPath(); ctx.roundRect(x + 4, gN.y + 10, gN.laneW - 8, H * 0.058, 9); ctx.fill(); ctx.stroke();
-  }
+  const byTime = {};
+  for (const v of vis) { const key = Math.round(v.n.t * 1000); (byTime[key] = byTime[key] || []).push(v); }
+  const chordSet = new Set();
+  for (const key in byTime) if (byTime[key].length >= 2) byTime[key].forEach(v => chordSet.add(v.n));
+  vis.sort((a, b) => b.n.t - a.n.t);
+  for (const v of vis) drawNotePill(gN.x0 + gN.laneW * v.n.lane + gN.laneW / 2, v.y, v.n.lane, chordSet.has(v.n), gN.laneW);
+  // 判定ライン＋レセプター
+  ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(gN.x0, judgeY - 2, gN.laneW * 5, 4);
+  for (let l = 0; l < 5; l++)
+    drawReceptorPill(gN.x0 + gN.laneW * l + gN.laneW / 2, judgeY, l, now < laneFlash[l] + 110, gN.laneW);
+  drawJudgePops(now, judgeY);
+  drawHitFx(now, judgeY);
+  // キーチップ（本家キーインジケータ風）
+  for (let l = 0; l < 5; l++)
+    drawKeyChip(gN.x0 + gN.laneW * l + gN.laneW / 2, judgeY + 52, l, now < laneFlash[l] + 110, gN.laneW);
+  drawLyricsPlay(p);
+  // HUD（本家 drawHUD 風）
+  drawHUDHonke();
   // キャラ（本家スプライト）
-  const baseState = gauge >= 70 ? "fever" : "idle";
+  const baseState = fever ? "fever" : "idle";
   if (playerActor.state === "miss") {
     if (drawActor(playerActor, W * 0.15, 46, now, CHARAS[SET.chara].name)) actorSet(playerActor, baseState, now);
   } else {
@@ -576,24 +867,22 @@ function drawLoop(){
     drawActor(playerActor, W * 0.15, 46, now, CHARAS[SET.chara].name);
   }
   drawActor(rivalActor, W * 0.85, 46, now, "ライバル");
-  // HUD
-  ctx.fillStyle = "#ffe23a"; ctx.font = "16px 'DelaGothic',sans-serif"; ctx.textAlign = "center";
-  ctx.fillText("SCORE " + String(score).padStart(7, "0"), W / 2, 24);
-  ctx.fillStyle = "#26264e"; ctx.fillRect(W * 0.27, 32, W * 0.46, 9);
-  ctx.fillStyle = gauge >= 70 ? "#2fd65a" : "#ff5f5f"; ctx.fillRect(W * 0.27, 32, W * 0.46 * gauge / 100, 9);
-  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.strokeRect(W * 0.27 + W * 0.46 * 0.7, 30, 1.5, 13);
-  if (combo >= 2) { ctx.fillStyle = "#fff"; ctx.font = "24px 'DelaGothic',sans-serif"; ctx.fillText(combo + " COMBO", W / 2, H * 0.30); }
-  if (judgeFx && now < judgeFx.until) {
-    const J = { P:["PERFECT","#ffe23a"], G:["GREAT","#ff3fa4"], GD:["GOOD","#2ed8ff"], PR:["POOR","#b9a7ff"], M:["MISS","#ff5f5f"] }[judgeFx.kind];
-    ctx.fillStyle = J[1]; ctx.font = "30px 'DelaGothic',sans-serif"; ctx.fillText(J[0], W / 2, H * 0.70);
-  }
-  ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "900 19px sans-serif"; ctx.textAlign = "right";
-  ctx.fillText(paused ? "▶" : "⏸", W - 12, 30);
+  // ポーズボタン
+  ctx.save();
+  ctx.fillStyle = PK; ctx.beginPath(); ctx.arc(W - 26, 24, 16, 0, 7); ctx.fill();
+  ctx.fillStyle = CYN; ctx.beginPath(); ctx.arc(W - 26, 24, 13, 0, 7); ctx.fill();
+  ctx.fillStyle = PK;
+  if (paused) { ctx.beginPath(); ctx.moveTo(W - 30, 17); ctx.lineTo(W - 30, 31); ctx.lineTo(W - 20, 24); ctx.closePath(); ctx.fill(); }
+  else { ctx.fillRect(W - 31, 17, 4, 14); ctx.fillRect(W - 24, 17, 4, 14); }
+  ctx.restore();
   if (paused) {
-    ctx.fillStyle = "rgba(5,5,20,.72)"; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#fff"; ctx.font = "900 28px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("PAUSE", W / 2, H * 0.46);
-    ctx.font = "700 15px sans-serif"; ctx.fillText("右上の ▶ で再開", W / 2, H * 0.52);
+    ctx.fillStyle = "rgba(27,16,48,.78)"; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "30px 'DelaGothic',sans-serif";
+    outlineText("PAUSE", W / 2, H * 0.46, YEL, PK, 6);
+    ctx.fillStyle = "#fff"; ctx.font = "700 15px 'MPlusRounded',sans-serif";
+    ctx.fillText("右上の ▶ で再開", W / 2, H * 0.52);
+    ctx.textBaseline = "alphabetic";
   }
   if (playing && p > SONG.length + 1.2) finishGame();
 }
