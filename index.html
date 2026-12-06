@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v5.1</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v5.2</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -110,7 +110,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v5.1</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v5.2</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -554,6 +554,12 @@ function tapLane(lane){
     judgePops.push({ l: lane, j: "PR", t0: performance.now(), dt: 0 });
     lastJudgeAt = performance.now();
     triggerMiss(performance.now());
+    // 空打ち：そのレーンの最後のノーツの音を通常音量で鳴らす（本家仕様。過去ノーツが無いレーンは無音）
+    const pNow = pos();
+    for (let i = notes.length - 1; i >= 0; i--) {
+      const n = notes[i];
+      if (n.lane === lane && n.t <= pNow + 0.001) { playUnit(n.i, AC.currentTime); break; }
+    }
   }
 }
 cv.addEventListener("pointerdown", e => {
@@ -830,6 +836,10 @@ function drawLoop(){
     ctx.beginPath(); ctx.moveTo(x, top + 9); ctx.lineTo(x, judgeY); ctx.stroke();
   }
   drawComboOverlay(now);
+  // 判定ライン＋レセプター（本家順：レセプターを先に描き、ノーツが手前に重なる）
+  ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(gN.x0, judgeY - 2, gN.laneW * 5, 4);
+  for (let l = 0; l < 5; l++)
+    drawReceptorPill(gN.x0 + gN.laneW * l + gN.laneW / 2, judgeY, l, now < laneFlash[l] + 110, gN.laneW);
   // ノーツ（同時押しは金リム）
   const vis = [];
   for (const n of notes) {
@@ -847,10 +857,6 @@ function drawLoop(){
   for (const key in byTime) if (byTime[key].length >= 2) byTime[key].forEach(v => chordSet.add(v.n));
   vis.sort((a, b) => b.n.t - a.n.t);
   for (const v of vis) drawNotePill(gN.x0 + gN.laneW * v.n.lane + gN.laneW / 2, v.y, v.n.lane, chordSet.has(v.n), gN.laneW);
-  // 判定ライン＋レセプター
-  ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(gN.x0, judgeY - 2, gN.laneW * 5, 4);
-  for (let l = 0; l < 5; l++)
-    drawReceptorPill(gN.x0 + gN.laneW * l + gN.laneW / 2, judgeY, l, now < laneFlash[l] + 110, gN.laneW);
   drawJudgePops(now, judgeY);
   drawHitFx(now, judgeY);
   // キーチップ（本家キーインジケータ風）
