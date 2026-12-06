@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.2</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.3</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -76,7 +76,7 @@
   .chara { background:#fff; border:4px solid var(--k); box-shadow:5px 5px 0 var(--k); padding:8px 4px 7px; text-align:center; cursor:pointer; color:var(--k); }
   .chara.sel { background:#fff6b0; box-shadow:7px 7px 0 var(--p),7px 7px 0 4px var(--k); }
   .chara .faceimg { width:100%; height:96px; object-fit:contain; display:block; }
-  .chara .nm { font-family:"DelaGothic",sans-serif; font-size:12px; margin-top:2px; line-height:1.25; }
+  .chara .nm { font-family:"DelaGothic",sans-serif; font-size:12px; margin-top:2px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .chara .ds { font-size:9px; color:#5a4a78; margin-top:3px; line-height:1.4; font-weight:700; }
   .panelw { width:100%; max-width:430px; background:#fff; color:var(--k); border:5px solid var(--k); box-shadow:10px 10px 0 var(--p),10px 10px 0 5px var(--k); padding:6px 16px 12px; }
   .srow { display:flex; align-items:center; gap:10px; padding:11px 2px; border-bottom:2px solid #e4dcf5; font-size:14px; font-weight:700; }
@@ -121,7 +121,7 @@
   .fixedbar { flex:none; }
   #jukeProg { cursor:pointer; }
   .jbbtn { flex:1; margin-top:0; padding:8px 0; font-size:14px; }
-  /* v7.2：曲カード右端の担当キャラ顔＋オート設定 */
+  /* v7.3：キャラ毎フォント（本家CHARAFONT）＋肌色ガードを本家仕様に統一 */
   .songcard { display:flex; align-items:center; gap:10px; }
   .songcard .songinfo { flex:1; min-width:0; }
   .songcard .songtitle { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -141,7 +141,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.2</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.3</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -234,7 +234,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.2：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>
+    スマホ版 v7.3：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -321,6 +321,10 @@ bindRange("setOff","setOffV", v => (v>0?"+":"")+v+"ms", v => SET.off = v);
 bindRange("setBgm","setBgmV", v => v+"%", v => SET.bgm = v);
 bindRange("setKey","setKeyV", v => v+"%", v => SET.key = v);
 
+/* ===== キャラ別フォント（本家 CHARAFONT をそのまま移植：名前・曲名・ネームプレートに使用） ===== */
+const CHARAFONT = { ketty:"'DelaGothic',sans-serif", devibo:"'RoundJP','DelaGothic',sans-serif", nicotine:"'YuseiJP','DelaGothic',sans-serif", typhoon:"'MochiyJP','DelaGothic',sans-serif", ryoko:"'KaiseiJP','DelaGothic',sans-serif", metarot:"'YujiJP','DelaGothic',sans-serif", takurowo:"'ZenMaruJP','DelaGothic',sans-serif", obo:"'AprilJP','DelaGothic',sans-serif", muse:"'DotJP','DelaGothic',sans-serif", wakaba:"'KiwiJP','DelaGothic',sans-serif", gayatto:"'ReggaeJP','DelaGothic',sans-serif", ako:"'KurenaidoJP','DelaGothic',sans-serif", akofes:"'RocknRollJP','DelaGothic',sans-serif", shizuka:"'ShipporiJP','DelaGothic',sans-serif", noriko:"'TrainOneJP','DelaGothic',sans-serif", theophilus:"'ZenOldMinchoJP','ShipporiJP',serif", hanta:"'HinaMinchoJP','ShipporiJP',serif", nemuru:"'ZenMaruBlackJP','DelaGothic',sans-serif", dapperb:"'DarumadropJP','DelaGothic',sans-serif", jojio:"'MPLUSRoundedJP','DelaGothic',sans-serif", ryokoakira:"'KaiseiJP','DelaGothic',sans-serif", elguccimorillo:"'KaiseiDecolJP','DelaGothic',sans-serif", dummy:"'DelaGothic',sans-serif" };
+const songFont = s => CHARAFONT[s.vocal] || CHARAFONT[s.chara] || "'DelaGothic',sans-serif";
+
 /* ===== カラーバリエーション（本家移植：色相LUT 0/120/180/300、肌色保護、対の色 PAIRV） ===== */
 const VARANG = [0,120,180,300], PAIRV = { 0:2, 1:3, 2:0, 3:1 };
 function hueMat(deg){ const a=deg*Math.PI/180, c=Math.cos(a), sn=Math.sin(a);
@@ -332,14 +336,17 @@ function satMat(k){ return [0.213+0.787*k, 0.715-0.715*k, 0.072-0.072*k,
           0.213-0.213*k, 0.715-0.715*k, 0.072+0.928*k]; }
 function matMul(A,B){ const o=[]; for(let r=0;r<3;r++) for(let c2=0;c2<3;c2++) o.push(A[r*3]*B[c2]+A[r*3+1]*B[3+c2]+A[r*3+2]*B[6+c2]); return o; }
 const VARMAT = {}; for (const a of [120,180,300]) VARMAT[a] = matMul(satMat(1.3), hueMat(a));
-function skinW(r, g, b){ // 0..1: 1 = 元の色を保持（明るい肌色・淡いピンク。V>=0.60 を保護）
+function skinW(r, g, b, who){ // 0..1: 1 = 元の色を保持（明るい肌色・淡いピンク。キャラ別設定含め本家と同一式）
   const mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx-mn; let h = 0;
   if (d > 0){ if (mx===r) h = ((g-b)/d)%6; else if (mx===g) h = (b-r)/d+2; else h = (r-g)/d+4; h *= 60; if (h<0) h += 360; }
   const sat = mx > 0 ? d/mx : 0, v = mx/255;
   const band = (x,lo,hi,f) => Math.max(0, Math.min(1, (Math.min(x-lo,hi-x))/f*0.5+0.5));
   const cl = x => Math.max(0, Math.min(1, x));
-  return Math.max(band(h,8,48,12)*cl((sat-0.05)/0.12)*cl((1-sat)/0.15)*cl((v-0.60)/0.16),
-                  band(h,330,362,10)*cl((v-0.66)/0.12)*cl((0.68-sat)/0.15));
+  let w = Math.max(band(h,8,48,12)*cl((sat-0.05)/0.12)*cl((1-sat)/0.15)*cl((v-0.60)/0.16),
+                   band(h,330,362,10)*cl((v-0.66)/0.12)*cl((0.68-sat)/0.15));
+  if (who === "typhoon") w = Math.max(w, band(h,10,50,10)*cl((sat-0.45)/0.20)*cl((v-0.40)/0.15)); // 本家個別設定：褐色肌向けに帯域を拡大
+  if (who === "dapperb") w = Math.max(w, band(h,10,50,10)*cl((sat-0.45)/0.20)); // 本家個別設定：彩度の帯域を拡大
+  return w;
 }
 const varCanvasCache = {}, varURLCache = {}, stillImgs = {};
 function stillImg(key){ // __IMG の静止画/シートを Image として取得（キャッシュ）。未ロードなら null
@@ -357,11 +364,12 @@ function varCanvas(key, vi){ // キー（例 muse_idle）のバリエーショ�
   const c2 = document.createElement("canvas"); c2.width = w; c2.height = h;
   const x = c2.getContext("2d"); x.drawImage(im, 0, 0);
   const id = x.getImageData(0, 0, w, h), d = id.data, M = VARMAT[VARANG[vi]], lut = new Map();
+  const who = key.slice(0, key.lastIndexOf("_")); // キー（例 typhoon_idle）からキャラIDを取り出して肌色ガードの個別設定に渡す
   for (let i = 0; i < d.length; i += 4){
     if (d[i+3] === 0) continue;
     const r = d[i], g = d[i+1], b = d[i+2], k = (r<<16)|(g<<8)|b;
     let o = lut.get(k);
-    if (!o){ const sw = skinW(r, g, b);
+    if (!o){ const sw = skinW(r, g, b, who);
       const nr = (M[0]*r+M[1]*g+M[2]*b)*(1-sw)+r*sw, ng = (M[3]*r+M[4]*g+M[5]*b)*(1-sw)+g*sw, nb = (M[6]*r+M[7]*g+M[8]*b)*(1-sw)+b*sw;
       o = [Math.max(0,Math.min(255,nr)), Math.max(0,Math.min(255,ng)), Math.max(0,Math.min(255,nb))]; lut.set(k, o); }
     d[i] = o[0]; d[i+1] = o[1]; d[i+2] = o[2];
@@ -414,6 +422,7 @@ function buildCharaCards(){
     const d = document.createElement("div");
     d.className = "chara" + (SET.chara === i ? " sel" : "");
     d.innerHTML = `<canvas class="animcv" width="252" height="192"></canvas><div class="nm">${c.name}</div><div class="ds">${c.ds}</div>`;
+    d.querySelector(".nm").style.fontFamily = CHARAFONT[c.id] || "'DelaGothic',sans-serif"; // 本家：キャラ名はそのキャラのフォント
     d.addEventListener("click", () => selectChara(i));
     row.appendChild(d);
     const card = { id:c.id, idx:i, el:d, cvs:d.querySelector("canvas"), state:"idle", since:performance.now(), visible:false };
@@ -421,7 +430,15 @@ function buildCharaCards(){
     if (charaIO) charaIO.observe(d);
     else { card.visible = true; ensureCharaSheets(c.id); }
   });
+  fitCharaNames();
 }
+function fitCharaNames(){ // 本家の fitLine 相当：キャラ名が1行に収まるよう自動縮小（フォント読込後にも再計測）
+  document.querySelectorAll("#charaRow .nm").forEach(nm => {
+    let fs = 12; nm.style.fontSize = fs + "px";
+    while (nm.scrollWidth > nm.clientWidth && fs > 8.5){ fs -= 0.5; nm.style.fontSize = fs + "px"; }
+  });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitCharaNames());
 function selectChara(i){
   SET.chara = i; saveSet();
   charaCards.forEach(c => c.el.classList.toggle("sel", c.idx === i));
@@ -471,6 +488,7 @@ function renderSongList(){
     d.innerHTML = `<div class="songinfo"><div class="songtitle">${s.title}</div><div class="songmeta">${songMetaHTML(s)}</div>` +
       `<div class="lvline">EASY Lv${s.levels.easy} ・ NORMAL Lv${s.levels.normal} ・ HARD Lv${s.levels.hard}</div></div>` +
       `<img class="songface" alt="">`;
+    d.querySelector(".songtitle").style.fontFamily = songFont(s); // 本家：曲名は担当キャラのフォント
     const fimg = d.querySelector("img.songface");
     const fu = window.__IMG && window.__IMG[(s.chara || "dummy") + "_face"];
     if (fu) fimg.src = fu; else fimg.style.display = "none";
@@ -574,6 +592,7 @@ function jbBuildList(){
     const d = document.createElement("div");
     d.className = "songcard" + (i === jb.idx ? " sel" : "");
     d.innerHTML = `<div class="songtitle" style="font-size:17px;">${s.title}</div><div class="songmeta">${s.genre}<br>${jbFmt(s.length)} ・ ${s.hasVocal ? "VOCAL：" + CHARAS.find(c => c.id === jbCharaOf(s)).name : "インスト"}</div>`;
+    d.querySelector(".songtitle").style.fontFamily = songFont(s); // 本家：JUKEBOXの曲名も担当キャラのフォント
     d.addEventListener("click", () => jbPlay(i));
     el.appendChild(d);
   });
@@ -1328,9 +1347,10 @@ function drawActor(a, cx, topY, now, label){
   const vsrc = a.vi ? varCanvas(key, a.vi) : null;
   const img = vsrc || spriteImg(a.id, a.state);
   if (img && (img.complete === undefined || img.complete) && (img.naturalWidth || img.width)) ctx.drawImage(img, f * meta.fw, 0, meta.fw, meta.fh, cx - dw / 2, topY, dw, dh);
-  let lfs = 11;
-  ctx.font = "700 11px 'MPlusRounded',sans-serif"; ctx.textAlign = "center";
-  while (ctx.measureText(label).width > 96 && lfs > 7) { lfs--; ctx.font = `700 ${lfs}px 'MPlusRounded',sans-serif`; }
+  let lfs = 12;
+  const lf = CHARAFONT[a.id] || "'MPlusRounded',sans-serif"; // 本家：ネームプレートの名前はそのキャラのフォント
+  ctx.font = `${lfs}px ${lf}`; ctx.textAlign = "center";
+  while (ctx.measureText(label).width > 96 && lfs > 7) { lfs--; ctx.font = `${lfs}px ${lf}`; }
   ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = "#1b1030";
   ctx.strokeText(label, cx, topY + dh + 13);
   ctx.fillStyle = "#fff"; ctx.fillText(label, cx, topY + dh + 13);
