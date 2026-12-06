@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.3</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.4</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -134,6 +134,32 @@
   .optchk.on { background:var(--y); }
   /* v7.1：キャラ選択カードのアニメキャンバス */
   .chara canvas.animcv { width:100%; height:96px; display:block; }
+
+  /* v7.4：キャラ選択カバーフロー */
+  .cfstage { position:relative; width:100%; max-width:430px; flex:1; min-height:0; overflow:hidden; perspective:720px; touch-action:none; }
+  .cfcard { position:absolute; left:50%; top:50%; width:200px; background:#fff; border:4px solid var(--k);
+    box-shadow:6px 6px 0 var(--k); padding:10px 6px 9px; text-align:center; color:var(--k); cursor:pointer; will-change:transform,opacity; }
+  .cfcard canvas.animcv { width:100%; height:196px; display:block; }
+  .cfcard .nm { font-family:"DelaGothic",sans-serif; font-size:15px; margin-top:3px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cfcard .ds { font-size:9.5px; color:#5a4a78; margin-top:3px; line-height:1.45; font-weight:700; min-height:28px; }
+  .cfcard.sel { background:#fff6b0; box-shadow:8px 8px 0 var(--p),8px 8px 0 4px var(--k); }
+  .cfnav { display:flex; align-items:center; gap:14px; margin-top:4px; }
+  .navbtn { background:#fff; border:3px solid var(--k); box-shadow:3px 3px 0 var(--k); color:var(--k);
+    font-family:"DelaGothic",sans-serif; font-size:14px; padding:7px 16px; cursor:pointer; transform:skewX(-10deg); }
+  .navbtn:active { transform:skewX(-10deg) scale(.96); }
+  .cfcount { font-family:"DelaGothic",sans-serif; font-size:14px; color:#fff; text-shadow:2px 2px 0 var(--k); min-width:64px; text-align:center; }
+  /* v7.4：曲選択（本家式・1曲表示） */
+  .songbig { display:flex; flex-direction:column; width:100%; }
+  #songSwipe { order:0; touch-action:none; }
+  #rivalCv { width:100%; height:158px; display:block; }
+  #songTitle { font-size:27px; text-align:center; margin-top:6px; white-space:nowrap; overflow:hidden; }
+  #songMetaBig { text-align:center; }
+  .songnav { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
+  .songidx { font-size:12px; color:#5a4a78; font-weight:700; font-family:"DelaGothic",sans-serif; }
+  .songbig #difRow { order:1; }
+  .songbig .best { order:2; }
+  .songbig .optrow { order:3; }
+  .songbig #btnPlay { order:4; }
 </style>
 </head>
 <body>
@@ -141,7 +167,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.3</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.4</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -153,7 +179,8 @@
 
 <div class="scr" id="scr-chara">
   <div class="hdr"><div class="back" data-back="title">◀ もどる</div><div class="ttl">キャラ選択</div></div>
-  <div class="chararow" id="charaRow"></div>
+  <div class="cfstage" id="cfStage"></div>
+  <div class="cfnav"><button class="navbtn" id="btnCfPrev">◀</button><div class="cfcount" id="cfCount"></div><button class="navbtn" id="btnCfNext">▶</button></div>
   <div class="colorrow" id="colorRow">
     <div class="cchip" data-v="0">カラー1</div>
     <div class="cchip" data-v="1">カラー2</div>
@@ -167,8 +194,13 @@
 
 <div class="scr" id="scr-songs">
   <div class="hdr"><div class="back" data-back="chara">◀ もどる</div><div class="ttl">曲を選ぶ</div></div>
-  <div class="scrollarea"><div class="songlist" id="songList" style="margin-bottom:2px;"></div></div>
-  <div class="card fixedbar" style="margin-top:12px;">
+  <div class="card fixedbar songbig" style="margin-top:2px;">
+    <div id="songSwipe">
+    <canvas id="rivalCv" width="800" height="320"></canvas>
+    <div class="songtitle" id="songTitle"></div>
+    <div class="songmeta" id="songMetaBig"></div>
+    <div class="songnav"><button class="navbtn" id="btnSongPrev">◀ 前の曲</button><div class="songidx" id="songIdx"></div><button class="navbtn" id="btnSongNext">次の曲 ▶</button></div>
+    </div>
     <div class="optrow">
       <label class="optchk" id="lblAuto"><input type="checkbox" id="chkAuto">オート</label>
       <label class="optchk" id="lblKeyOnly"><input type="checkbox" id="chkKeyOnly">ノーツ音のみ</label>
@@ -181,7 +213,7 @@
     <button class="bigbtn" id="btnPlay">▶ プレイ</button>
     <div class="best" id="bestLine"></div>
   </div>
-  <div style="font-size:12px;color:#fff;margin-top:14px;font-weight:700;text-shadow:2px 2px 0 var(--k);">選曲中はプレビューが流れます</div>
+  <div style="font-size:12px;color:#fff;margin-top:14px;font-weight:700;text-shadow:2px 2px 0 var(--k);">◀ ▶ ・スワイプで曲を切り替え（端でループ）／選曲中はプレビューが流れます</div>
 </div>
 
 <div class="scr" id="scr-set">
@@ -234,7 +266,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.3：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>
+    スマホ版 v7.4：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -402,72 +434,142 @@ function drawStripFit(x, id, st, el, W2, H2, vi, bottomPad){
   x.drawImage(img, f * meta.fw, 0, meta.fw, meta.fh, (W2 - dw) / 2, H2 - bp - dh, dw, dh);
   return true;
 }
-/* ===== キャラ選択（v7.1：全カード idle アニメ同時再生／選択した瞬間だけ good ワンショット） ===== */
+/* ===== キャラ選択（v7.4：カバーフロー式カルーセル。中央カードが大きく正面、両隣は3Dに傾いてチラ見え。中央のみアニメ再生） ===== */
 const charaCards = [];
-const charaIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es => {
-  es.forEach(e => {
-    const card = charaCards.find(c => c.el === e.target);
-    if (!card) return;
-    card.visible = e.isIntersecting;
-    if (card.visible) ensureCharaSheets(card.id); // 画面に入ったカードからシートを遅延読み込み
-  });
-}, { root: $("charaRow") }) : null;
+const cf = { pos: SET.chara || 0, target: SET.chara || 0, lastNow: 0, pendingGood: false, drag: null, moved: false };
+function cycOff(i, pos, n){ let o = (i - pos) % n; if (o > n / 2) o -= n; if (o < -n / 2) o += n; return o; }
+function cfIndex(){ const n = CHARAS.length; return ((Math.round(cf.target) % n) + n) % n; }
 function updateColorChips(){
   document.querySelectorAll("#colorRow .cchip").forEach(ch => ch.classList.toggle("on", +ch.dataset.v === (SET.charaColor || 0)));
 }
 function buildCharaCards(){
-  const row = $("charaRow"); row.innerHTML = ""; charaCards.length = 0;
+  const stage = $("cfStage"); stage.innerHTML = ""; charaCards.length = 0;
   updateColorChips();
   CHARAS.forEach((c, i) => {
     const d = document.createElement("div");
-    d.className = "chara" + (SET.chara === i ? " sel" : "");
-    d.innerHTML = `<canvas class="animcv" width="252" height="192"></canvas><div class="nm">${c.name}</div><div class="ds">${c.ds}</div>`;
+    d.className = "cfcard" + (i === cfIndex() ? " sel" : "");
+    d.innerHTML = `<canvas class="animcv" width="252" height="262"></canvas><div class="nm">${c.name}</div><div class="ds">${c.ds}</div>`;
     d.querySelector(".nm").style.fontFamily = CHARAFONT[c.id] || "'DelaGothic',sans-serif"; // 本家：キャラ名はそのキャラのフォント
-    d.addEventListener("click", () => selectChara(i));
-    row.appendChild(d);
-    const card = { id:c.id, idx:i, el:d, cvs:d.querySelector("canvas"), state:"idle", since:performance.now(), visible:false };
-    charaCards.push(card);
-    if (charaIO) charaIO.observe(d);
-    else { card.visible = true; ensureCharaSheets(c.id); }
+    d.addEventListener("click", () => cfTap(i));
+    stage.appendChild(d);
+    charaCards.push({ id:c.id, idx:i, el:d, cvs:d.querySelector("canvas"), state:"idle", since:performance.now(), staticState:"" });
   });
   fitCharaNames();
+  $("cfCount").textContent = (cfIndex() + 1) + " / " + CHARAS.length;
+  cfLayout();
 }
 function fitCharaNames(){ // 本家の fitLine 相当：キャラ名が1行に収まるよう自動縮小（フォント読込後にも再計測）
-  document.querySelectorAll("#charaRow .nm").forEach(nm => {
-    let fs = 12; nm.style.fontSize = fs + "px";
-    while (nm.scrollWidth > nm.clientWidth && fs > 8.5){ fs -= 0.5; nm.style.fontSize = fs + "px"; }
+  document.querySelectorAll("#cfStage .nm").forEach(nm => {
+    let fs = 15; nm.style.fontSize = fs + "px";
+    while (nm.scrollWidth > nm.clientWidth && fs > 9){ fs -= 0.5; nm.style.fontSize = fs + "px"; }
   });
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitCharaNames());
-function selectChara(i){
-  SET.chara = i; saveSet();
-  charaCards.forEach(c => c.el.classList.toggle("sel", c.idx === i));
-  const card = charaCards[i];
-  if (card) { card.state = "good"; card.since = performance.now(); ensureCharaSheets(card.id); }
-  warmVar(CHARAS[i].id, SET.charaColor || 0);
+function cfGo(i, good){
+  const n = CHARAS.length;
+  cf.target += cycOff(i, cf.target, n); // 最短方向へ（端はループ＝無限カルーセル）
+  if (good) cf.pendingGood = true;
+  const idx = cfIndex();
+  if (idx !== SET.chara) {
+    SET.chara = idx; saveSet();
+    warmVar(CHARAS[idx].id, SET.charaColor || 0);
+  }
+  charaCards.forEach(c => c.el.classList.toggle("sel", c.idx === idx));
+  $("cfCount").textContent = (idx + 1) + " / " + n;
+  ensureCharaSheets(CHARAS[idx].id);
 }
-function drawCharaCards(now){
+function cfTap(i){
+  if (cf.moved) return; // ドラッグ直後のクリックは無視
+  if (i === cfIndex() && Math.abs(cf.pos - cf.target) < 0.02) {
+    const card = charaCards[i]; // 中央カードのタップ＝goodワンショット
+    if (card) { card.state = "good"; card.since = performance.now(); ensureCharaSheets(card.id); }
+  } else cfGo(i, true); // 隣カードのタップ＝中央へ回して good
+}
+function cfLayout(){
+  const n = CHARAS.length;
   for (const card of charaCards) {
-    if (!card.visible) continue; // 画面外カードは描画しない
-    if (card.state === "good") {
-      const m = ANIM[card.id] && ANIM[card.id].states.good;
-      if (m && (now - card.since) / 1000 >= m.n / m.fps) { card.state = "idle"; card.since = now; }
+    const o = cycOff(card.idx, cf.pos, n), ao = Math.abs(o), el = card.el;
+    if (ao > 2.6) { el.style.opacity = "0"; el.style.pointerEvents = "none"; el.style.zIndex = "1"; continue; }
+    const x = o * 118, rz = -ao * 95, sc = 1 - Math.min(ao, 2) * 0.13;
+    el.style.transform = `translate(-50%,-50%) translateX(${x}px) translateZ(${rz}px) rotateY(${Math.max(-62, Math.min(62, o * 36))}deg) scale(${sc})`;
+    el.style.opacity = String(ao <= 1 ? 1 : Math.max(0, 1 - (ao - 1) * 0.9));
+    el.style.zIndex = String(30 - Math.round(ao * 10));
+    el.style.pointerEvents = "auto";
+  }
+}
+function drawFaceFallback(x, card){ // シート未ロード時のプレースホルダ（顔画像）
+  const face = stillImg(card.id + "_face");
+  if (face && face.complete && face.naturalWidth) {
+    let dw = card.cvs.width - 16, dh = dw * face.naturalHeight / face.naturalWidth;
+    if (dh > card.cvs.height - 8) { dh = card.cvs.height - 8; dw = dh * face.naturalWidth / face.naturalHeight; }
+    x.drawImage(face, (card.cvs.width - dw) / 2, (card.cvs.height - dh) / 2, dw, dh);
+  }
+}
+function drawCharaFlow(now){
+  const dt = cf.lastNow ? Math.min(100, now - cf.lastNow) : 16; cf.lastNow = now;
+  if (!cf.drag) {
+    const d = cf.target - cf.pos;
+    if (Math.abs(d) > 0.0005) {
+      cf.pos += d * Math.min(1, dt * 0.011); // スワイプ／ボタンの回転アニメ
+      if (Math.abs(cf.target - cf.pos) <= 0.002) cf.pos = cf.target;
+    } else if (cf.pendingGood) {
+      cf.pendingGood = false;
+      const card = charaCards[cfIndex()];
+      if (card) { card.state = "good"; card.since = now; }
     }
+  }
+  cfLayout();
+  const ci = cfIndex();
+  for (const card of charaCards) {
+    const o = cycOff(card.idx, cf.pos, CHARAS.length), ao = Math.abs(o);
+    if (ao > 2.2) continue;
+    if (ao < 1.6) ensureCharaSheets(card.id); // 中央と両隣のシートを先読み
     const x = card.cvs.getContext("2d");
-    x.clearRect(0, 0, card.cvs.width, card.cvs.height);
-    // 色バリエーションは選択中キャラのみ（他カードは通常色）
-    const vi = card.idx === SET.chara ? (SET.charaColor || 0) : 0;
-    if (!drawStripFit(x, card.id, card.state, (now - card.since) / 1000, card.cvs.width, card.cvs.height, vi, 4)) {
-      const face = stillImg(card.id + "_face"); // シート未ロード時のプレースホルダ（顔画像）
-      if (face && face.complete && face.naturalWidth) {
-        let dw = card.cvs.width - 16, dh = dw * face.naturalHeight / face.naturalWidth;
-        if (dh > card.cvs.height - 8) { dh = card.cvs.height - 8; dw = dh * face.naturalWidth / face.naturalHeight; }
-        x.drawImage(face, (card.cvs.width - dw) / 2, (card.cvs.height - dh) / 2, dw, dh);
+    if (card.idx === ci && ao < 0.5) { // 中央：idleループ／goodワンショット（アニメ再生）
+      if (card.state === "good") {
+        const m = ANIM[card.id] && ANIM[card.id].states.good;
+        if (m && (now - card.since) / 1000 >= m.n / m.fps) { card.state = "idle"; card.since = now; }
+      }
+      x.clearRect(0, 0, card.cvs.width, card.cvs.height);
+      // 色バリエーションは選択中（中央）キャラのみ（他カードは通常色）
+      if (!drawStripFit(x, card.id, card.state, (now - card.since) / 1000, card.cvs.width, card.cvs.height, SET.charaColor || 0, 4)) drawFaceFallback(x, card);
+      card.staticState = "";
+    } else { // 両隣：静止画（idle先頭フレーム）で軽く保つ。ロード状態が変わった時だけ描き直す
+      const img = stillImg(card.id + "_idle");
+      const ready = !!(img && img.complete && img.naturalWidth);
+      const st = ready ? "sheet" : "face";
+      if (card.staticState !== st) {
+        card.staticState = st;
+        x.clearRect(0, 0, card.cvs.width, card.cvs.height);
+        if (!drawStripFit(x, card.id, "idle", 0, card.cvs.width, card.cvs.height, 0, 4)) drawFaceFallback(x, card);
       }
     }
   }
 }
 buildCharaCards();
+/* カバーフローのスワイプ／ドラッグ（指に追随し、離すと最寄りのキャラにスナップ） */
+(() => {
+  const st = $("cfStage");
+  st.addEventListener("pointerdown", e => {
+    cf.drag = { x0: e.clientX, pos0: cf.pos }; cf.moved = false;
+    try { st.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  st.addEventListener("pointermove", e => {
+    if (!cf.drag) return;
+    const dx = e.clientX - cf.drag.x0;
+    if (Math.abs(dx) > 8) cf.moved = true;
+    if (cf.moved) { cf.pos = cf.drag.pos0 - dx / 118; cf.target = cf.pos; }
+  });
+  const end = () => {
+    if (!cf.drag) return;
+    const wasDrag = cf.moved; cf.drag = null;
+    if (wasDrag) { cfGo(Math.round(cf.pos), false); setTimeout(() => { cf.moved = false; }, 60); }
+  };
+  st.addEventListener("pointerup", end);
+  st.addEventListener("pointercancel", end);
+  $("btnCfPrev").addEventListener("click", () => cfGo(cfIndex() - 1, false));
+  $("btnCfNext").addEventListener("click", () => cfGo(cfIndex() + 1, false));
+})();
 document.querySelectorAll("#colorRow .cchip").forEach(ch =>
   ch.addEventListener("click", () => {
     SET.charaColor = +ch.dataset.v; saveSet();
@@ -479,23 +581,20 @@ $("btnCharaNext").addEventListener("click", () => show("songs"));
 /* ===== 曲情報（複数曲対応） ===== */
 let SONG = SONGS[Math.min(SET.song || 0, SONGS.length - 1)];
 SET.song = SONGS.indexOf(SONG);
-function songMetaHTML(s){ return `${s.genre}<br>BPM ${s.bpm} ・ ${Math.floor(s.length/60)}:${String(Math.floor(s.length%60)).padStart(2,"0")}`; }
-function renderSongList(){
-  const el = $("songList"); el.innerHTML = "";
-  SONGS.forEach((s, i) => {
-    const d = document.createElement("div");
-    d.className = "songcard" + (i === SET.song ? " sel" : "");
-    d.innerHTML = `<div class="songinfo"><div class="songtitle">${s.title}</div><div class="songmeta">${songMetaHTML(s)}</div>` +
-      `<div class="lvline">EASY Lv${s.levels.easy} ・ NORMAL Lv${s.levels.normal} ・ HARD Lv${s.levels.hard}</div></div>` +
-      `<img class="songface" alt="">`;
-    d.querySelector(".songtitle").style.fontFamily = songFont(s); // 本家：曲名は担当キャラのフォント
-    const fimg = d.querySelector("img.songface");
-    const fu = window.__IMG && window.__IMG[(s.chara || "dummy") + "_face"];
-    if (fu) fimg.src = fu; else fimg.style.display = "none";
-    d.addEventListener("click", () => selectSong(i));
-    el.appendChild(d);
-  });
+function fmtLen(sec){ return Math.floor(sec / 60) + ":" + String(Math.floor(sec % 60)).padStart(2, "0"); }
+/* ===== 曲選択（v7.4：本家式＝1曲を大きく表示。曲名は担当キャラのフォント、難易度別Lv/ノーツ数とベストを表示） ===== */
+function renderSongBig(){
+  const t = $("songTitle");
+  t.textContent = SONG.title;
+  t.style.fontFamily = songFont(SONG); // 本家：曲名は担当（ボーカル）キャラのフォント
+  let fs = 27; t.style.fontSize = fs + "px"; // 本家 fitLine 相当：1行に収まるよう自動縮小
+  while (t.scrollWidth > t.clientWidth && fs > 15){ fs -= 1; t.style.fontSize = fs + "px"; }
+  const voc = SONG.hasVocal ? (CHARAS.find(c => c.id === SONG.vocal) || {}).name : "なし";
+  const riv = (CHARAS.find(c => c.id === (SONG.chara || "dummy")) || {}).name || "";
+  $("songMetaBig").innerHTML = `${SONG.genre}<br>BPM ${SONG.bpm} ・ ${fmtLen(SONG.length)} ・ VOCAL：${voc} ／ RIVAL：${riv}`;
+  $("songIdx").textContent = (SET.song + 1) + " / " + SONGS.length;
 }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if ($("scr-songs").classList.contains("on")) renderSongBig(); });
 function renderDifs(){
   document.querySelectorAll("#difRow .dif").forEach(el => {
     const d = el.dataset.d;
@@ -508,11 +607,61 @@ function renderDifs(){
 document.querySelectorAll("#difRow .dif").forEach(el =>
   el.addEventListener("click", () => { SET.dif = el.dataset.d; saveSet(); renderDifs(); }));
 function selectSong(i){
-  if (i === SET.song) { renderSongList(); return; }
+  const n = SONGS.length;
+  i = ((i % n) + n) % n; // 端でループ（本家と同じ）
+  if (i === SET.song) { renderSongBig(); return; }
   SET.song = i; SONG = SONGS[i]; saveSet();
   stopPreview();
-  renderSongList(); renderDifs();
+  rivalSet(SONG.chara || "dummy");
+  renderSongBig(); renderDifs();
   setAudioSrcs().then(() => { if ($("scr-songs").classList.contains("on")) startPreview(); });
+}
+$("btnSongPrev").addEventListener("click", () => selectSong(SET.song - 1));
+$("btnSongNext").addEventListener("click", () => selectSong(SET.song + 1));
+/* スワイプで曲切り替え（本家の↑↓・ホイールに相当） */
+(() => {
+  const el = $("songSwipe"); let sx = null;
+  el.addEventListener("pointerdown", e => { sx = e.clientX; });
+  el.addEventListener("pointerup", e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (dx <= -48) selectSong(SET.song + 1);
+    else if (dx >= 48) selectSong(SET.song - 1);
+  });
+  el.addEventListener("pointercancel", () => { sx = null; });
+})();
+/* ===== 曲選択の担当キャラ（ライバル）アニメ表示（v7.1の仕組みを新レイアウトに再配置：feverループ＋0.15秒クロスフェード） ===== */
+const rivalView = { id:null, cur:null, prev:null, fadeT0:0 };
+function rivalSet(id){
+  if (rivalView.id === id && rivalView.cur) return;
+  rivalView.prev = rivalView.cur;
+  rivalView.cur = { id, since:performance.now() };
+  rivalView.id = id; rivalView.fadeT0 = performance.now();
+  ensureCharaSheets(id); // feverシートは表示時にオンデマンド読み込み（以降はキャッシュ）
+}
+function drawRival(now){
+  const cvs = $("rivalCv"); if (!cvs || !rivalView.cur) return;
+  const x = cvs.getContext("2d");
+  x.clearRect(0, 0, cvs.width, cvs.height);
+  const drawOne = (a, alpha) => {
+    x.save(); x.globalAlpha = alpha;
+    drawStripFit(x, a.id, "fever", (now - a.since) / 1000, cvs.width, cvs.height, 0, 34);
+    x.restore();
+  };
+  const k = Math.min(1, (now - rivalView.fadeT0) / 150);
+  if (rivalView.prev && k < 1) drawOne(rivalView.prev, 1 - k);
+  drawOne(rivalView.cur, rivalView.prev ? k : 1);
+  if (k >= 1) rivalView.prev = null;
+  const c = CHARAS.find(cc => cc.id === rivalView.id);
+  if (c) {
+    x.save();
+    x.font = "700 27px 'MPlusRounded',sans-serif"; x.textAlign = "center";
+    x.lineJoin = "round"; x.lineWidth = 5; x.strokeStyle = "#1b1030";
+    const label = "RIVAL： " + c.name;
+    x.strokeText(label, cvs.width / 2, cvs.height - 6);
+    x.fillStyle = "#fff"; x.fillText(label, cvs.width / 2, cvs.height - 6);
+    x.restore();
+  }
 }
 /* 歌詞：現在のフレーズ（本家の lyrAt と同じく表示窓で判定） */
 function phraseAtSong(s, t){
@@ -719,14 +868,15 @@ $("jukeProg").addEventListener("click", e => {
   const r = e.currentTarget.getBoundingClientRect();
   jbSeek(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * song.length);
 });
-renderSongList(); renderDifs(); setAudioSrcs();
+renderSongBig(); renderDifs(); rivalSet(SONG.chara || "dummy"); setAudioSrcs();
 
 
-/* キャラ選択のアニメループ（表示中だけ描く） */
+/* 選曲／キャラ選択 共通のアニメループ（表示中画面のものだけ描く） */
 let uiRaf = 0;
 function uiTick(now){
   uiRaf = 0;
-  if ($("scr-chara").classList.contains("on")) { drawCharaCards(now); uiRaf = requestAnimationFrame(uiTick); }
+  if ($("scr-songs").classList.contains("on")) { drawRival(now); uiRaf = requestAnimationFrame(uiTick); }
+  else if ($("scr-chara").classList.contains("on")) { drawCharaFlow(now); uiRaf = requestAnimationFrame(uiTick); }
 }
 function uiStart(){ if (!uiRaf) uiRaf = requestAnimationFrame(uiTick); }
 
