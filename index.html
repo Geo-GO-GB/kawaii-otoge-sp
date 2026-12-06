@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v6.2</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -71,12 +71,13 @@
     box-shadow:4px 4px 0 var(--k); font-family:"DelaGothic",sans-serif;
     font-size:15px; padding:9px 0; cursor:pointer; transform:skewX(-8deg); }
   .best { margin-top:10px; font-size:12px; color:#5a4a78; text-align:center; min-height:16px; font-weight:700; }
-  .chararow { display:flex; gap:10px; width:100%; max-width:430px; }
-  .chara { flex:1; background:#fff; border:4px solid var(--k); box-shadow:5px 5px 0 var(--k); padding:10px 4px 8px; text-align:center; cursor:pointer; color:var(--k); }
+  .chararow { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:100%; max-width:430px;
+    flex:1; min-height:0; overflow-y:auto; touch-action:pan-y; -webkit-overflow-scrolling:touch; align-content:start; padding:4px 2px 10px; }
+  .chara { background:#fff; border:4px solid var(--k); box-shadow:5px 5px 0 var(--k); padding:8px 4px 7px; text-align:center; cursor:pointer; color:var(--k); }
   .chara.sel { background:#fff6b0; box-shadow:7px 7px 0 var(--p),7px 7px 0 4px var(--k); }
-  .chara .faceimg { width:100%; height:132px; object-fit:contain; display:block; }
-  .chara .nm { font-family:"DelaGothic",sans-serif; font-size:15px; margin-top:2px; }
-  .chara .ds { font-size:10px; color:#5a4a78; margin-top:3px; line-height:1.4; font-weight:700; }
+  .chara .faceimg { width:100%; height:96px; object-fit:contain; display:block; }
+  .chara .nm { font-family:"DelaGothic",sans-serif; font-size:12px; margin-top:2px; line-height:1.25; }
+  .chara .ds { font-size:9px; color:#5a4a78; margin-top:3px; line-height:1.4; font-weight:700; }
   .panelw { width:100%; max-width:430px; background:#fff; color:var(--k); border:5px solid var(--k); box-shadow:10px 10px 0 var(--p),10px 10px 0 5px var(--k); padding:6px 16px 12px; }
   .srow { display:flex; align-items:center; gap:10px; padding:11px 2px; border-bottom:2px solid #e4dcf5; font-size:14px; font-weight:700; }
   .srow span { flex:0 0 108px; color:var(--k); }
@@ -115,7 +116,9 @@
   .cchip { flex:1; max-width:96px; text-align:center; padding:8px 0; border:3px solid var(--k); background:#fff; color:var(--k);
     font-family:"DelaGothic",sans-serif; font-size:13px; cursor:pointer; box-shadow:3px 3px 0 var(--k); transform:skewX(-8deg); }
   .cchip.on { background:var(--y); box-shadow:0 0 0 3px #fff,0 0 0 6px var(--k); }
-  #scr-juke, #scr-result { overflow-y:auto; }
+  #scr-result { overflow-y:auto; }
+  .scrollarea { flex:1; min-height:0; width:100%; max-width:430px; overflow-y:auto; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
+  .fixedbar { flex:none; }
   #jukeProg { cursor:pointer; }
   .jbbtn { flex:1; margin-top:0; padding:8px 0; font-size:14px; }
 </style>
@@ -125,7 +128,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v6.2</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -146,13 +149,13 @@
   </div>
   <div style="font-size:12px;color:#fff;margin-top:10px;font-weight:700;text-shadow:2px 2px 0 var(--k);">カラーバリエーション（ライバルが同じキャラのときだけ対の色になります）</div>
   <button class="bigbtn" id="btnCharaNext" style="max-width:430px;">▶ 曲を選ぶ</button>
-  <div style="font-size:12px;color:#fff;margin-top:14px;line-height:1.7;text-align:center;font-weight:700;text-shadow:2px 2px 0 var(--k);">選んだキャラがプレイ画面とリザルトに登場します。<br>ライバルはダミー固定です。</div>
+  <div style="font-size:12px;color:#fff;margin-top:14px;line-height:1.7;text-align:center;font-weight:700;text-shadow:2px 2px 0 var(--k);">選んだキャラがプレイ画面とリザルトに登場します。<br>ライバルは曲の担当キャラです。</div>
 </div>
 
 <div class="scr" id="scr-songs">
   <div class="hdr"><div class="back" data-back="chara">◀ もどる</div><div class="ttl">曲を選ぶ</div></div>
-  <div class="songlist" id="songList"></div>
-  <div class="card">
+  <div class="scrollarea"><div class="songlist" id="songList" style="margin-bottom:2px;"></div></div>
+  <div class="card fixedbar" style="margin-top:12px;">
     <div class="difrow" id="difRow" style="margin-top:0;">
       <div class="dif" data-d="easy">EASY<small></small></div>
       <div class="dif" data-d="normal">NORMAL<small></small></div>
@@ -187,8 +190,9 @@
 
 <div class="scr" id="scr-juke">
   <div class="hdr"><div class="back" data-back="title">◀ もどる</div><div class="ttl">JUKEBOX</div></div>
-  <div class="songlist" id="jbList"></div>
-  <div class="card">
+  <div class="scrollarea"><div class="songlist" id="jbList" style="margin-bottom:2px;"></div>
+  <div id="jukeNote" style="font-size:12px;color:#fff;margin:2px 0 10px;font-weight:700;text-shadow:2px 2px 0 var(--k);">フル再生（バッキング＋全キー音）で聴けます。担当キャラを4色で表示します</div></div>
+  <div class="card fixedbar" style="margin-top:12px;">
     <div class="songtitle" id="jukeTitle"></div>
     <div class="songmeta" id="jukeMeta"></div>
     <canvas id="jbCharaCv" width="800" height="230" style="width:100%;height:auto;display:block;margin-top:6px;"></canvas>
@@ -205,7 +209,6 @@
     <button class="bigbtn" id="btnJukePlay">▶ 再生</button>
     <button class="subbtn" id="btnJbShuffle">🔀 シャッフル OFF</button>
   </div>
-  <div id="jukeNote" style="font-size:12px;color:#fff;margin-top:14px;font-weight:700;text-shadow:2px 2px 0 var(--k);">フル再生（バッキング＋全キー音）で聴けます。担当キャラを4色で表示します</div>
 </div>
 
 <div class="scr" id="scr-cred">
@@ -213,8 +216,8 @@
   <div class="credbox">
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
-    収録曲：スターライト・ラッシュ／HELLO, MUSE<br>
-    スマホ版 v6：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>
+    収録曲：本家と同じ全22曲・全23キャラ<br>
+    スマホ版 v7：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -242,17 +245,32 @@
 <div id="rotate"><div class="phone">📱</div><div class="big">縦にしてね！</div><div>スマホ版は縦持ち専用です。<br>縦にすると自動で再開します。</div></div>
 <div id="load"><div class="spin"></div><div style="font-weight:900;">読み込み中…</div></div>
 <audio id="audPreview" loop preload="auto"></audio>
-<audio id="audMix" preload="auto"></audio>
 <script src="fonts.js"></script>
-<script src="img_muse.js"></script>
-<script src="img_ako.js"></script>
-<script src="img_dummy.js"></script>
+<script src="imgf_ketty.js"></script>
+<script src="imgf_devibo.js"></script>
+<script src="imgf_nicotine.js"></script>
+<script src="imgf_typhoon.js"></script>
+<script src="imgf_ryoko.js"></script>
+<script src="imgf_metarot.js"></script>
+<script src="imgf_takurowo.js"></script>
+<script src="imgf_obo.js"></script>
+<script src="imgf_muse.js"></script>
+<script src="imgf_wakaba.js"></script>
+<script src="imgf_ako.js"></script>
+<script src="imgf_akofes.js"></script>
+<script src="imgf_gayatto.js"></script>
+<script src="imgf_shizuka.js"></script>
+<script src="imgf_noriko.js"></script>
+<script src="imgf_theophilus.js"></script>
+<script src="imgf_hanta.js"></script>
+<script src="imgf_nemuru.js"></script>
+<script src="imgf_dapperb.js"></script>
+<script src="imgf_jojio.js"></script>
+<script src="imgf_ryokoakira.js"></script>
+<script src="imgf_elguccimorillo.js"></script>
+<script src="imgf_dummy.js"></script>
+<script src="charadata.js"></script>
 <script src="songdata.js"></script>
-<script src="d_backing.js"></script>
-<script src="d_mix.js"></script>
-<script src="d_keys1.js"></script>
-<script src="d_keys2.js"></script>
-<script src="d_keys3.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -306,7 +324,8 @@ function skinW(r, g, b){ // 0..1: 1 = 元の色を保持（明るい肌色・淡
                   band(h,330,362,10)*cl((v-0.66)/0.12)*cl((0.68-sat)/0.15));
 }
 const varCanvasCache = {}, varURLCache = {}, stillImgs = {};
-function stillImg(key){ // __IMG の静止画/シートを Image として取得（キャッシュ）
+function stillImg(key){ // __IMG の静止画/シートを Image として取得（キャッシュ）。未ロードなら null
+  if (!window.__IMG || !window.__IMG[key]) return null;
   if (!stillImgs[key]) { const im = new Image(); im.src = window.__IMG[key]; stillImgs[key] = im; }
   return stillImgs[key];
 }
@@ -315,7 +334,7 @@ function varCanvas(key, vi){ // キー（例 muse_idle）のバリエーショ�
   const ck = key + "|" + vi;
   if (varCanvasCache[ck]) return varCanvasCache[ck];
   const im = stillImg(key);
-  if (!im.complete || !im.naturalWidth) return null;
+  if (!im || !im.complete || !im.naturalWidth) return null;
   const w = im.naturalWidth, h = im.naturalHeight;
   const c2 = document.createElement("canvas"); c2.width = w; c2.height = h;
   const x = c2.getContext("2d"); x.drawImage(im, 0, 0);
@@ -340,14 +359,9 @@ function varURL(key, vi){ // <img> 用 dataURL（生成できなければ元のU
   if (!vc) return window.__IMG[key];
   varURLCache[ck] = vc.toDataURL("image/webp", 0.9); return varURLCache[ck];
 }
-function warmVar(id, vi){ if (!vi) return; for (const st of ["idle","miss","fever","good","win","lose","face","win0","lose0"]) varCanvas(id + "_" + st, vi); }
+function warmVar(id, vi){ if (!vi) return; for (const st of ["idle","miss","fever","good","win","lose","face"]) varCanvas(id + "_" + st, vi); }
 
-/* ===== キャラ（本家素材） ===== */
-const CHARAS = [
-  { id:"muse", name:"ミュズ", ds:"HRGの顔。冬仕様" },
-  { id:"ako", name:"アコ", ds:"エア弾き語り女子" },
-  { id:"dummy", name:"ダミー", ds:"対戦用の仮キャラ" },
-];
+/* ===== キャラ（本家素材。CHARAS / ANIM は charadata.js で定義） ===== */
 function renderCharas(){
   $("charaRow").innerHTML = "";
   document.querySelectorAll("#colorRow .cchip").forEach(ch => ch.classList.toggle("on", +ch.dataset.v === (SET.charaColor || 0)));
@@ -379,7 +393,7 @@ function renderSongList(){
     const d = document.createElement("div");
     d.className = "songcard" + (i === SET.song ? " sel" : "");
     d.innerHTML = `<div class="songtitle">${s.title}</div><div class="songmeta">${songMetaHTML(s)}</div>` +
-      `<div class="lvline">EASY Lv${s.charts.easy.level} ・ NORMAL Lv${s.charts.normal.level} ・ HARD Lv${s.charts.hard.level}</div>`;
+      `<div class="lvline">EASY Lv${s.levels.easy} ・ NORMAL Lv${s.levels.normal} ・ HARD Lv${s.levels.hard}</div>`;
     d.addEventListener("click", () => selectSong(i));
     el.appendChild(d);
   });
@@ -387,7 +401,7 @@ function renderSongList(){
 function renderDifs(){
   document.querySelectorAll("#difRow .dif").forEach(el => {
     const d = el.dataset.d;
-    el.querySelector("small").textContent = "Lv " + SONG.charts[d].level + " / " + SONG.charts[d].notes.length + " notes";
+    el.querySelector("small").textContent = "Lv " + SONG.levels[d] + " / " + SONG.notes[d] + " notes";
     el.className = "dif" + (SET.dif === d ? (d === "easy" ? " selE" : d === "normal" ? " selN" : " selH") : "");
   });
   const best = JSON.parse(localStorage.getItem("hrgsp_best_" + SONG.id + "_" + SET.dif) || "null");
@@ -417,8 +431,8 @@ function inInterlude(t){ return inInterludeSong(SONG, t); }
 
 /* ===== プレビュー / JUKEBOX ===== */
 function songB64For(s){
-  if (s.audio === "s2") { const j = a => (a || []).join(""); return { backing: j(window.__S2B), mix: j(window.__S2M), preview: j(window.__S2P), keys: j(window.__S2K) }; }
-  return { backing: B64_BACKING, mix: B64_MIX, preview: B64_PREVIEW, keys: window.__KB.join("") };
+  const A = window.__A7 || {}, j = a => (a || []).join("");
+  return { backing: j(A[s.id + "_backing"]), preview: j(A[s.id + "_preview"]), keys: j(A[s.id + "_keys"]) };
 }
 function songB64(){ return songB64For(SONG); }
 function b64Bytes(b64){
@@ -426,7 +440,7 @@ function b64Bytes(b64){
   for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
   return u8;
 }
-const audP = $("audPreview"), audM = $("audMix");
+const audP = $("audPreview");
 const blobURLs = {};
 function audioURL(kind){
   const key = SONG.id + "_" + kind;
@@ -444,24 +458,26 @@ function loadScriptOnce(src){
 }
 const songScriptPs = {};
 function ensureSongScriptsFor(s){
-  if (s.audio !== "s2") return Promise.resolve();
-  if (!songScriptPs[s.id]) songScriptPs[s.id] = Promise.all(s.files.map(loadScriptOnce));
+  if (!songScriptPs[s.id]) songScriptPs[s.id] = Promise.all(s.files.map(loadScriptOnce)).then(() => {
+    if (window.__SDATA && window.__SDATA[s.id]) Object.assign(s, window.__SDATA[s.id]); // units/charts/lyr を曲オブジェクトへ統合
+  });
   return songScriptPs[s.id];
 }
 function ensureSongScripts(){ return ensureSongScriptsFor(SONG); }
+/* キャラのスプライトシート（img_<id>.js）を必要時に動的ロード */
+function ensureCharaSheets(id){ return loadScriptOnce("img_" + id + ".js"); }
 async function setAudioSrcs(){
   await ensureSongScripts();
-  audP.src = audioURL("preview"); audM.src = audioURL("mix");
+  audP.src = audioURL("preview");
 }
 function startPreview(){ if (audP.src) { audP.volume = 0.5; audP.play().catch(()=>{}); } }
 function stopPreview(){ audP.pause(); }
 
 /* ===== JUKEBOX（本家仕様：フル再生＝バッキング＋全キー音ユニットのスケジュール再生） ===== */
 const JB_MOTIONS = ["fever","idle","good","miss","win","lose"];
-const JB_VOCAL = { hello_muse:"muse" }; // ボーカル曲の担当キャラ（無い曲はダミー）
 const jb = { idx:-1, playing:false, paused:false, shuffle:false, gen:0, startId:0, T0:0, timer:null, srcs:[], back:null, motIdx:0, motClock:0, lastTick:0, lastLyr:"", aud:null };
 function jbFmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0"); }
-function jbCharaOf(song){ return song.hasVocal ? (JB_VOCAL[song.id] || "muse") : "dummy"; }
+function jbCharaOf(song){ return song.vocal || song.chara || "dummy"; } // JUKEBOX表示キャラはボーカル優先（本家仕様）
 function jbSong(){ return SONGS[jb.idx] || null; }
 function jbStopSrcs(){
   jb.srcs.forEach(s => { try { s.stop(); } catch(e){} });
@@ -493,7 +509,7 @@ async function jbPlay(i){
   $("jukeLyr").textContent = ""; $("jukeLyrTr").textContent = ""; jb.lastLyr = "";
   $("load").style.display = "flex";
   let aud;
-  try { aud = await loadSongAudio(song); } finally { $("load").style.display = "none"; }
+  try { aud = await loadSongAudio(song); await ensureCharaSheets(jbCharaOf(song)); } finally { $("load").style.display = "none"; }
   if (myGen !== jb.gen || !$("scr-juke").classList.contains("on")) return;
   if (AC.state === "suspended") await AC.resume();
   jb.aud = aud;
@@ -734,6 +750,8 @@ const effDelta = nt => (pos() - nt) - SET.off / 1000;
 async function startGame(){
   stopPreview(); jbStopAll();
   await ensureAudio();
+  await ensureCharaSheets(CHARAS[SET.chara].id);
+  await ensureCharaSheets(SONG.chara || "dummy");
   if (AC.state === "suspended") await AC.resume();
   SCREENS.forEach(s => $("scr-"+s).classList.remove("on"));
   cv.style.display = "block";
@@ -747,11 +765,11 @@ async function startGame(){
   outro = false; outroAt = 0; outroClear = false;
   laneGhost = [null, null, null, null, null];
   cancelResume(); showPauseOv(false);
-  playerActor = makeActor(CHARAS[SET.chara].id); rivalActor = makeActor("dummy");
+  playerActor = makeActor(CHARAS[SET.chara].id); rivalActor = makeActor(SONG.chara || "dummy");
   playerActor.vi = SET.charaColor || 0;
   // ライバル規則（本家 v302）：対の色はライバルがプレイヤーと同キャラのときだけ。それ以外はカラー1
   rivalActor.vi = (rivalActor.id === playerActor.id) ? PAIRV[playerActor.vi] : 0;
-  warmVar(playerActor.id, playerActor.vi); warmVar("dummy", rivalActor.vi);
+  warmVar(playerActor.id, playerActor.vi); warmVar(rivalActor.id, rivalActor.vi);
   startStamp = AC.currentTime + 0.4;
   backingSrc = playSeg(backingBuf, startStamp, trimSec, SONG.length + 1, SET.bgm / 100 * 0.9);
   playing = true; paused = false;
@@ -818,7 +836,7 @@ function finishGame(){
   $("resClear").style.color = clear ? "#1d9e42" : "#e02020";
   $("resScore").textContent = score.toLocaleString();
   $("resDetail").innerHTML =
-    `難易度：${SET.dif.toUpperCase()}（Lv ${SONG.charts[SET.dif].level}）<br>MAX COMBO：${maxCombo}<br>` +
+    `難易度：${SET.dif.toUpperCase()}（Lv ${SONG.levels[SET.dif]}）<br>MAX COMBO：${maxCombo}<br>` +
     `PERFECT ${counts.P} / GREAT ${counts.G} / GOOD ${counts.GD} / MISS ${counts.M}<br>ゲージ：${Math.floor(gauge)}%`;
   const prev = JSON.parse(localStorage.getItem("hrgsp_best_" + SONG.id + "_" + SET.dif) || "null");
   if (!prev || score > prev.score) localStorage.setItem("hrgsp_best_" + SONG.id + "_" + SET.dif, JSON.stringify({ score, rank, combo: maxCombo }));
@@ -1161,15 +1179,11 @@ function drawHUDHonke(){
   ctx.fillText("CLEAR", gx + gw * 0.7 + 6, gy + 33);
   ctx.restore();
 }
-/* ===== キャラスプライト（本家アニメ素材・meta.json準拠） ===== */
-const ANIM = {
-  muse:  { fw:168, fh:210, states:{ idle:{n:12,fps:12,loop:true}, good:{n:13,fps:12,loop:false}, miss:{n:13,fps:12,loop:false}, fever:{n:16,fps:12,loop:true}, win:{n:16,fps:12,loop:"hold",ls:13}, lose:{n:16,fps:12,loop:"hold",ls:13} } },
-  ako:   { fw:138, fh:210, states:{ idle:{n:12,fps:12,loop:true}, good:{n:13,fps:12,loop:false}, miss:{n:13,fps:12,loop:false}, fever:{n:16,fps:12,loop:true}, win:{n:16,fps:12,loop:"hold",ls:13}, lose:{n:16,fps:12,loop:"hold",ls:13} } },
-  dummy: { fw:204, fh:210, states:{ idle:{n:12,fps:12,loop:true}, good:{n:13,fps:12,loop:false}, miss:{n:13,fps:12,loop:false}, fever:{n:16,fps:12,loop:true}, win:{n:16,fps:12,loop:"hold",ls:13}, lose:{n:16,fps:12,loop:"hold",ls:12} } },
-};
+/* ===== キャラスプライト（本家アニメ素材・meta.json準拠。ANIM は charadata.js で定義） ===== */
 const spriteImgs = {};
 function spriteImg(id, st){
   const key = id + "_" + st;
+  if (!window.__IMG || !window.__IMG[key]) return null;
   if (!spriteImgs[key]) { const im = new Image(); im.src = window.__IMG[key]; spriteImgs[key] = im; }
   return spriteImgs[key];
 }
@@ -1188,13 +1202,16 @@ function drawActor(a, cx, topY, now, label){
   const vsrc = a.vi ? varCanvas(key, a.vi) : null;
   const img = vsrc || spriteImg(a.id, a.state);
   if (img && (img.complete === undefined || img.complete) && (img.naturalWidth || img.width)) ctx.drawImage(img, f * meta.fw, 0, meta.fw, meta.fh, cx - dw / 2, topY, dw, dh);
+  let lfs = 11;
   ctx.font = "700 11px 'MPlusRounded',sans-serif"; ctx.textAlign = "center";
+  while (ctx.measureText(label).width > 96 && lfs > 7) { lfs--; ctx.font = `700 ${lfs}px 'MPlusRounded',sans-serif`; }
   ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = "#1b1030";
   ctx.strokeText(label, cx, topY + dh + 13);
   ctx.fillStyle = "#fff"; ctx.fillText(label, cx, topY + dh + 13);
   return !st.loop && el >= st.n / st.fps;
 }
 let playerActor = makeActor("muse"), rivalActor = makeActor("dummy");
+function rivalName(){ const c = CHARAS.find(c => c.id === rivalActor.id); return c ? c.name : "ライバル"; }
 function triggerMiss(now){ if (playerActor.state !== "miss") actorSet(playerActor, "miss", now); }
 function drawLoop(){
   if (!playing && cv.style.display === "none") return;
@@ -1256,7 +1273,7 @@ function drawLoop(){
     actorSet(playerActor, outroClear ? "win" : "lose", now);
     actorSet(rivalActor, outroClear ? "lose" : "win", now);
     drawActor(playerActor, W * 0.135, charaTop, now, CHARAS[SET.chara].name);
-    drawActor(rivalActor, W * 0.865, charaTop, now, "ライバル");
+    drawActor(rivalActor, W * 0.865, charaTop, now, rivalName());
   } else {
     const baseState = fever ? "fever" : "idle";
     if (playerActor.state === "miss") {
@@ -1265,7 +1282,7 @@ function drawLoop(){
       actorSet(playerActor, baseState, now);
       drawActor(playerActor, W * 0.135, charaTop, now, CHARAS[SET.chara].name);
     }
-    drawActor(rivalActor, W * 0.865, charaTop, now, "ライバル");
+    drawActor(rivalActor, W * 0.865, charaTop, now, rivalName());
   }
   // アウトロ（本家仕様）：曲終了−0.4sで残ノーツを強制MISS＋勝敗ポーズ、8秒アドリブ→リザルト
   if (playing && !outro && p > SONG.length - 0.4) {
@@ -1301,7 +1318,7 @@ document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("gesturestart", e => e.preventDefault());
 document.addEventListener("gesturechange", e => e.preventDefault());
 document.addEventListener("touchmove", e => {
-  if (e.target && e.target.closest && e.target.closest('input[type="range"]')) return;
+  if (e.target && e.target.closest && e.target.closest('input[type="range"], .scrollarea, .chararow')) return;
   e.preventDefault();
 }, { passive:false });
 document.addEventListener("dblclick", e => e.preventDefault());
