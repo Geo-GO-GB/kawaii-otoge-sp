@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.8</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.9</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html, body { height:100%; overflow:hidden; background:var(--k); }
+  html, body { height:100%; height:100dvh; overflow:hidden; background:var(--k); }
   body { font-family:"MPlusRounded","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:#fff;
     touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
-    overscroll-behavior:none; position:fixed; inset:0; }
+    overscroll-behavior:none; position:fixed; top:0; left:0; right:0; height:100%; height:var(--app-h, 100dvh); }
   .scr { position:absolute; inset:0; display:none; flex-direction:column; align-items:center;
     background:linear-gradient(135deg,#2ed8ff 0%,#7a6bff 30%,#ff3fa4 58%,#ff8a1f 80%,#ffe23a 100%);
     padding:18px 16px calc(14px + env(safe-area-inset-bottom)); overflow:hidden; }
@@ -137,9 +137,9 @@
 
   /* v7.4：キャラ選択カバーフロー */
   .cfstage { position:relative; width:100%; max-width:430px; flex:1; min-height:0; overflow:hidden; perspective:720px; touch-action:none; }
-  .cfcard { position:absolute; left:50%; top:50%; width:200px; background:#fff; border:4px solid var(--k);
+  .cfcard { position:absolute; left:50%; top:50%; width:200px; display:flex; flex-direction:column; height:min(292px, calc(100% - 8px)); background:#fff; border:4px solid var(--k);
     box-shadow:6px 6px 0 var(--k); padding:10px 6px 9px; text-align:center; color:var(--k); cursor:pointer; will-change:transform,opacity; }
-  .cfcard canvas.animcv { width:100%; height:196px; display:block; }
+  .cfcard canvas.animcv { width:100%; flex:1 1 auto; min-height:0; display:block; }
   .cfcard .nm { font-family:"DelaGothic",sans-serif; font-size:15px; margin-top:3px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .cfcard .ds { font-size:9.5px; color:#5a4a78; margin-top:3px; line-height:1.45; font-weight:700; min-height:28px; }
   .cfcard.sel { background:#fff6b0; box-shadow:8px 8px 0 var(--p),8px 8px 0 4px var(--k); }
@@ -150,9 +150,9 @@
   .cfcount { font-family:"DelaGothic",sans-serif; font-size:14px; color:#fff; text-shadow:2px 2px 0 var(--k); min-width:64px; text-align:center; }
   /* v7.5：曲選択カバーフロー（キャラ選択と操作感・見た目を統一。中央カードはv7.4の1曲表示ブロック比で面積 約87%と少し小さめ） */
   .sfstage { position:relative; width:100%; max-width:430px; flex:1; min-height:0; overflow:hidden; perspective:720px; touch-action:none; }
-  .sfcard { position:absolute; left:50%; top:50%; width:344px; background:#fff; border:4px solid var(--k);
+  .sfcard { position:absolute; left:50%; top:50%; width:344px; display:flex; flex-direction:column; height:min(330px, calc(100% - 8px)); background:#fff; border:4px solid var(--k);
     box-shadow:6px 6px 0 var(--k); padding:9px 10px 8px; text-align:center; color:var(--k); cursor:pointer; will-change:transform,opacity; }
-  .sfcard canvas.songcv { width:100%; height:152px; display:block; }
+  .sfcard canvas.songcv { width:100%; flex:1 1 auto; min-height:0; display:block; }
   .sfcard .stitle { font-family:"DelaGothic",sans-serif; font-size:13px; margin-top:5px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--k); }
   .sfcard.sel .stitle { font-size:22px; }
   .sfcard .smeta { margin-top:4px; font-size:11.5px; color:#5a4a78; line-height:1.55; font-weight:700; visibility:hidden; }
@@ -169,7 +169,16 @@
   #scr-songs .dif small { margin-top:1px; line-height:1.15; }
   #scr-songs #btnPlay { margin-top:7px; padding:5px 0; font-size:20px; }
   #scr-songs .best { margin-top:3px; min-height:14px; }
-  #scr-songs .sfcard canvas.songcv { height:204px; }
+  /* v7.9：iPhone Safari の実表示領域（dvh／JS実測 --app-h）に全画面を収める。カードはキャラ表示域が可変フィット（上の .sfcard/.cfcard の flex 構成）で、曲名・メタ・RIVAL がカード内に必ず収まる。JUKEBOX の操作パネルも v7.8 曲選択と同様にコンパクト化 */
+  #scr-juke .card.fixedbar { padding:6px 14px 10px; }
+  #scr-juke #jukeProg { margin-top:4px; height:10px; }
+  #scr-juke #jukeTime { margin-top:2px; font-size:12px; line-height:1.3; }
+  #scr-juke #jukeLyr { margin-top:4px; min-height:20px; font-size:14px; line-height:1.35; }
+  #scr-juke #jukeLyrTr { min-height:15px; font-size:11.5px; line-height:1.3; margin-top:1px; }
+  #scr-juke .jbbtn { padding:8px 0; font-size:12px; white-space:nowrap; }
+  #scr-juke #btnJbPrev, #scr-juke #btnJbNext { flex:0.72; }
+  #scr-juke #btnJukePlay { flex:1.22; }
+  #scr-juke #btnJbShuffle { flex:1.42; font-size:11px; letter-spacing:-0.3px; }
 </style>
 </head>
 <body>
@@ -177,7 +186,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.8</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.9</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -246,20 +255,18 @@
   <div class="hdr"><div class="back" data-back="title">◀ もどる</div><div class="ttl">JUKEBOX</div></div>
   <div class="sfstage" id="jfStage"></div>
   <div class="cfnav"><button class="navbtn" id="btnJfPrev">◀ 前の曲</button><div class="cfcount" id="jfIdx"></div><button class="navbtn" id="btnJfNext">次の曲 ▶</button></div>
-  <div id="jukeNote" style="font-size:12px;color:#fff;margin:8px 0 2px;font-weight:700;text-shadow:2px 2px 0 var(--k);">フル再生（バッキング＋全キー音）で聴けます。担当キャラを4色で表示します</div>
+  <div id="jukeNote" style="font-size:12px;color:#fff;margin:4px 0 0;font-weight:700;text-shadow:2px 2px 0 var(--k);">フル再生（バッキング＋全キー音）で聴けます。担当キャラを4色で表示します</div>
   <div class="card fixedbar" style="margin-top:8px;">
     <div id="jukeProg"><div id="jukeBar"></div></div>
     <div class="songmeta" id="jukeTime" style="text-align:right;">0:00 / 0:00</div>
     <div id="jukeLyr"></div>
     <div id="jukeLyrTr" style="min-height:18px;text-align:center;font-size:12px;color:#8a5aa0;font-weight:700;"></div>
-    <div style="display:flex;gap:8px;margin-top:12px;">
+    <div style="display:flex;gap:6px;margin-top:6px;">
       <button class="subbtn jbbtn" id="btnJbPrev">⏮ 前へ</button>
-      <button class="subbtn jbbtn" id="btnJbBack10">−10s</button>
-      <button class="subbtn jbbtn" id="btnJbFwd10">+10s</button>
+      <button class="subbtn jbbtn" id="btnJukePlay">▶ 再生</button>
+      <button class="subbtn jbbtn" id="btnJbShuffle">🔀 シャッフル OFF</button>
       <button class="subbtn jbbtn" id="btnJbNext">次へ ⏭</button>
     </div>
-    <button class="bigbtn" id="btnJukePlay">▶ 再生</button>
-    <button class="subbtn" id="btnJbShuffle">🔀 シャッフル OFF</button>
   </div>
 </div>
 
@@ -269,7 +276,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>
+    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -326,6 +333,21 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+/* v7.9：Safari の実表示領域に合わせ、表示中ビューポートの高さを JS 実測して CSS 変数 --app-h に反映（ツールバーの出入り・回転にも追従） */
+function syncAppH(){ document.documentElement.style.setProperty("--app-h", window.innerHeight + "px"); }
+window.addEventListener("resize", syncAppH);
+window.addEventListener("orientationchange", () => setTimeout(syncAppH, 60));
+if (window.visualViewport) window.visualViewport.addEventListener("resize", syncAppH);
+syncAppH();
+/* v7.9：カード内キャンバスの可変フィット。表示サイズ（clientWidth/Height）にバッキングストアを同期し、描画は従来どおり canvas.width/height 基準の contain-fit で行う。サイズが変わったら true（静止画カードの再描画用） */
+function syncCvsSize(cvs){
+  const w = cvs.clientWidth, h = cvs.clientHeight;
+  if (!w || !h) return false;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = Math.round(w * dpr), H = Math.round(h * dpr);
+  if (cvs.width !== W || cvs.height !== H) { cvs.width = W; cvs.height = H; return true; }
+  return false;
+}
 const SCREENS = ["title","chara","songs","set","calib","juke","cred","result"];
 function show(name){
   SCREENS.forEach(s => $("scr-"+s).classList.toggle("on", s === name));
@@ -571,6 +593,7 @@ function drawCharaFlow(now){
   for (const card of charaCards) {
     const o = cycOff(card.idx, cf.pos, CHARAS.length), ao = Math.abs(o);
     if (ao > 2.2) continue;
+    if (syncCvsSize(card.cvs)) card.staticState = "__rs"; // 可変フィット：サイズ変化時は静止画を描き直す
     if (ao < 1.6) ensureCharaSheets(card.id); // 中央と両隣のシートを先読み
     const x = card.cvs.getContext("2d");
     if (card.idx === ci && ao < 0.5) { // 中央：idleループ／goodワンショット（アニメ再生）
@@ -719,6 +742,7 @@ function drawSongFlow(now){
   for (const card of songCards) {
     const o = cycOff(card.idx, sf.pos, SONGS.length), ao = Math.abs(o);
     if (ao > 2.2) { card.wasCenter = false; continue; }
+    if (syncCvsSize(card.cvs)) card.staticState = "__rs"; // 可変フィット：サイズ変化時は静止画を描き直す
     const cid = card.song.chara || "dummy";
     if (ao < 1.6) ensureCharaSheets(cid); // 中央と両隣のシートを先読み
     const x = card.cvs.getContext("2d");
@@ -932,6 +956,7 @@ function drawJukeFlow(now){
   for (const card of jukeCards) {
     const o = cycOff(card.idx, jf.pos, SONGS.length), ao = Math.abs(o);
     if (ao > 2.2) continue;
+    if (syncCvsSize(card.cvs)) card.staticState = "__rs"; // 可変フィット：サイズ変化時は静止画を描き直す
     const cid = jbCharaOf(card.song);
     if (ao < 1.6) ensureCharaSheets(cid); // 中央と両隣のシートを先読み
     if (card.idx === ci && ao < 0.5) { card.staticState = ""; continue; } // 中央は jbDrawStrip（4色アニメ）が描く
@@ -1042,6 +1067,7 @@ function jbFrameOf(id, st, el){
 function jbDrawStrip(now){ // 中央カードのキャンバスに担当キャラを4色で描く（モーション切替は jbTick の motClock が駆動）
   const card = jukeCards[jfIndex()]; if (!card || !jbSong()) return;
   const cvs = card.cvs, x = cvs.getContext("2d");
+  syncCvsSize(cvs); // 可変フィット：中央カードのキャンバスも表示サイズに同期
   x.clearRect(0, 0, cvs.width, cvs.height);
   const ch = jbCharaOf(jbSong()), st = JB_MOTIONS[jb.motIdx];
   const el = jb.motClock / 1000;
@@ -1095,8 +1121,6 @@ function openJuke(){
 $("btnJukePlay").addEventListener("click", () => { se("confirm"); jbPauseToggle(); });
 $("btnJbPrev").addEventListener("click", () => { se("cursor"); jbPlay(jb.idx - 1); });
 $("btnJbNext").addEventListener("click", () => { se("cursor"); jbAdvance(); });
-$("btnJbBack10").addEventListener("click", () => { se("cursor"); jbSeek(jbCurPos() - 10); });
-$("btnJbFwd10").addEventListener("click", () => { se("cursor"); jbSeek(jbCurPos() + 10); });
 $("btnJbShuffle").addEventListener("click", e => { se("cursor"); jb.shuffle = !jb.shuffle; e.currentTarget.textContent = "🔀 シャッフル " + (jb.shuffle ? "ON" : "OFF"); });
 $("jukeProg").addEventListener("click", e => {
   se("cursor");
