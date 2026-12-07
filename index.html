@@ -10,9 +10,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.13</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.14</title>
 <style>
-  :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
+  :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff;
+    --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); } /* v7.14：セーフエリア（スタンドアロン時のステータスバー／ホームインジケータ回避） */
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { height:100%; height:100dvh; overflow:hidden; background:var(--k); }
   body { font-family:"MPlusRounded","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:#fff;
@@ -20,7 +21,7 @@
     overscroll-behavior:none; position:fixed; top:0; left:0; right:0; height:100%; height:var(--app-h, 100dvh); }
   .scr { position:absolute; inset:0; display:none; flex-direction:column; align-items:center;
     background:linear-gradient(135deg,#2ed8ff 0%,#7a6bff 30%,#ff3fa4 58%,#ff8a1f 80%,#ffe23a 100%);
-    padding:18px 16px calc(14px + env(safe-area-inset-bottom)); overflow:hidden; }
+    padding:calc(18px + var(--sat)) 16px calc(14px + var(--sab)); overflow:hidden; }
   .scr::before { content:""; position:absolute; inset:0; pointer-events:none;
     background:repeating-linear-gradient(-28deg,transparent 0 140px,#ffe23a33 140px 210px,transparent 210px 240px,#9be22d2e 240px 280px,transparent 280px 420px,#2ed8ff33 420px 470px); }
   .scr > * { position:relative; z-index:1; }
@@ -50,7 +51,7 @@
   .mbtn.main { background:var(--y); font-size:27px; padding:12px 0; border-width:4px; width:100%;
     box-shadow:8px 8px 0 var(--p),8px 8px 0 4px var(--k); animation:bl 1s steps(2) infinite; }
   @keyframes bl { 50% { background:var(--c); } }
-  .credit { position:absolute; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); font-size:13px; font-weight:700; color:#fff;
+  .credit { position:absolute; right:12px; bottom:calc(10px + var(--sab)); font-size:13px; font-weight:700; color:#fff;
     letter-spacing:1px; text-shadow:0 1px 3px rgba(0,0,0,.6); z-index:5; }
   .hdr { width:100%; display:flex; align-items:center; gap:10px; margin-bottom:12px; }
   .back { background:#fff; border:3px solid var(--k); box-shadow:3px 3px 0 var(--k); color:var(--k); font-family:"DelaGothic",sans-serif;
@@ -192,7 +193,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.13</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.14</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -283,7 +284,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>
+    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -340,11 +341,23 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-/* v7.9：Safari の実表示領域に合わせ、表示中ビューポートの高さを JS 実測して CSS 変数 --app-h に反映（ツールバーの出入り・回転にも追従） */
-function syncAppH(){ document.documentElement.style.setProperty("--app-h", window.innerHeight + "px"); }
+/* v7.9：Safari の実表示領域に合わせ、表示中ビューポートの高さを JS 実測して CSS 変数 --app-h に反映（ツールバーの出入り・回転にも追従）
+   v7.14：スタンドアロン起動直後は innerHeight が小さく返ることがあり、そのまま固定されると下部に帯が残る。
+   起動直後の再測・復帰時の再測を加え、スタンドアロン縦向きでは画面全体の高さも下限として使う */
+function syncAppH(){
+  let h = window.innerHeight;
+  try {
+    const standalone = (window.navigator.standalone === true) || window.matchMedia("(display-mode: standalone)").matches;
+    if (standalone && window.innerHeight >= window.innerWidth && window.screen && window.screen.height) h = Math.max(h, window.screen.height);
+  } catch(e){}
+  document.documentElement.style.setProperty("--app-h", h + "px");
+}
 window.addEventListener("resize", syncAppH);
 window.addEventListener("orientationchange", () => setTimeout(syncAppH, 60));
 if (window.visualViewport) window.visualViewport.addEventListener("resize", syncAppH);
+window.addEventListener("pageshow", syncAppH);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncAppH(); });
+setTimeout(syncAppH, 400); setTimeout(syncAppH, 1500);
 syncAppH();
 /* v7.9：カード内キャンバスの可変フィット。表示サイズ（clientWidth/Height）にバッキングストアを同期し、描画は従来どおり canvas.width/height 基準の contain-fit で行う。サイズが変わったら true（静止画カードの再描画用） */
 function syncCvsSize(cvs){
@@ -940,9 +953,21 @@ function audioURL(kind){
 const scriptLoads = {};
 function loadScriptOnce(src){
   if (!scriptLoads[src]) scriptLoads[src] = new Promise((res, rej) => {
-    const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej;
-    try { s.fetchPriority = src.indexOf("_preview") >= 0 ? "high" : "low"; } catch (e) {} // v7.10：試聴ファイルを優先し、本編データの先読みは後回し
-    document.head.appendChild(s);
+    // v7.14：読込開始直後にアプリが裏へ回ると onload/onerror が飛ばず Promise が固まることがある。
+    // 12秒でタイムアウトして再試行し（データ系スクリプトは代入のみで冪等なため二重実行でも安全）、
+    // 「試聴が読み込まれないまま固まる」状態を作らない
+    let settled = false, tries = 0;
+    const attempt = () => {
+      tries++;
+      const s = document.createElement("script");
+      s.src = tries > 1 ? src + (src.indexOf("?") >= 0 ? "&" : "?") + "r=" + tries : src;
+      const to = setTimeout(() => { if (settled) return; try { s.remove(); } catch(e){} if (tries < 3) attempt(); else { settled = true; rej(new Error("load timeout: " + src)); } }, 12000);
+      s.onload = () => { if (settled) return; settled = true; clearTimeout(to); res(); };
+      s.onerror = () => { if (settled) return; clearTimeout(to); try { s.remove(); } catch(e){} if (tries < 3) attempt(); else { settled = true; rej(new Error("load error: " + src)); } };
+      try { s.fetchPriority = src.indexOf("_preview") >= 0 ? "high" : "low"; } catch (e) {} // v7.10：試聴ファイルを優先し、本編データの先読みは後回し
+      document.head.appendChild(s);
+    };
+    attempt();
   });
   return scriptLoads[src];
 }
@@ -991,6 +1016,7 @@ async function setAudioSrcs(){ // 互換名：試聴を即時化し、本編デ�
 function startPreview(){
   previewWanted = true;
   if (!audP.src) { setPreviewSrc(); return; }
+  if (audP.readyState === 0) { try { audP.load(); } catch(e){} } // v7.14：中断を挟んで読込が止まったままの要素は読み直す
   audP.volume = 0.5;
   const p = audP.play();
   if (p && p.catch) p.catch(() => {}); // 拒否されても previewWanted が残るため、下のリトライで再試行される
@@ -1399,7 +1425,7 @@ $("btnResetYes").addEventListener("click", () => {
 let calib = null;
 $("btnCalib").addEventListener("click", () => { se("cursor"); show("calib"); $("calibMsg").textContent = ""; });
 $("btnCalibGo").addEventListener("click", async () => {
-  await ensureAudio(); if (AC.state === "suspended") await AC.resume();
+  await ensureAudio(); await ensureACRunning();
   $("btnCalibGo").style.display = "none"; $("btnTap").style.display = "block";
   const t0 = AC.currentTime + 0.6, iv = 0.5, n = 10;
   calib = { beats: [], taps: [], t0, iv, n };
@@ -1432,12 +1458,20 @@ $("btnTap").addEventListener("click", () => {
 /* ================= プレイ画面 ================= */
 const cv = $("cv"), ctx = cv.getContext("2d");
 let W = 0, H = 0, DPR = 1;
+/* v7.14：セーフエリア。SAT/SAB は CSS 変数 --sat/--sab（env(safe-area-inset-*)）の実測値。
+   プレイ画面は canvas 全体を SAT だけ下げて描き、レイアウト高さ LH = H - SAT - SAB の中で組み立てる。
+   背景だけはセーフエリアにも描き広げる（ステータスバー裏も地のグラデーションにする） */
+let SAT = 0, SAB = 0, LH = 0;
 function resize(){
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   W = window.innerWidth; H = window.innerHeight;
+  const cs = getComputedStyle(document.documentElement);
+  SAT = parseFloat(cs.getPropertyValue("--sat")) || 0;
+  SAB = parseFloat(cs.getPropertyValue("--sab")) || 0;
+  LH = Math.max(0, H - SAT - SAB);
   cv.width = W * DPR; cv.height = H * DPR;
   cv.style.width = W + "px"; cv.style.height = H + "px";
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, SAT * DPR);
 }
 window.addEventListener("resize", resize); resize();
 let playing = false, paused = false, startStamp = 0, notes = [], autoList = [], autoPtr = 0;
@@ -1448,7 +1482,7 @@ let backingSrc = null, pauseSrc = null, frozenPos = 0, countingDown = false, res
 let outro = false, outroAt = 0, outroClear = false;
 let score = 0, combo = 0, maxCombo = 0, gauge = 0, counts = { P:0, G:0, GD:0, PR:0, M:0 };
 let laneFlash = [-1e9,-1e9,-1e9,-1e9,-1e9], schedTimer = null;
-const pos = () => AC.currentTime - startStamp;
+const pos = () => (paused || countingDown) ? frozenPos : AC.currentTime - startStamp; // v7.14：ポーズ／カウントダウン中は曲時計を frozenPos に論理凍結する（AC の時計が裏で進んでもノーツは流れない）
 const effDelta = nt => (pos() - nt) - SET.off / 1000;
 
 async function startGame(){
@@ -1456,7 +1490,7 @@ async function startGame(){
   await ensureAudio();
   await ensureCharaSheets(CHARAS[SET.chara].id);
   await ensureCharaSheets(SONG.chara || "dummy");
-  if (AC.state === "suspended") await AC.resume();
+  await ensureACRunning(); // v7.14：suspended だけでなく interrupted の場合も起動し直す
   SCREENS.forEach(s => $("scr-"+s).classList.remove("on"));
   cv.style.display = "block";
   const ch = SONG.charts[SET.dif];
@@ -1626,9 +1660,9 @@ function tapLane(lane){
 }
 cv.addEventListener("pointerdown", e => {
   if (!playing) return;
-  if (countingDown) { cancelResume(); showPauseOv(true); return; } // カウントダウン中の操作＝キャンセルしてポーズ画面へ
+  if (countingDown) return; // v7.14：カウントダウン中のタップは無視する（ポーズメニューを開かず、カウントダウンを継続）
   if (paused) return;
-  if (e.clientY < laneGeom(0).y) { const was = paused; pauseGame("key"); if (!was && paused) se("cursor"); return; } // HUD帯（レーンより上）タップで一時停止
+  if (e.clientY - SAT < laneGeom(0).y) { const was = paused; pauseGame("key"); if (!was && paused) se("cursor"); return; } // HUD帯（レーンより上）タップで一時停止（v7.14：座標はセーフエリア分を引いてレイアウト座標へ）
   tapLane(laneFromX(e.clientX));
 });
 const KEYMAP = { KeyS:0, KeyD:1, Space:2, KeyJ:3, KeyK:4, Digit1:0, Digit2:1, Digit3:2, Digit4:3, Digit5:4 };
@@ -1659,18 +1693,72 @@ function countBeep(last){
     o.connect(g); g.connect(beepCtx.destination); o.start(t0); o.stop(t0 + 0.13);
   } catch(e){}
 }
+/* v7.14：ポーズ／再開を「冪等な再構築」方式に変更。
+   旧方式は AC.suspend() で時計が凍る前提で、自動ポーズ（アプリ切替）では
+   (1) iOS が AC を interrupted にして suspend が効かず裏で時計が進む／復帰時に AC が自動で動き出して
+       カウントダウンの裏でノーツが流れる、(2) 状態チェックが "suspended" しか見ず interrupted を取りこぼし
+       カウントダウン後も止まったまま、(3) フラグと実再生がずれてタップがポーズ扱いになる、が起きていた。
+   新方式：ポーズ時にスケジュール済み音源を全て止め、曲時計は frozenPos に論理凍結。
+   再開時は completeResume() が「AC 起動→時計の再アンカー→音源の再スケジュール→スケジューラ／描画ループ
+   再起動→フラグ整合」を毎回同じ手順でやり直すため、途中の状態がどう崩れていても一貫した再生状態に戻る */
+function stopPlaySources(){
+  if (backingSrc) { try { backingSrc.stop(); } catch(e){} backingSrc = null; }
+  stopAutoSrcs();
+}
+function ensureACRunning(){
+  if (!AC) return Promise.resolve(false);
+  if (AC.state === "running") return Promise.resolve(true);
+  let p;
+  try { p = AC.resume(); } catch(e){ return Promise.resolve(false); }
+  return Promise.resolve(p).then(() => AC.state === "running", () => AC.state === "running");
+}
+let lastFrameAt = 0;
+function ensureDrawLoop(){ if (playing && performance.now() - lastFrameAt > 600) requestAnimationFrame(drawLoop); }
+function rebuildTimeline(){
+  stopPlaySources();
+  const t0 = AC.currentTime + 0.12;
+  startStamp = t0 - frozenPos;
+  if (!keyOnlyMode && backingBuf) backingSrc = playSeg(backingBuf, t0, trimSec + frozenPos, SONG.length + 1 - frozenPos, SET.bgm / 100 * 0.9);
+  if (autoMode) { // オート：frozenPos より先のユニットだけを再スケジュール（ミス指定ユニットは除外したまま）
+    const noteUnits = new Set(notes.map(n => n.i));
+    SONG.units.forEach((u, ui) => {
+      if (missUnitSet.has(ui)) return;
+      if (u.t - u.pre <= frozenPos + 0.02) return;
+      autoSrcs.push(playSeg(keysBuf, startStamp + u.t - u.pre, u.off + trimSec, u.len, SET.key / 100 * (noteUnits.has(ui) ? 0.9 : 0.75), true));
+    });
+  } else { // 通常：スケジューラの読み出し位置を frozenPos まで巻き戻す
+    autoPtr = 0;
+    while (autoPtr < autoList.length && autoList[autoPtr].t - autoList[autoPtr].pre < frozenPos - 0.1) autoPtr++;
+  }
+  clearInterval(schedTimer);
+  schedTimer = setInterval(scheduleAuto, 90);
+  ensureDrawLoop();
+}
+async function completeResume(){
+  cancelResume();
+  const okRun = await ensureACRunning();
+  if (!okRun) { // AC を起動できない（自動再生制限など）：再生状態にせずポーズへ戻し、再開ボタン（＝ジェスチャ）からやり直せるようにする
+    paused = true; showPauseOv(true);
+    return;
+  }
+  paused = false; pauseSrc = null;
+  showPauseOv(false); showResumeCount(0);
+  rebuildTimeline();
+}
 function pauseGame(src){
   if (!playing || paused || outro) return;
   cancelResume();
   frozenPos = pos();
   paused = true; pauseSrc = src;
-  if (AC.state === "running") AC.suspend();
+  stopPlaySources(); // 音源をその場で止める：裏に回っても鳴らず、AC が勝手に再開しても音は出ない
+  if (AC && AC.state === "running") { try { AC.suspend(); } catch(e){} }
   if (src === "key") showPauseOv(true);
 }
 function beginResume(){
   if (!paused || countingDown) return;
   showPauseOv(false);
   countingDown = true;
+  if (AC && AC.state === "running") { try { AC.suspend(); } catch(e){} } // カウントダウン中は時計を止め直す（復帰時に iOS が AC を自動再開していた場合の対策）
   const beat = SONG.bpm ? 60 / SONG.bpm : 0.45;
   let nxt = null;
   for (const n of notes) { if (!n.judged && n.t > frozenPos + 0.03) { nxt = n.t; break; } }
@@ -1678,29 +1766,25 @@ function beginResume(){
   if (nxt !== null) { const tau = nxt - frozenPos, k = Math.max(1, Math.ceil(tau / beat - 1e-9)); resumeDelay = (k + 3) * beat - tau; }
   for (let j = 0; j < 4; j++)
     resumeTimers.push(setTimeout(() => { showResumeCount(4 - j); countBeep(j === 3); }, j * beat * 1000));
-  resumeTimers.push(setTimeout(() => {
-    cancelResume(); paused = false; pauseSrc = null;
-    if (AC.state === "suspended") AC.resume();
-  }, resumeDelay * 1000));
+  resumeTimers.push(setTimeout(() => { completeResume(); }, resumeDelay * 1000));
 }
 function togglePause(){
   if (!playing || outro) return;
-  if (countingDown) { cancelResume(); showPauseOv(true); return; }
+  if (countingDown) return; // v7.14：カウントダウン中の操作は無視（ポーズメニューを開かない）
   if (paused) beginResume(); else pauseGame("key");
 }
 function quitPlay(){
   cancelResume(); showPauseOv(false);
   paused = false; countingDown = false; pauseSrc = null;
-  playing = false; outro = false; clearInterval(schedTimer); stopAutoSrcs();
-  if (backingSrc) { try { backingSrc.stop(); } catch(e){} backingSrc = null; }
-  if (AC && AC.state === "suspended") AC.resume();
+  playing = false; outro = false; clearInterval(schedTimer); stopPlaySources();
+  if (AC && AC.state !== "running") { try { AC.resume(); } catch(e){} } // v7.14：suspended だけでなく interrupted のまま曲選択へ戻らないように
   cv.style.display = "none";
   show("songs");
 }
 $("btnResume").addEventListener("click", () => { se("confirm"); beginResume(); });
 $("btnQuitPlay").addEventListener("click", () => { se("cancel"); quitPlay(); }); // 本家 quitToSong と同じく cancel
 function laneGeom(p){
-  const cx = W / 2, farY = H * 0.16, judgeY = H * 0.80;
+  const cx = W / 2, farY = LH * 0.16, judgeY = LH * 0.80;
   const y = farY + (judgeY - farY) * p, half = W * 0.47;
   return { y, x0: cx - half, x1: cx + half, laneW: half * 2 / 5, judgeY };
 }
@@ -1753,24 +1837,25 @@ function halftone(dark){
 }
 function bounceAt(t){ const ph = (((t / (60 / SONG.bpm)) % 1) + 1) % 1; return Math.exp(-ph * 5); }
 function drawBGPlay(t, fever){
-  const gr = ctx.createLinearGradient(0, 0, W, H);
+  const LB = LH + SAB; // ローカル座標での画面下端（セーフエリア下も背景で覆う）
+  const gr = ctx.createLinearGradient(0, -SAT, W, LB);
   if (fever){ const h = (t * 60) % 360;
     gr.addColorStop(0, `hsl(${h},95%,62%)`); gr.addColorStop(0.5, `hsl(${(h+120)%360},95%,62%)`); gr.addColorStop(1, `hsl(${(h+240)%360},95%,62%)`);
   } else {
     gr.addColorStop(0, CYN); gr.addColorStop(0.35, "#8a6bff"); gr.addColorStop(0.62, PNK); gr.addColorStop(0.82, ORG); gr.addColorStop(1, YEL);
   }
-  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(W/2, H*0.42); ctx.rotate(t*0.12); ctx.fillStyle = "rgba(255,255,255,.16)";
+  ctx.fillStyle = gr; ctx.fillRect(0, -SAT, W, H);
+  ctx.save(); ctx.translate(W/2, LH*0.42); ctx.rotate(t*0.12); ctx.fillStyle = "rgba(255,255,255,.16)";
   for (let i=0;i<12;i++){ ctx.rotate(Math.PI/6); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(1500,-150); ctx.lineTo(1500,150); ctx.fill(); }
   ctx.restore();
   ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = halftone(false); ctx.translate((t*20)%14, 0);
   ctx.beginPath(); ctx.moveTo(-14,0); ctx.lineTo(520,0); ctx.lineTo(-14,520); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(W+14,H); ctx.lineTo(W-540,H); ctx.lineTo(W+14,H-540); ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(W+14,LB); ctx.lineTo(W-540,LB); ctx.lineTo(W+14,LB-540); ctx.fill(); ctx.restore();
   ctx.save(); const o = (t*60)%600; const sc = [YEL, LIM, CYN, PNK];
   for (let k=-1;k<3;k++){ const x = k*600+o; ctx.globalAlpha = 0.55; ctx.fillStyle = sc[(k+4)%4];
-    ctx.beginPath(); ctx.moveTo(x,H); ctx.lineTo(x+70,H); ctx.lineTo(x+370,0); ctx.lineTo(x+330,0); ctx.fill(); }
+    ctx.beginPath(); ctx.moveTo(x,LB); ctx.lineTo(x+70,LB); ctx.lineTo(x+370,0); ctx.lineTo(x+330,0); ctx.fill(); }
   ctx.restore();
-  if (fever){ ctx.save(); ctx.globalAlpha = 0.2 * bounceAt(t); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  if (fever){ ctx.save(); ctx.globalAlpha = 0.2 * bounceAt(t); ctx.fillStyle = "#fff"; ctx.fillRect(0, -SAT, W, H); ctx.restore(); }
 }
 function drawNotePill(x, y, l, chord, laneW){
   const NWp = laneW - 8, nh = laneW * 0.36, kw = NWp / 82, kh = nh / 36;
@@ -1847,7 +1932,7 @@ function drawComboOverlay(now){
   const fever = gauge >= 70;
   const k = Math.max(0, 0.12 - (now - lastJudgeAt) / 1000) * 2.5;
   ctx.save();
-  ctx.globalAlpha = 0.36; ctx.translate(W / 2, H * 0.44); ctx.scale(1 + k, 1 + k);
+  ctx.globalAlpha = 0.36; ctx.translate(W / 2, LH * 0.44); ctx.scale(1 + k, 1 + k);
   ctx.transform(1, 0, -0.18, 1, 0, 0);
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   const fs = Math.min(120, W * 0.30);
@@ -1901,8 +1986,13 @@ function drawHUDHonke(){
     ctx.fillRect(gx + 8 + i * (gw - 16) / seg, gy + 3, (gw - 16) / seg - 2, 12);
   }
   ctx.fillStyle = PNK; ctx.fillRect(gx + gw * 0.7, gy - 6, 3, 30);
-  ctx.font = "10px 'DelaGothic',sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#fff";
-  ctx.fillText("CLEAR", gx + gw * 0.7 + 6, gy + 33);
+  // v7.14：CLEAR ラベルはゲージ帯の内側（クリアボーダーのライン右）に配置。帯の下に出すとレーン枠の上端に
+  // 食われて半分隠れるため、ライン位置はそのままに文字だけ帯内へ移し、縁取り付きでセグメント上でも判読できるようにする
+  ctx.font = "10px 'DelaGothic',sans-serif"; ctx.textAlign = "left";
+  ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = PK;
+  ctx.strokeText("CLEAR", gx + gw * 0.7 + 6, gy + 13);
+  ctx.fillStyle = "#fff";
+  ctx.fillText("CLEAR", gx + gw * 0.7 + 6, gy + 13);
   ctx.restore();
 }
 /* ===== キャラスプライト（本家アニメ素材・meta.json準拠。ANIM は charadata.js で定義） ===== */
@@ -1943,6 +2033,7 @@ function triggerMiss(now){ if (playerActor.state !== "miss") actorSet(playerActo
 function drawLoop(){
   if (!playing && cv.style.display === "none") return;
   requestAnimationFrame(drawLoop);
+  lastFrameAt = performance.now(); // v7.14：描画ループの生存確認用（completeResume の ensureDrawLoop が参照）
   const now = performance.now(), p = playing ? pos() : 0;
   // v7.1 オート：時刻に到達したノーツを PERFECT(dt=0) として通常の judge 経路へ（ミス指定ノーツは MISS）
   if (autoMode && playing && !paused && !outro) {
@@ -2049,6 +2140,10 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) onHidden();
   else if (playing && paused && pauseSrc === "tab") beginResume();
 });
+/* v7.14：復帰イベントの取りこぼし対策（visibilitychange が来ない復帰経路でも自動ポーズから戻れるように。
+   beginResume 側のガードで二重起動は防がれる） */
+window.addEventListener("pageshow", () => { if (!document.hidden && playing && paused && pauseSrc === "tab") beginResume(); });
+window.addEventListener("focus", () => { if (!document.hidden && playing && paused && pauseSrc === "tab") beginResume(); });
 window.addEventListener("pagehide", onHidden);
 /* 誤操作抑制（rangeスライダーのドラッグは抑制対象から外す：つまみを自由に動かせるように） */
 document.addEventListener("contextmenu", e => e.preventDefault());
