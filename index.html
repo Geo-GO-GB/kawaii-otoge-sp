@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.7</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.8</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -159,6 +159,17 @@
   .sfcard .srival { margin-top:2px; font-size:13px; font-weight:700; color:var(--k); font-family:"MPlusRounded",sans-serif; visibility:hidden; }
   .sfcard.sel .smeta, .sfcard.sel .srival { visibility:visible; }
   .sfcard.sel { background:#fff6b0; box-shadow:8px 8px 0 var(--p),8px 8px 0 4px var(--k); }
+  /* v7.8：曲選択の下部パネルを縦にコンパクト化し、カバーフローの表示領域を拡大（JUKEBOXには適用しない） */
+  #scr-songs .hdr { margin-bottom:8px; }
+  #scr-songs .cfnav { margin-top:2px; }
+  #scr-songs .card.fixedbar { padding:6px 14px; }
+  #scr-songs .optrow { margin-top:0; }
+  #scr-songs .optchk { padding:6px 0; font-size:13px; }
+  #scr-songs .dif { padding:3px 0; line-height:1.15; }
+  #scr-songs .dif small { margin-top:1px; line-height:1.15; }
+  #scr-songs #btnPlay { margin-top:7px; padding:5px 0; font-size:20px; }
+  #scr-songs .best { margin-top:3px; min-height:14px; }
+  #scr-songs .sfcard canvas.songcv { height:204px; }
 </style>
 </head>
 <body>
@@ -166,7 +177,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.7</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.8</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -195,12 +206,12 @@
   <div class="hdr"><div class="back" data-back="chara">◀ もどる</div><div class="ttl">曲を選ぶ</div></div>
   <div class="sfstage" id="sfStage"></div>
   <div class="cfnav"><button class="navbtn" id="btnSongPrev">◀ 前の曲</button><div class="cfcount" id="songIdx"></div><button class="navbtn" id="btnSongNext">次の曲 ▶</button></div>
-  <div class="card fixedbar" style="margin-top:10px;">
+  <div class="card fixedbar" style="margin-top:8px;">
     <div class="optrow">
       <label class="optchk" id="lblAuto"><input type="checkbox" id="chkAuto">オート</label>
       <label class="optchk" id="lblKeyOnly"><input type="checkbox" id="chkKeyOnly">ノーツ音のみ</label>
     </div>
-    <div class="difrow" id="difRow" style="margin-top:10px;">
+    <div class="difrow" id="difRow" style="margin-top:7px;">
       <div class="dif" data-d="easy">EASY<small></small></div>
       <div class="dif" data-d="normal">NORMAL<small></small></div>
       <div class="dif" data-d="hard">HARD<small></small></div>
@@ -208,7 +219,7 @@
     <button class="bigbtn" id="btnPlay">▶ プレイ</button>
     <div class="best" id="bestLine"></div>
   </div>
-  <div style="font-size:12px;color:#fff;margin-top:14px;font-weight:700;text-shadow:2px 2px 0 var(--k);">◀ ▶ ・スワイプで曲を切り替え（端でループ）／選曲中はプレビューが流れます</div>
+  <div style="font-size:12px;color:#fff;margin-top:8px;font-weight:700;text-shadow:2px 2px 0 var(--k);">◀ ▶ ・スワイプで曲を切り替え（端でループ）／選曲中はプレビューが流れます</div>
 </div>
 
 <div class="scr" id="scr-set">
@@ -258,7 +269,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>
+    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -632,7 +643,7 @@ function buildSongCards(){
     const riv = (CHARAS.find(c => c.id === (s.chara || "dummy")) || {}).name || "";
     const d = document.createElement("div");
     d.className = "sfcard" + (i === sfIndex() ? " sel" : "");
-    d.innerHTML = `<canvas class="songcv" width="632" height="304"></canvas><div class="stitle">${s.title}</div><div class="smeta">${s.genre}<br>BPM ${s.bpm} ・ ${fmtLen(s.length)} ・ VOCAL：${voc}</div><div class="srival">RIVAL：${riv}</div>`;
+    d.innerHTML = `<canvas class="songcv" width="632" height="408"></canvas><div class="stitle">${s.title}</div><div class="smeta">${s.genre}<br>BPM ${s.bpm} ・ ${fmtLen(s.length)} ・ VOCAL：${voc}</div><div class="srival">RIVAL：${riv}</div>`;
     d.querySelector(".stitle").style.fontFamily = songFont(s); // 本家：曲名は担当（ボーカル）キャラのフォント
     d.addEventListener("click", () => sfTap(i));
     stage.appendChild(d);
