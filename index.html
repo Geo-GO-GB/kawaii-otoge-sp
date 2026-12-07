@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.15</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.16</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff;
     --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); } /* v7.14：セーフエリア（スタンドアロン時のステータスバー／ホームインジケータ回避） */
@@ -193,7 +193,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.15</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.16</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -284,7 +284,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>v7.15：JUKEBOXの曲切替を改善（カルーセル移動中は曲データの読み込みを始めず、止まった曲だけを読み込んで再生。通過しただけの曲の大きな音声データは読まない。再生が始まって落ち着いた後、次曲を低優先度で先読み）。あわせて曲データの保持に上限を設け（デコード済み音声は新しい順に3曲まで、古い曲はデータごと解放）、曲送りを繰り返すとメモリ超過でページが落ちる問題に対策。<br>
+    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>v7.15：JUKEBOXの曲切替を改善（カルーセル移動中は曲データの読み込みを始めず、止まった曲だけを読み込んで再生。通過しただけの曲の大きな音声データは読まない。再生が始まって落ち着いた後、次曲を低優先度で先読み）。あわせて曲データの保持に上限を設け（デコード済み音声は新しい順に3曲まで、古い曲はデータごと解放）、曲送りを繰り返すとメモリ超過でページが落ちる問題に対策。<br>v7.16：JUKEBOXで次へを連打するとタイトルに戻る（ページ落ち）問題を深掘りし、メモリ保持を全体に上限化。キャラシートは新しい順に3キャラまで、色バリエーションcanvasは総画素数に上限を設けて古いものから解放。JUKEBOX閲覧中（未確定）の曲はキャラシートを読まず顔画像で代替し、シート読み込みと色生成は再生が確定した曲だけに限定。音声デコードは同時に1曲だけに直列化し、デコード前に保持枠を空けてピークを抑制、既に次の曲へ移った要求はデコード自体を破棄。JUKEBOXの読み込み開始までの静止判定を400msから900msに延長（ゆっくり連打では読み込みが始まらないように。自動次曲・シャッフル追従・再生ボタンは従来どおり即時）。Android版EdgeでタイトルのSTARTが反応しない問題への対策として、初回タップ時の音声初期化とSE再生を例外隔離し、画面遷移は音声の成否に関わらず必ず効く構造に変更。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -373,11 +373,11 @@ function show(name){
   SCREENS.forEach(s => $("scr-"+s).classList.toggle("on", s === name));
   $("cv").style.display = "none";
   if (name !== "songs") stopPreview();
-  if (name !== "juke") jbStopAll();
-  if (name === "songs") { startPreview(); fitSongTitle(); } // 表示後に測り直して中央カードの曲名を1行に収める
-  if (name === "juke") openJuke();
+  if (name !== "juke") { try { jbStopAll(); } catch (e) {} } // v7.16：音声系フックの例外で画面切替を止めない
+  if (name === "songs") { try { startPreview(); } catch (e) {} fitSongTitle(); } // 表示後に測り直して中央カードの曲名を1行に収める
+  if (name === "juke") { try { openJuke(); } catch (e) {} }
   if (typeof uiStart === "function") uiStart(); // キャラカードのアニメループ
-  if (typeof bgmOnShow === "function") bgmOnShow(name); // v7.10：タイトル／キャラ選択 BGM の追従
+  if (typeof bgmOnShow === "function") { try { bgmOnShow(name); } catch (e) {} } // v7.10：タイトル／キャラ選択 BGM の追従
 }
 /* ===== UI SE（v7.7：本家の se() を移植） =====
    本家 build の se_*.wav（extras.py で合成されたサンプル）を AAC 化して埋め込み、本家と同じ
@@ -394,7 +394,10 @@ const SE_B64 = {
 let seAC = null, seGainNode = null, seBufs = null, seLiveN = 0, seSlideAt = 0;
 const seLastAt = {}, seCounts = {};
 function seInit(){
-  if (seAC) { if (seAC.state === "suspended") seAC.resume(); return; }
+  // v7.16：音声初期化は画面遷移から隔離する（Android版 Edge で初回タップ時の初期化例外が
+  // START ボタンの処理に巻き込まれる疑いへの対策）。resume の失敗・例外はここで握り、
+  // click 側（show への遷移）には絶対に伝播させない。
+  if (seAC) { if (seAC.state === "suspended") { try { const p = seAC.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} } return; }
   try {
     seAC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
     seGainNode = seAC.createGain(); seGainNode.gain.value = 0.8; seGainNode.connect(seAC.destination);
@@ -408,6 +411,9 @@ function seInit(){
 }
 document.addEventListener("pointerdown", seInit, true); // iOS：ユーザー操作起点で初期化／再開する
 function se(name){
+  try { sePlay(name); } catch (e) {} // v7.16：SE 再生の例外はボタンの本処理（遷移・開始）を止めない
+}
+function sePlay(name){
   if (!seAC || !seBufs || !seBufs[name] || seAC.state !== "running") return;
   const now = performance.now();
   if (name === "cursor" && now - (seLastAt.cursor || 0) < 45) return; // カバーフローの連続移動で重なって破綻しないようスロットル
@@ -493,10 +499,10 @@ function bgmOnShow(name){
   // set / calib / cred は遷移元（タイトル等）の BGM をそのまま継続する
   bgmKick();
 }
-document.addEventListener("pointerdown", () => { bgm.unlocked = true; bgmKick(); }, true); // iOS：最初のタップを起点に開始
+document.addEventListener("pointerdown", () => { try { bgm.unlocked = true; bgmKick(); } catch (e) {} }, true); // iOS：最初のタップを起点に開始（v7.16：例外はタップ処理へ伝播させない）
 
 document.querySelectorAll("[data-back]").forEach(el =>
-  el.addEventListener("click", () => { se("cancel"); show(el.dataset.back); }));
+  el.addEventListener("click", () => { try { se("cancel"); } catch (e) {} show(el.dataset.back); }));
 
 /* ===== 設定（保存つき） ===== */
 const SET = Object.assign({ lead:2100, hs:1.0, off:0, bgm:80, key:95, dif:"normal", chara:0, song:0, charaColor:0, auto:false, keyOnly:false, vib:true },
@@ -560,6 +566,37 @@ function skinW(r, g, b, who){ // 0..1: 1 = 元の色を保持（明るい肌色�
   return w;
 }
 const varCanvasCache = {}, varURLCache = {}, stillImgs = {};
+/* v7.16：色バリエーション canvas の保持上限（JUKEBOX 曲送りでページが落ちる問題の主因対策）。
+   バリエーション canvas は1枚約2MB、1キャラ全状態×3色で約27〜49MB に達するのに旧仕様は
+   無制限に保持し続けていた。LRU で総画素数を上限化し、古いものから backing store ごと解放する。
+   直近2キャラ分（JUKEBOX 再生中キャラ、ゲームの自機／相手など）は保護する。 */
+const VAR_PX_MAX = 20000000; // 約80MB（RGBA 4bytes/px 換算）
+const varLRU = []; // 新しい順のキー一覧
+function varTouch(ck){ const i = varLRU.indexOf(ck); if (i >= 0) varLRU.splice(i, 1); varLRU.unshift(ck); }
+function freeVarCanvas(ck){
+  const c = varCanvasCache[ck];
+  if (c) { try { c.width = 0; c.height = 0; } catch (e) {} delete varCanvasCache[ck]; }
+  delete varURLCache[ck];
+  const i = varLRU.indexOf(ck); if (i >= 0) varLRU.splice(i, 1);
+}
+function varCharaOf(ck){ const k = ck.split("|")[0]; return k.slice(0, k.lastIndexOf("_")); }
+function pruneVarCanvas(){
+  let tot = 0;
+  for (const ck of varLRU) { const c = varCanvasCache[ck]; if (c) tot += c.width * c.height; }
+  if (tot <= VAR_PX_MAX) return;
+  const keep = new Set(charaSheetLRU.slice(0, 2));
+  let progressed = true;
+  while (tot > VAR_PX_MAX && progressed) {
+    progressed = false;
+    for (let i = varLRU.length - 1; i >= 0; i--) {
+      const ck = varLRU[i];
+      if (keep.has(varCharaOf(ck))) continue;
+      const c = varCanvasCache[ck]; if (c) tot -= c.width * c.height;
+      freeVarCanvas(ck); progressed = true;
+      if (tot <= VAR_PX_MAX) break;
+    }
+  }
+}
 function stillImg(key){ // __IMG の静止画/シートを Image として取得（キャッシュ）。未ロードなら null
   if (!window.__IMG || !window.__IMG[key]) return null;
   if (!stillImgs[key]) { const im = new Image(); im.src = window.__IMG[key]; stillImgs[key] = im; }
@@ -568,7 +605,7 @@ function stillImg(key){ // __IMG の静止画/シートを Image として取得
 function varCanvas(key, vi){ // キー（例 muse_idle）のバリエーションCanvasを生成・キャッシュ。未ロード時は null
   if (!vi) return null;
   const ck = key + "|" + vi;
-  if (varCanvasCache[ck]) return varCanvasCache[ck];
+  if (varCanvasCache[ck]) { varTouch(ck); return varCanvasCache[ck]; }
   const im = stillImg(key);
   if (!im || !im.complete || !im.naturalWidth) return null;
   const w = im.naturalWidth, h = im.naturalHeight;
@@ -586,7 +623,7 @@ function varCanvas(key, vi){ // キー（例 muse_idle）のバリエーショ�
     d[i] = o[0]; d[i+1] = o[1]; d[i+2] = o[2];
   }
   x.putImageData(id, 0, 0);
-  varCanvasCache[ck] = c2; return c2;
+  varCanvasCache[ck] = c2; varTouch(ck); pruneVarCanvas(); return c2;
 }
 function varURL(key, vi){ // <img> 用 dataURL（生成できなければ元のURL）
   if (!vi) return window.__IMG[key];
@@ -980,7 +1017,48 @@ function ensureSongScriptsFor(s){
 }
 function ensureSongScripts(){ return ensureSongScriptsFor(SONG); }
 /* キャラのスプライトシート（img_<id>.js）を必要時に動的ロード */
-function ensureCharaSheets(id){ return loadScriptOnce("img_" + id + ".js"); }
+/* v7.16：シート保持にも上限を設ける。シートは1キャラで実画像約10〜16MB（＋dataURL文字列）あり、
+   旧仕様は読み込んだキャラ分をすべて保持し続けたため、JUKEBOX やキャラ選択でキャラを
+   巡回するだけで際限なく増えた。新しい順に最大3キャラまで保持し、古いキャラは
+   シート画像・バリエーション canvas・スクリプト読込キャッシュごと解放する（再訪時は読み直し）。
+   顔画像（imgf_*、初期読込済み）は解放対象にしない。 */
+const CHARA_SHEET_MAX = 3;
+const charaSheetLRU = []; // 新しい順のキャラID
+function touchCharaSheet(id){ const i = charaSheetLRU.indexOf(id); if (i >= 0) charaSheetLRU.splice(i, 1); charaSheetLRU.unshift(id); }
+function charaProtectIds(){
+  const p = new Set();
+  try {
+    if (jb.playing && jbSong()) p.add(jbCharaOf(jbSong()));
+    if ($("scr-chara").classList.contains("on")) p.add(CHARAS[SET.chara].id);
+    if ($("scr-songs").classList.contains("on") && SONG) p.add(SONG.chara || "dummy");
+    if ((playing || paused || countingDown) && SONG) { p.add(CHARAS[SET.chara].id); p.add(SONG.chara || "dummy"); }
+  } catch (e) {}
+  return p;
+}
+function releaseCharaSheets(id){
+  if (window.__IMG) for (const k of Object.keys(window.__IMG)) if (k.startsWith(id + "_") && !/_face$/.test(k)) delete window.__IMG[k];
+  for (const k of Object.keys(stillImgs)) if (k.startsWith(id + "_") && !/_face$/.test(k)) { try { stillImgs[k].src = ""; } catch (e) {} delete stillImgs[k]; }
+  if (typeof spriteImgs !== "undefined") for (const k of Object.keys(spriteImgs)) if (k.startsWith(id + "_")) { try { spriteImgs[k].src = ""; } catch (e) {} delete spriteImgs[k]; }
+  for (const ck of Object.keys(varCanvasCache)) if (varCharaOf(ck) === id) freeVarCanvas(ck);
+  delete scriptLoads["img_" + id + ".js"];
+  const i = charaSheetLRU.indexOf(id); if (i >= 0) charaSheetLRU.splice(i, 1);
+}
+function pruneCharaSheets(){
+  const keep = charaProtectIds();
+  let guard = 0;
+  while (charaSheetLRU.length > CHARA_SHEET_MAX && guard++ < 30) {
+    let victim = null;
+    for (let i = charaSheetLRU.length - 1; i >= 0; i--) if (!keep.has(charaSheetLRU[i])) { victim = charaSheetLRU[i]; break; }
+    if (!victim) break;
+    releaseCharaSheets(victim);
+  }
+}
+function ensureCharaSheets(id){
+  touchCharaSheet(id);
+  const p = loadScriptOnce("img_" + id + ".js");
+  pruneCharaSheets();
+  return p;
+}
 /* v7.10：試聴の再生開始は、その曲の preview ファイル（約0.32MB）の読込だけを待つよう分離した。
    旧仕様は data＋backing＋keys＋preview の全ファイル（最大15MB）の完了後でないと play() されず、
    iPhone Safari ではタップから数秒後の play() が自動再生ポリシーで拒否され得たうえ、失敗が
@@ -1122,7 +1200,7 @@ function drawJukeFlow(now){
     if (ao > 2.2) continue;
     if (syncCvsSize(card.cvs)) card.staticState = "__rs"; // 可変フィット：サイズ変化時は静止画を描き直す
     const cid = jbCharaOf(card.song);
-    if (ao < 1.6) ensureCharaSheets(cid); // 中央と両隣のシートを先読み
+    if (ao < 1.6 && jb.playing && card.idx === jb.idx) ensureCharaSheets(cid); // v7.16：シート読み込みは再生が確定した曲のキャラだけ。閲覧中の曲は下の顔フォールバックで代替する（通過するたびに全キャラのシートが溜まるのを防ぐ）
     if (card.idx === ci && ao < 0.5) { card.staticState = ""; continue; } // 中央は jbDrawStrip（4色アニメ）が描く
     const x = card.cvs.getContext("2d");
     const img = stillImg(cid + "_idle");
@@ -1169,9 +1247,15 @@ function drawJukeFlow(now){
    旧仕様はスワイプ／タップのたびに jbPlay が即 loadSongAudio を呼び、通過しただけの曲でも
    フル再生用の全ファイル（数MB〜）の読み込みが始まってスワイプが重かった。
    jbSelect はカード・曲名・キャラ表示だけを即時更新し、読み込みはカルーセルが
-   400ms 静止してから開始する。通過した曲のデータは一切読まない。
+   静止してから開始する。通過した曲のデータは一切読まない。
    自動次曲・シャッフル追従・画面入場など「確定した切替」は従来どおり jbPlayNow で即時。 */
-const JB_NAV_WAIT = 400;
+/* v7.16：静止判定を 400ms → 900ms に延長（ユーザー提案）。400ms では「ゆっくり連打」
+   （約0.5秒間隔のタップ）でも各曲で読み込みが始まってしまい、体感もメモリも悪化していた。
+   900ms なら意図的に1曲ずつ送る操作でも、止まる意思があるときだけ読み込みが始まる。
+   1曲だけ動かした場合の「止まってから鳴るまで」は +0.5秒増えるが、フル再生データの
+   読み込み＋デコード自体に数秒かかるため支配的ではなく、すぐ鳴らしたい場合は
+   再生ボタン（jbPauseToggle が予約を待たず即開始）で従来どおり即時開始できる。 */
+const JB_NAV_WAIT = 900;
 function jbSelect(i){
   const n = SONGS.length; i = ((i % n) + n) % n;
   if (i !== jb.idx) {
@@ -1203,7 +1287,7 @@ async function jbPlayNow(i){
   $("load").style.display = "flex";
   let aud;
   try {
-    aud = await loadSongAudio(song);
+    aud = await loadSongAudio(song, true);
     ensureCharaSheets(jbCharaOf(song)).catch(() => {}); // v7.15：キャラシートは表示用。遅延・失敗で再生開始を止めない（顔フォールバックで表示される）
   } catch (e) { // v7.15：読み込み失敗時は「読み込み中…」のまま固まらず、表示を戻して止まる
     if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML;
@@ -1216,8 +1300,14 @@ async function jbPlayNow(i){
   if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML;
   jb.motIdx = 0; jb.motClock = 0; jb.lastTick = performance.now();
   const ch = jbCharaOf(song);
-  setTimeout(() => { if (jb.gen === myGen) for (const st of ["idle","good","miss","win","lose"]) for (let vi = 1; vi < 4; vi++) varCanvas(ch + "_" + st, vi); }, 900);
+  jbWarm(ch, JB_MOTIONS[jb.motIdx]); jbWarm(ch, JB_MOTIONS[(jb.motIdx + 1) % JB_MOTIONS.length]); // v7.16：色バリエーションの先行生成は現在＋次のモーション分だけ（旧仕様の全状態×3色＝15枚一括生成はメモリのスパイクになっていた）
   jbPrefetchNext(i); // v7.15：再生が始まった曲の次曲を先読み（本読み込みより後・低優先度）
+}
+function jbWarm(ch, st){ // 指定モーションの色バリエーション（3色）を、描画の合間に1モーション分だけ先行生成する
+  setTimeout(() => {
+    if (!jb.playing || !jbSong() || jbCharaOf(jbSong()) !== ch) return;
+    for (let vi = 1; vi < 4; vi++) varCanvas(ch + "_" + st, vi);
+  }, 250);
 }
 function jbStartAt(song, to, delay){
   jbStopSrcs();
@@ -1277,6 +1367,7 @@ function jbDrawStrip(now){ // 中央カードのキャンバスに担当キャ�
   syncCvsSize(cvs); // 可変フィット：中央カードのキャンバスも表示サイズに同期
   x.clearRect(0, 0, cvs.width, cvs.height);
   const ch = jbCharaOf(jbSong()), st = JB_MOTIONS[jb.motIdx];
+  if (!spriteImg(ch, st)) { drawJukeFaceFallback(x, card); return; } // v7.16：シート未読（閲覧中・読込中）は顔画像で代替し、シート読み込みも色バリエーション生成も発生させない
   const el = jb.motClock / 1000;
   for (let vi = 0; vi < 4; vi++) {
     const key = ch + "_" + st;
@@ -1296,7 +1387,7 @@ function jbTick(){
   const dt = jb.lastTick ? now - jb.lastTick : 0; jb.lastTick = now;
   if (jb.playing && !jb.paused) {
     jb.motClock += dt;
-    if (jb.motClock >= 3500) { jb.motClock = 0; jb.motIdx = (jb.motIdx + 1) % JB_MOTIONS.length; }
+    if (jb.motClock >= 3500) { jb.motClock = 0; jb.motIdx = (jb.motIdx + 1) % JB_MOTIONS.length; jbWarm(jbCharaOf(jbSong()), JB_MOTIONS[(jb.motIdx + 1) % JB_MOTIONS.length]); }
   }
   // キャラ描画とカルーセルは uiTick（rAF）側の drawJukeFlow が担当。ここはモーション時計・進行・歌詞のみ
   if (!jb.playing || !jbSong()) return;
@@ -1363,11 +1454,11 @@ const MISS_P = Math.max(0, Math.min(1, parseFloat(QPARAMS.get("miss")) || 0));
 const MISS_AT = new Set((QPARAMS.get("missAt") || "").split(",").map(s => s.trim()).filter(s => s !== "").map(Number).filter(n => Number.isFinite(n)));
 
 /* ===== 画面遷移 ===== */
-$("btnStart").addEventListener("click", () => { se("shout"); show("chara"); }); // 本家 titleGo と同じく START は shout
-$("btnJuke").addEventListener("click", () => { se("confirm"); show("juke"); });
-$("btnSet").addEventListener("click", () => { se("confirm"); show("set"); });
-$("btnCred").addEventListener("click", () => { se("confirm"); show("cred"); });
-$("btnToSongs").addEventListener("click", () => { se("cancel"); show("songs"); });
+$("btnStart").addEventListener("click", () => { try { se("shout"); } catch (e) {} show("chara"); }); // 本家 titleGo と同じく START は shout（v7.16：遷移は音声初期化から隔離し、SE が失敗しても必ず効く）
+$("btnJuke").addEventListener("click", () => { try { se("confirm"); } catch (e) {} show("juke"); });
+$("btnSet").addEventListener("click", () => { try { se("confirm"); } catch (e) {} show("set"); });
+$("btnCred").addEventListener("click", () => { try { se("confirm"); } catch (e) {} show("cred"); });
+$("btnToSongs").addEventListener("click", () => { try { se("cancel"); } catch (e) {} show("songs"); });
 
 /* ===== 音声ロード（曲ごとにデコードしてキャッシュ） ===== */
 let AC = null, backingBuf = null, keysBuf = null, trimSec = 0, audioReady = false;
@@ -1391,12 +1482,13 @@ function releaseSongData(s){
   for (const f of s.files) delete scriptLoads[f];
   delete songScriptPs[s.id]; delete previewScriptPs[s.id];
 }
-function pruneAudioCache(keepId){
+function pruneAudioCache(keepId, maxN){
+  const limit = (maxN == null) ? AUDIO_CACHE_MAX : maxN;
   const protect = new Set([keepId]);
   if (jb.playing && jbSong()) protect.add(jbSong().id);
   if ((playing || paused || countingDown) && SONG) protect.add(SONG.id);
   for (const id of Object.keys(audioCache)) { // デコード済み：古い順に上限まで解放
-    if (Object.keys(audioCache).length <= AUDIO_CACHE_MAX) break;
+    if (Object.keys(audioCache).length <= limit) break;
     if (protect.has(id)) continue;
     const s = SONGS.find(x => x.id === id);
     if (s) releaseSongData(s); else delete audioCache[id];
@@ -1409,11 +1501,33 @@ function pruneAudioCache(keepId){
     if (songScriptPs[s.id] || previewScriptPs[s.id]) releaseSongData(s);
   }
 }
-async function loadSongAudio(song){
+/* v7.16：デコードの直列化とピーク抑制。
+   旧仕様は loadSongAudio が呼び出されるたびに即デコードしていたため、JUKEBOX の曲送りや
+   先読みと重なると複数曲の decodeAudioData が同時に走り、「保持3曲＋デコード中の曲×複数」
+   というピークを作っていた（1曲のデコード済みは実測で約136MB）。
+   ・デコードは同時に1曲だけ（チェーンで直列化）。同一曲の重複要求は同じ Promise を返す。
+   ・デコード開始前に保持枠を空ける（上限−1 まで解放）ので、ピークは「上限曲数ぶん」で頭打ちになる。
+   ・JUKEBOX 用の要求は、開始時点で既に別の曲へ移っていたらデコード自体を破棄する（stale）。 */
+const loadInflight = {};
+let decodeChain = Promise.resolve();
+function loadSongAudio(song, forJuke){
+  const c = audioCache[song.id];
+  if (c) return Promise.resolve(c);
+  if (loadInflight[song.id]) return loadInflight[song.id];
+  const p = decodeChain.then(() => doLoadSongAudio(song, forJuke));
+  decodeChain = p.catch(() => {});
+  loadInflight[song.id] = p;
+  const done = () => { if (loadInflight[song.id] === p) delete loadInflight[song.id]; };
+  p.then(done, done);
+  return p;
+}
+async function doLoadSongAudio(song, forJuke){
   const c = audioCache[song.id];
   if (c) return c;
   if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint:"interactive" }); }
   await ensureSongScriptsFor(song);
+  if (forJuke && jbSong() && jbSong().id !== song.id) { const e = new Error("stale juke load"); e.stale = true; throw e; } // 既に次の曲へ移っている要求はデコードしない
+  pruneAudioCache(song.id, AUDIO_CACHE_MAX - 1); // デコード前に枠を空け、保持＋デコード中の合計を上限内に抑える
   const b64 = songB64For(song);
   const b = b64Bytes(b64.backing), k = b64Bytes(b64.keys);
   const [bb, kk] = await Promise.all([
@@ -1614,8 +1728,8 @@ async function startGame(){
   schedTimer = setInterval(scheduleAuto, 90);
   requestAnimationFrame(drawLoop);
 }
-$("btnPlay").addEventListener("click", () => { se("start"); startGame(); });
-$("btnRetry").addEventListener("click", () => { se("start"); startGame(); });
+$("btnPlay").addEventListener("click", () => { try { se("start"); } catch (e) {} startGame(); });
+$("btnRetry").addEventListener("click", () => { try { se("start"); } catch (e) {} startGame(); });
 
 function scheduleAuto(){
   if (!playing || paused || autoMode) return; // オート時は全ユニット先行スケジュール済み
