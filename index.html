@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.19</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.20</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff;
     --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); } /* v7.14：セーフエリア（スタンドアロン時のステータスバー／ホームインジケータ回避） */
@@ -100,8 +100,14 @@
   #jukeProg { width:100%; height:12px; background:#e4dcf5; border:3px solid var(--k); margin-top:18px; overflow:hidden; }
   #jukeBar { height:100%; width:0%; background:linear-gradient(90deg,var(--p),var(--y)); }
   .credbox { width:100%; max-width:430px; font-size:13px; line-height:2; color:var(--k); font-weight:700;
-    background:#fff; border:5px solid var(--k); box-shadow:10px 10px 0 var(--p),10px 10px 0 5px var(--k); padding:14px 18px; }
+    background:#fff; border:5px solid var(--k); box-shadow:10px 10px 0 var(--p),10px 10px 0 5px var(--k); padding:14px 18px;
+    flex:1; min-height:0; overflow-y:auto; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
   .credbox b { color:#d0104c; font-family:"DelaGothic",sans-serif; }
+  /* v7.20：CREDIT を本家クレジットに差し替え（見出し＋段落の書式） */
+  .credbox h3 { font-family:"DelaGothic",sans-serif; font-size:15px; line-height:1.4; color:var(--k);
+    margin:20px 0 6px; padding:5px 10px; background:#ffe23a; border:3px solid var(--k); box-shadow:4px 4px 0 var(--k); }
+  .credbox h3:first-of-type { margin-top:14px; }
+  .credbox p { margin:0 0 10px; }
   #resChara { height:190px; max-width:80%; object-fit:contain; display:block; margin:2px auto 0; }
   #cv { position:absolute; inset:0; display:none; }
   #rotate { position:absolute; inset:0; background:rgba(27,16,48,.94); z-index:60; display:none; flex-direction:column;
@@ -203,7 +209,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.19</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.20</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -292,9 +298,77 @@
   <div class="hdr"><div class="back" data-back="title">◀ もどる</div><div class="ttl">CREDIT</div></div>
   <div class="credbox">
     <b>HOMEMADE RHYTHM GAME</b><br>
-    企画・制作：じょじお<br>
-    収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>v7.15：JUKEBOXの曲切替を改善（カルーセル移動中は曲データの読み込みを始めず、止まった曲だけを読み込んで再生。通過しただけの曲の大きな音声データは読まない。再生が始まって落ち着いた後、次曲を低優先度で先読み）。あわせて曲データの保持に上限を設け（デコード済み音声は新しい順に3曲まで、古い曲はデータごと解放）、曲送りを繰り返すとメモリ超過でページが落ちる問題に対策。<br>v7.16：JUKEBOXで次へを連打するとタイトルに戻る（ページ落ち）問題を深掘りし、メモリ保持を全体に上限化。キャラシートは新しい順に3キャラまで、色バリエーションcanvasは総画素数に上限を設けて古いものから解放。JUKEBOX閲覧中（未確定）の曲はキャラシートを読まず顔画像で代替し、シート読み込みと色生成は再生が確定した曲だけに限定。音声デコードは同時に1曲だけに直列化し、デコード前に保持枠を空けてピークを抑制、既に次の曲へ移った要求はデコード自体を破棄。JUKEBOXの読み込み開始までの静止判定を400msから900msに延長（ゆっくり連打では読み込みが始まらないように。自動次曲・シャッフル追従・再生ボタンは従来どおり即時）。Android版EdgeでタイトルのSTARTが反応しない問題への対策として、初回タップ時の音声初期化とSE再生を例外隔離し、画面遷移は音声の成否に関わらず必ず効く構造に変更。<br>v7.17：端末サイズへの追従を改善。ブラウザが画面の高さを実際より大きく申告する環境（Android版Edge・アプリ内ブラウザ等）で下部がバーの裏に隠れる問題に対し、高さの基準に「実際に見えている高さ（visualViewport）」を優先するよう変更（スタンドアロン表示は従来どおり）。タイトルロゴの文字サイズを画面幅に連動させ、横幅の小さい端末でもロゴとバッジが切れないように。曲選択・キャラ選択・JUKEBOXでは、縦長画面でカードの縦位置がステージの高さに連動して下寄りになり、余白の配分が画面の高さに比例して変わるように（カード自体の大きさは不変）。<br>v7.18：スコア計算を本家式（100万点満点）に統一。PERFECT 1.0／GREAT 0.7／GOOD 0.4 の配点を総ノーツ数で割り、全PERFECTでちょうど1,000,000点になる（表示は本家と同じく四捨五入）。ベストスコアは新しい記録方式に切り替えたため、以前の記録は引き継がれず再スタートになる。フルコンボ達成時は、最後のノーツを叩いた瞬間にプレイ画面へ「FULL COMBO!」の通知をポップ表示するように（リザルトまで待たない。同時押しが最後でも全ノーツの判定が揃った時点で表示）。<br>v7.19：タイトル／キャラ選択の BGM が曲選択に進んだ後も消えないことがある問題を修正。デコード完了を待つ間に開始要求が何重にも登録され、複数のループが同時に鳴り始めて停止処理から漏れるソースが出ていた。開始要求に世代管理を入れ、再生中ソースは全件管理して停止時にすべて止めるようにし、再生可否は現在の画面から一意に決めて開始直前にも再確認するようにした。<br>
+    企画・制作：じょじお
+    <h3>MUSIC / LYRICS / ARRANGEMENT</h3>
+    <p>「ニャンニャン☆マジカル・スターライト!!」 作曲：Grok Bot／編曲・演奏：Suno（AI生成／Suno 版）<br>
+「デビボ☆フィーバー・ナイト!!」 作曲：Grok Bot／編曲・演奏：Suno（AI生成／Suno 版）<br>
+「けむりの輪っか（スモーク・リング）」 作曲・編曲：Grok Bot（プログラムで作曲・音源合成／インスト）<br>
+「No No No (She Doh Want Meh)」 作詞：Muse／作曲・演奏：Suno（AI生成）<br>
+「真夏のハイウェイ」 作詞：じょじお／作曲・演奏：Suno（AI生成）<br>
+「にんじんの刑」 作詞：じょじお／作曲・演奏：Suno（AI生成）<br>
+「全宇宙の愛をこめて」 作詞：じょじお／作曲・演奏：Suno（AI生成）<br>
+「Bad Bad Monk」 作詞：じょじお／作曲・演奏：Suno（AI生成）<br>
+「HELLO, MUSE」 作詞：じょじお・ChatGPT・Muse／作曲・演奏：Suno（AI生成）<br>
+「週末だけのステージ」 作詞：じょじお／作曲・演奏：AI生成（生成モデル不明）<br>
+「Blrp Kwop Skrr」 作曲・演奏：AI生成（生成モデル不明／スキャット）<br>
+「Leaf Fairy Seasons」 作曲・演奏：AI生成（生成モデル不明／インスト）<br>
+「このビートで蹴飛ばせ」 作詞：じょじお／作曲・演奏：Suno（AI生成）<br>
+「踊るように躱して」 作詞：Gemini／作曲・演奏：Suno（AI生成）<br>
+「駆け出そうよ」 作詞：Gemini／作曲・演奏：Suno（AI生成）<br>
+「O Numen Altissimum ～ Ordo Astrelis（おお、いと高き神性よ～星律の理）」 作詞：Gemini／作曲・演奏：Suno（AI生成）<br>
+「Run to the morning」 作詞：Gemini／作曲・演奏：Suno（AI生成）<br>
+「眼球が潤う様な午後」 作詞：Grok（じょじおのXポストより）／作曲・演奏：Suno（AI生成）<br>
+「Midnight Step」 作詞：Gemini／作曲・演奏：Suno（AI生成）<br>
+「PlayGround」 作詞：Gemini／作曲・演奏：Suno（AI生成）<br>
+「Merry Christmas, Round &amp; Round!」 作詞：Gemini／作曲・演奏：Suno（AI生成）<br>
+「Quinta Más Al Bate」 作詞：Gemini・Claude／作曲・演奏：Suno（AI生成）<br>
+「踊れ！ファンキーナイト」 作詞：Gemini・Claude／作曲・演奏：Suno（AI生成）</p>
+    <p>タイトルBGM・キャラ選択BGM・効果音・「イエーイ!!」シャウト：Grok Bot（同じシンセで合成）</p>
+    <h3>VOCAL</h3>
+    <p>ボーカルは全て AI 生成（Suno）です（キャラクターが歌唱しているものではありません）。<br>
+<b>Song generated with Suno (AI-generated vocals &amp; performance)</b></p>
+    <p>「週末だけのステージ」の歌唱は AI 生成（生成モデル不明）です。<br>
+<b>AI-generated vocals &amp; performance (model unknown)</b></p>
+    <p>「けむりの輪っか（スモーク・リング）」はインスト（ボーカルなし）。サックス・エレピなどはプログラム合成です。</p>
+    <p>「Blrp Kwop Skrr」はスキャットです（ボーカルは AI 生成）。</p>
+    <p>※「ニャンニャン☆マジカル・スターライト!!」の旧バージョンでは DiffSinger（Voice: Hoshino Hanami ~AI❤dol~ by Lotte V – https://lottev.moe／Vocoder: AI❤dolGAN, OpenVPI NSF-HiFiGAN, CC BY-NC-SA 4.0）を、「デビボ☆フィーバー・ナイト!!」の旧バージョンでは Open JTalk＋WORLD（HTS Voice "Mei" © Nagoya Institute of Technology, CC BY 3.0, released by MMDAgent Project Team）を使用していました。</p>
+    <h3>PROGRAMMING</h3>
+    <p>Grok Bot（HTML5 Canvas + Web Audio API）</p>
+    <h3>CHARACTERS</h3>
+    <p>ケッティ（ケット・シー）・デビボ（小悪魔ロボボーカリスト）・ニコチン（けだるいヘビースモーカー）・マイティ・タイフーン（南の島のレジェンドカリプソニアン）・夏目涼子（休日は愛車で海岸線をドライブする、レコード好きの図書館司書）・メタロット・タクロヲ・オボーさん・ミュズ・ワカバ＆モミジ（若葉と紅葉の妖精コンビ）・ガヤット（いたずら好きで騒がしいグレムリン）・アコ（弾き語りver／フェスver）・SHIZUKA（いつも無表情のクールなアイドル）・ノリコ（アーティストになる夢を追って都会に出てきた元気な女の子）・テオフィルス（星律教の若き修道士）・旭半太（朝焼けハンターのカメラマン）・恵内ネムル（なかなか眠れず、深夜にドライブしがちな女の子）・Dapper B（おしゃれなレゲエDeeJay）・じょじお（めっちゃドライアイ）・涼子＆アキラ（付き合いたてのカップル。初めてのクリスマスデート。）・エル・グッチ＆モリージョ（お酒と下ネタが好きなエル・グッチとモリージョの大人気デュオ）<br>キャラクターデザイン：このプロジェクトのために生成したオリジナル。アニメーションをゲームに組み込み</p>
+    <h3>FONTS</h3>
+    <p>Dela Gothic One © 2020 The Dela Gothic Project Authors — SIL Open Font License 1.1<br>Anton © 2020 The Anton Project Authors — SIL Open Font License 1.1<br>M PLUS Rounded 1c ExtraBold ／ Bold © 2016 The Rounded M+ Project Authors — SIL Open Font License 1.1（タイトルロゴの「音」／曲名・キャラ名などの日本語表示／じょじおのキャラ名・曲名表示）<br>Yusei Magic © 2020 The Yusei Magic Project Authors — SIL Open Font License 1.1（ニコチンのキャラ名・曲名表示）<br>Mochiy Pop One © 2020 The Mochiypop Project Authors — SIL Open Font License 1.1（マイティ・タイフーンのキャラ名・曲名表示）<br>Kaisei Opti © 2020 The Kaisei Project Authors — SIL Open Font License 1.1（夏目涼子のキャラ名・曲名表示）<br>Kaisei Decol © 2020 The Kaisei Project Authors — SIL Open Font License 1.1（エル・グッチ＆モリージョのキャラ名・曲名表示）<br>
+Yuji Syuku © 2021 The Yuji Syuku Project Authors — SIL Open Font License 1.1（メタロットのキャラ名・曲名表示）<br>
+Zen Maru Gothic © 2021 The Zen Maru Gothic Project Authors — SIL Open Font License 1.1（タクロヲ／恵内ネムルのキャラ名・曲名表示）<br>
+April Gothic One © lavsic — SIL Open Font License 1.1（オボーさんのキャラ名・曲名表示）<br>
+DotGothic16 © 2020 The DotGothic16 Project Authors — SIL Open Font License 1.1（ミュズのキャラ名・曲名表示）<br>
+Kiwi Maru © 2020 The Kiwi Maru Project Authors — SIL Open Font License 1.1（ワカバ＆モミジのキャラ名・曲名表示）<br>
+Reggae One © 2020 The Reggae Project Authors — SIL Open Font License 1.1（ガヤットのキャラ名・曲名表示）<br>
+Zen Kurenaido © 2021 The Zen Kurenaido Project Authors — SIL Open Font License 1.1（アコのキャラ名・曲名表示）<br>
+RocknRoll One © 2020 The RocknRoll Project Authors — SIL Open Font License 1.1（アコ（フェスver）のキャラ名・曲名表示）<br>
+Shippori Mincho © 2020 The Shippori Mincho Project Authors — SIL Open Font License 1.1（SHIZUKAのキャラ名・曲名表示）<br>
+Train One © 2020 The Train One Project Authors — SIL Open Font License 1.1（ノリコのキャラ名・曲名表示）<br>
+Zen Old Mincho © 2020 The Zen Old Mincho Project Authors — SIL Open Font License 1.1（テオフィルスのキャラ名・曲名表示）<br>
+Hina Mincho © 2020 The Hina Mincho Project Authors — SIL Open Font License 1.1（旭 半太のキャラ名・曲名表示）<br>
+Darumadrop One © 2020 The Darumadrop Project Authors — SIL Open Font License 1.1（Dapper Bのキャラ名・曲名表示）<br>（使う文字だけにサブセットして埋め込み）</p>
+    <h3>TOOLS &amp; LICENSES</h3>
+    <p>Python / NumPy / SciPy（BSD）… 音源合成</p>
+    <p>pyopenjtalk-plus（MIT）/ Open JTalk（Modified BSD）/ NAIST日本語辞書（BSD系）… 旧バージョンで使用</p>
+    <p>HTS Voice "Mei"（CC BY 3.0）… 旧バージョンで使用</p>
+    <p>WORLD・pyworld-prebuilt（Modified BSD / MIT）… 音程・長さの変換（旧バージョンで使用）</p>
+    <p>DiffSinger / Hoshino Hanami ~AI❤dol~ by Lotte V — https://lottev.moe … 旧バージョンで使用</p>
+    <p>AI❤dolGAN（OpenVPI NSF-HiFiGAN, CC BY-NC-SA 4.0）… ケッティ曲旧バージョンの歌声ボコーダ</p>
+    <p>librosa（ISC）・soundfile（BSD）・mido（MIT）</p>
+    <p>FFmpeg（LGPL）+ libvorbis（BSD）… OGG Vorbis 圧縮</p>
+    <p>fontTools（MIT）… フォントのサブセット化</p>
+    <p>Pillow（HPND）… スプライトシート作成</p>
+    <p>Playwright（Apache-2.0）+ Chrome … 自動テスト</p>
+    <p>VSCO 2 CE / VCSL（Versilian Studios, CC0）・GeneralUser GS v2.0.3（S. Christian Collins）… タイフーン曲の旧版で使用したサンプル</p>
+    <p>Suno（AI楽曲生成）… 「No No No (She Doh Want Meh)」「真夏のハイウェイ」「にんじんの刑」「全宇宙の愛をこめて」「Bad Bad Monk」「HELLO, MUSE」「このビートで蹴飛ばせ」「踊るように躱して」「駆け出そうよ」「O Numen Altissimum ～ Ordo Astrelis」「Run to the morning」「Merry Christmas, Round &amp; Round!」「Quinta Más Al Bate」「踊れ！ファンキーナイト」の作曲・演奏・歌唱／「ニャンニャン☆マジカル・スターライト!!」「デビボ☆フィーバー・ナイト!!」（Suno 版）の編曲・演奏・歌唱</p>
+    <p>Vidu（AI動画生成）… キャラクターアニメーションの原画生成</p>
+    <h3>SPECIAL THANKS</h3>
+    <p>じょじお / tkkn — プレイしてくれてありがとう！</p>
+    <p style="margin-top:8px;color:#5a4a78">曲はこのゲームのために新しく作ったもの（一部は Suno による AI 生成）で、既存曲のサンプルや SoundFont は使っていません。UIのデザインはオリジナルで、既存ゲームの素材やロゴは使っていません。</p>
     © 2026 じょじお
   </div>
 </div>
