@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.16</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.17</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff;
     --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); } /* v7.14：セーフエリア（スタンドアロン時のステータスバー／ホームインジケータ回避） */
@@ -31,16 +31,17 @@
   .hrgburst { position:absolute; left:50%; top:50%; width:560px; height:560px; transform:translate(-50%,-50%);
     background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.30) 0deg 7deg,transparent 7deg 14deg); border-radius:50%;
     -webkit-mask-image:radial-gradient(circle,#000 0 52%,transparent 70%); mask-image:radial-gradient(circle,#000 0 52%,transparent 70%); pointer-events:none; }
-  .hrglogo { position:relative; transform:rotate(-2deg); background:#fff; border:5px solid var(--k); border-radius:18px;
+  .hrglogo { position:relative; transform:rotate(-2deg); background:#fff; border:5px solid var(--k); border-radius:18px; max-width:92vw;
     box-shadow:0 0 0 6px #fff,0 0 0 11px var(--k),12px 15px 0 11px rgba(0,0,0,.30); padding:14px 26px 12px; text-align:center; }
-  .hrglogo .l1 { font-family:"DelaGothic",sans-serif; font-size:37px; line-height:1.05; color:var(--k); white-space:nowrap; }
+  /* v7.17：ロゴのフォントを画面幅連動（clamp）にし、360px幅でもロゴ箱と右上バッジが切れないようにする。広い画面では従来サイズ（37/31px）に張り付く */
+  .hrglogo .l1 { font-family:"DelaGothic",sans-serif; font-size:clamp(25px, 8.3vw, 37px); line-height:1.05; color:var(--k); white-space:nowrap; }
   .hrglogo .l1 .h { color:#d9a400; }
-  .hrglogo .l2 { font-family:"DelaGothic",sans-serif; font-size:31px; line-height:1.12; color:var(--k); letter-spacing:2px; white-space:nowrap; }
+  .hrglogo .l2 { font-family:"DelaGothic",sans-serif; font-size:clamp(21px, 7vw, 31px); line-height:1.12; color:var(--k); letter-spacing:.065em; white-space:nowrap; }
   .hrglogo .l2 .r { color:var(--p); } .hrglogo .l2 .g { color:#0aa6cc; }
   .hrglogo .jp { display:inline-block; margin-top:8px; background:var(--k); color:#fff; font-family:"MPlusRounded",sans-serif;
-    font-size:14px; padding:3px 14px; transform:skewX(-10deg); letter-spacing:2px; }
+    font-size:clamp(11px, 3.5vw, 14px); padding:3px 14px; transform:skewX(-10deg); letter-spacing:2px; }
   .hrgbadge { position:absolute; top:-22px; right:-18px; background:var(--p); color:#fff; font-family:"DelaGothic",sans-serif;
-    font-size:19px; padding:5px 9px; border:3px solid #fff; outline:3px solid var(--k); transform:rotate(14deg); box-shadow:4px 4px 0 var(--k); z-index:3; }
+    font-size:clamp(14px, 4.6vw, 19px); padding:5px 9px; border:3px solid #fff; outline:3px solid var(--k); transform:rotate(14deg); box-shadow:4px 4px 0 var(--k); z-index:3; }
   .sub { font-family:"MPlusRounded",sans-serif; font-size:14px; color:#fff; background:var(--k); padding:4px 16px;
     transform:skewX(-12deg); margin-top:20px; letter-spacing:1px; box-shadow:4px 4px 0 var(--p); }
   .menu { margin-top:40px; display:flex; flex-direction:column; gap:16px; width:min(300px,80vw); align-items:center; }
@@ -193,7 +194,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.16</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.17</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -284,7 +285,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>v7.15：JUKEBOXの曲切替を改善（カルーセル移動中は曲データの読み込みを始めず、止まった曲だけを読み込んで再生。通過しただけの曲の大きな音声データは読まない。再生が始まって落ち着いた後、次曲を低優先度で先読み）。あわせて曲データの保持に上限を設け（デコード済み音声は新しい順に3曲まで、古い曲はデータごと解放）、曲送りを繰り返すとメモリ超過でページが落ちる問題に対策。<br>v7.16：JUKEBOXで次へを連打するとタイトルに戻る（ページ落ち）問題を深掘りし、メモリ保持を全体に上限化。キャラシートは新しい順に3キャラまで、色バリエーションcanvasは総画素数に上限を設けて古いものから解放。JUKEBOX閲覧中（未確定）の曲はキャラシートを読まず顔画像で代替し、シート読み込みと色生成は再生が確定した曲だけに限定。音声デコードは同時に1曲だけに直列化し、デコード前に保持枠を空けてピークを抑制、既に次の曲へ移った要求はデコード自体を破棄。JUKEBOXの読み込み開始までの静止判定を400msから900msに延長（ゆっくり連打では読み込みが始まらないように。自動次曲・シャッフル追従・再生ボタンは従来どおり即時）。Android版EdgeでタイトルのSTARTが反応しない問題への対策として、初回タップ時の音声初期化とSE再生を例外隔離し、画面遷移は音声の成否に関わらず必ず効く構造に変更。<br>
+    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>v7.15：JUKEBOXの曲切替を改善（カルーセル移動中は曲データの読み込みを始めず、止まった曲だけを読み込んで再生。通過しただけの曲の大きな音声データは読まない。再生が始まって落ち着いた後、次曲を低優先度で先読み）。あわせて曲データの保持に上限を設け（デコード済み音声は新しい順に3曲まで、古い曲はデータごと解放）、曲送りを繰り返すとメモリ超過でページが落ちる問題に対策。<br>v7.16：JUKEBOXで次へを連打するとタイトルに戻る（ページ落ち）問題を深掘りし、メモリ保持を全体に上限化。キャラシートは新しい順に3キャラまで、色バリエーションcanvasは総画素数に上限を設けて古いものから解放。JUKEBOX閲覧中（未確定）の曲はキャラシートを読まず顔画像で代替し、シート読み込みと色生成は再生が確定した曲だけに限定。音声デコードは同時に1曲だけに直列化し、デコード前に保持枠を空けてピークを抑制、既に次の曲へ移った要求はデコード自体を破棄。JUKEBOXの読み込み開始までの静止判定を400msから900msに延長（ゆっくり連打では読み込みが始まらないように。自動次曲・シャッフル追従・再生ボタンは従来どおり即時）。Android版EdgeでタイトルのSTARTが反応しない問題への対策として、初回タップ時の音声初期化とSE再生を例外隔離し、画面遷移は音声の成否に関わらず必ず効く構造に変更。<br>v7.17：端末サイズへの追従を改善。ブラウザが画面の高さを実際より大きく申告する環境（Android版Edge・アプリ内ブラウザ等）で下部がバーの裏に隠れる問題に対し、高さの基準に「実際に見えている高さ（visualViewport）」を優先するよう変更（スタンドアロン表示は従来どおり）。タイトルロゴの文字サイズを画面幅に連動させ、横幅の小さい端末でもロゴとバッジが切れないように。曲選択・キャラ選択・JUKEBOXでは、縦長画面でカードの縦位置がステージの高さに連動して下寄りになり、余白の配分が画面の高さに比例して変わるように（カード自体の大きさは不変）。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -343,18 +344,51 @@
 const $ = id => document.getElementById(id);
 /* v7.9：Safari の実表示領域に合わせ、表示中ビューポートの高さを JS 実測して CSS 変数 --app-h に反映（ツールバーの出入り・回転にも追従）
    v7.14：スタンドアロン起動直後は innerHeight が小さく返ることがあり、そのまま固定されると下部に帯が残る。
-   起動直後の再測・復帰時の再測を加え、スタンドアロン縦向きでは画面全体の高さも下限として使う */
-function syncAppH(){
-  let h = window.innerHeight;
-  try {
-    const standalone = (window.navigator.standalone === true) || window.matchMedia("(display-mode: standalone)").matches;
-    if (standalone && window.innerHeight >= window.innerWidth && window.screen && window.screen.height) h = Math.max(h, window.screen.height);
-  } catch(e){}
+   起動直後の再測・復帰時の再測を加え、スタンドアロン縦向きでは画面全体の高さも下限として使う
+   v7.17：ブラウザ表示では visualViewport.height を優先する。Edge 型・アプリ内ブラウザでは innerHeight が
+   実表示より大きい値（端末フル高）を返し、その分だけ下部がバーの裏に隠れていた（レスポンシブ監査で再現）。
+   visualViewport はツールバーに重なる分を除いた実表示に近いので、小さい方を採る。
+   スタンドアロンではバーが無く実表示＝画面高なので v7.14 の screen.height 下限をそのまま維持し、vv は使わない。
+   visualViewport が無い環境では従来どおり innerHeight にフォールバックする。
+   反映タイミング：vv の resize は 120ms デバウンスしてから反映（バーの出入りアニメーション中の連続変化を1回に束ねる）。
+   1px 級の変化は無視。プレイ中（canvas 表示中）は 48px 未満の変化を保留し、プレイ終了後の次回同期で反映する
+   （プレイ中にレイアウトが揺れないようにするため。回転など 48px 以上の変化は即時反映） */
+let appHCur = 0, appHPend = 0, appHPendTimer = 0;
+function calcAppH(){
+  let h = window.innerHeight || 0;
+  let standalone = false;
+  try { standalone = (window.navigator.standalone === true) || window.matchMedia("(display-mode: standalone)").matches; } catch(e){}
+  if (standalone) {
+    try { if (window.innerHeight >= window.innerWidth && window.screen && window.screen.height) h = Math.max(h, window.screen.height); } catch(e){}
+  } else if (window.visualViewport && window.visualViewport.height > 0) {
+    h = Math.min(h, Math.round(window.visualViewport.height));
+  }
+  return h;
+}
+function applyAppH(h){
+  appHCur = h;
   document.documentElement.style.setProperty("--app-h", h + "px");
+  try { if (typeof resize === "function") resize(); } catch(e){} // プレイ画面 canvas も同じ高さ基準に追従させる
+}
+function gameShown(){ const c = document.getElementById("cv"); return !!(c && c.style.display === "block"); }
+function syncAppH(){
+  const h = calcAppH();
+  if (!h) return;
+  if (appHCur && Math.abs(h - appHCur) < 2) { appHPend = 0; return; }
+  if (appHCur && gameShown() && Math.abs(h - appHCur) < 48) {
+    appHPend = h; // プレイ中は保留し、プレイ画面が閉じたら反映する
+    if (!appHPendTimer) appHPendTimer = setInterval(() => {
+      if (!appHPend) { clearInterval(appHPendTimer); appHPendTimer = 0; return; }
+      if (!gameShown()) { const p = appHPend; appHPend = 0; applyAppH(p); }
+    }, 1200);
+    return;
+  }
+  appHPend = 0;
+  applyAppH(h);
 }
 window.addEventListener("resize", syncAppH);
 window.addEventListener("orientationchange", () => setTimeout(syncAppH, 60));
-if (window.visualViewport) window.visualViewport.addEventListener("resize", syncAppH);
+if (window.visualViewport) { let vvT = 0; window.visualViewport.addEventListener("resize", () => { clearTimeout(vvT); vvT = setTimeout(syncAppH, 120); }); }
 window.addEventListener("pageshow", syncAppH);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) syncAppH(); });
 setTimeout(syncAppH, 400); setTimeout(syncAppH, 1500);
@@ -703,13 +737,28 @@ function cfTap(i){
     if (card) { card.state = "good"; card.since = performance.now(); ensureCharaSheets(card.id); se("cursor"); }
   } else cfGo(i, true); // 隣カードのタップ＝中央へ回して good
 }
+/* v7.17：カードの縦位置をステージの高さに連動させる（カード自体のサイズは固定のまま）。
+   ステージ高が基準（430px）以下のときは従来どおり上下中央（余白は上下均等＝上側シェア50%）。
+   ステージが高くなるにつれ、余白のうち上側が占める割合を 50% → 最大68% へ線形に増やし、
+   カードを下（ナビ／操作パネルの近く）へ寄せる。これにより縦長画面で「空白が下に溜まる」
+   見え方を解消し、余白配分が画面の高さに比例して変わる。短い画面ではシェア50%のまま＝従来動作。
+   曲選択・キャラ選択・JUKEBOX の3ステージ共通で使う */
+function flowCardDY(stageEl, sampleEl){
+  if (!stageEl || !sampleEl) return 0;
+  const H = stageEl.clientHeight, C = sampleEl.offsetHeight;
+  if (!H || !C) return 0;
+  const surplus = Math.max(0, H - C);
+  const share = Math.min(0.68, 0.5 + Math.max(0, H - 430) * 0.0007);
+  return Math.round((share - 0.5) * surplus);
+}
 function cfLayout(){
   const n = CHARAS.length;
+  const dy = flowCardDY($("cfStage"), charaCards.length ? charaCards[0].el : null);
   for (const card of charaCards) {
     const o = cycOff(card.idx, cf.pos, n), ao = Math.abs(o), el = card.el;
     if (ao > 2.6) { el.style.opacity = "0"; el.style.pointerEvents = "none"; el.style.zIndex = "1"; continue; }
     const x = o * 118, rz = -ao * 95, sc = 1 - Math.min(ao, 2) * 0.13;
-    el.style.transform = `translate(-50%,-50%) translateX(${x}px) translateZ(${rz}px) rotateY(${Math.max(-62, Math.min(62, o * 36))}deg) scale(${sc})`;
+    el.style.transform = `translate(-50%,-50%) translateY(${dy}px) translateX(${x}px) translateZ(${rz}px) rotateY(${Math.max(-62, Math.min(62, o * 36))}deg) scale(${sc})`;
     el.style.opacity = String(ao <= 1 ? 1 : Math.max(0, 1 - (ao - 1) * 0.9));
     el.style.zIndex = String(30 - Math.round(ao * 10));
     el.style.pointerEvents = "auto";
@@ -860,11 +909,12 @@ function sfTap(i){
 }
 function sfLayout(){
   const n = SONGS.length;
+  const dy = flowCardDY($("sfStage"), songCards.length ? songCards[0].el : null);
   for (const card of songCards) {
     const o = cycOff(card.idx, sf.pos, n), ao = Math.abs(o), el = card.el;
     if (ao > 2.6) { el.style.opacity = "0"; el.style.pointerEvents = "none"; el.style.zIndex = "1"; continue; }
     const x = o * 180, rz = -ao * 85, sc = 1 - Math.min(ao, 2) * 0.12;
-    el.style.transform = `translate(-50%,-50%) translateX(${x}px) translateZ(${rz}px) rotateY(${Math.max(-60, Math.min(60, o * 34))}deg) scale(${sc})`;
+    el.style.transform = `translate(-50%,-50%) translateY(${dy}px) translateX(${x}px) translateZ(${rz}px) rotateY(${Math.max(-60, Math.min(60, o * 34))}deg) scale(${sc})`;
     el.style.opacity = String(ao <= 1 ? 1 : Math.max(0, 1 - (ao - 1) * 0.9));
     el.style.zIndex = String(30 - Math.round(ao * 10));
     el.style.pointerEvents = "auto";
@@ -1166,11 +1216,12 @@ function jfTap(i){
 }
 function jfLayout(){
   const n = SONGS.length;
+  const dy = flowCardDY($("jfStage"), jukeCards.length ? jukeCards[0].el : null);
   for (const card of jukeCards) {
     const o = cycOff(card.idx, jf.pos, n), ao = Math.abs(o), el = card.el;
     if (ao > 2.6) { el.style.opacity = "0"; el.style.pointerEvents = "none"; el.style.zIndex = "1"; continue; }
     const x = o * 180, rz = -ao * 85, sc = 1 - Math.min(ao, 2) * 0.12;
-    el.style.transform = `translate(-50%,-50%) translateX(${x}px) translateZ(${rz}px) rotateY(${Math.max(-60, Math.min(60, o * 34))}deg) scale(${sc})`;
+    el.style.transform = `translate(-50%,-50%) translateY(${dy}px) translateX(${x}px) translateZ(${rz}px) rotateY(${Math.max(-60, Math.min(60, o * 34))}deg) scale(${sc})`;
     el.style.opacity = String(ao <= 1 ? 1 : Math.max(0, 1 - (ao - 1) * 0.9));
     el.style.zIndex = String(30 - Math.round(ao * 10));
     el.style.pointerEvents = "auto";
@@ -1660,7 +1711,7 @@ let W = 0, H = 0, DPR = 1;
 let SAT = 0, SAB = 0, LH = 0;
 function resize(){
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = window.innerWidth; H = window.innerHeight;
+  W = window.innerWidth; H = (typeof appHCur === "number" && appHCur > 0) ? appHCur : window.innerHeight; // v7.17：--app-h と同じ高さ基準（visualViewport 優先）を使う
   const cs = getComputedStyle(document.documentElement);
   SAT = parseFloat(cs.getPropertyValue("--sat")) || 0;
   SAB = parseFloat(cs.getPropertyValue("--sab")) || 0;
