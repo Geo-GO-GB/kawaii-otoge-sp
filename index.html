@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.17</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.18</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff;
     --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); } /* v7.14：セーフエリア（スタンドアロン時のステータスバー／ホームインジケータ回避） */
@@ -116,6 +116,15 @@
   #pauseOv .row { display:flex; gap:14px; }
   #resumeCount { position:absolute; inset:0; z-index:66; display:none; align-items:center; justify-content:center;
     font-size:150px; font-family:"DelaGothic",sans-serif; color:#fff; text-shadow:0 0 24px rgba(0,0,0,.45); pointer-events:none; }
+  /* v7.18：フルコンボ通知（タップを奪わない・ポーズ表示より下の層） */
+  #fcPop { position:absolute; inset:0; z-index:64; display:none; pointer-events:none; }
+  #fcPop.show { display:block; }
+  #fcPop .in { position:absolute; top:30%; left:0; right:0; text-align:center; font-family:"DelaGothic",sans-serif;
+    font-size:min(46px, 11vw); letter-spacing:2px; color:var(--y); white-space:nowrap;
+    text-shadow:3px 3px 0 var(--k), -2px -2px 0 var(--k), 2px -2px 0 var(--k), -2px 2px 0 var(--k), 7px 7px 0 var(--p); }
+  #fcPop.show .in { animation:fcin 2s ease-out forwards; }
+  @keyframes fcin { 0% { transform:scale(.35) rotate(-5deg); opacity:0; } 13% { transform:scale(1.18) rotate(1.5deg); opacity:1; }
+    22% { transform:scale(1) rotate(0deg); } 80% { transform:scale(1.03); opacity:1; } 100% { transform:scale(1.06); opacity:0; } }
   #resetOv { position:absolute; inset:0; background:rgba(24,12,44,.85); z-index:70; display:none; align-items:center; justify-content:center; }
   #resetOv .panel { width:min(430px,88vw); background:#fff; color:var(--k); border:5px solid var(--k); box-shadow:10px 10px 0 var(--p),10px 10px 0 5px var(--k); padding:20px 16px; text-align:center; }
   #resetOv button.sel { box-shadow:0 0 0 3px var(--y),4px 4px 0 var(--k); }
@@ -194,7 +203,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.17</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.18</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -285,7 +294,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>v7.15：JUKEBOXの曲切替を改善（カルーセル移動中は曲データの読み込みを始めず、止まった曲だけを読み込んで再生。通過しただけの曲の大きな音声データは読まない。再生が始まって落ち着いた後、次曲を低優先度で先読み）。あわせて曲データの保持に上限を設け（デコード済み音声は新しい順に3曲まで、古い曲はデータごと解放）、曲送りを繰り返すとメモリ超過でページが落ちる問題に対策。<br>v7.16：JUKEBOXで次へを連打するとタイトルに戻る（ページ落ち）問題を深掘りし、メモリ保持を全体に上限化。キャラシートは新しい順に3キャラまで、色バリエーションcanvasは総画素数に上限を設けて古いものから解放。JUKEBOX閲覧中（未確定）の曲はキャラシートを読まず顔画像で代替し、シート読み込みと色生成は再生が確定した曲だけに限定。音声デコードは同時に1曲だけに直列化し、デコード前に保持枠を空けてピークを抑制、既に次の曲へ移った要求はデコード自体を破棄。JUKEBOXの読み込み開始までの静止判定を400msから900msに延長（ゆっくり連打では読み込みが始まらないように。自動次曲・シャッフル追従・再生ボタンは従来どおり即時）。Android版EdgeでタイトルのSTARTが反応しない問題への対策として、初回タップ時の音声初期化とSE再生を例外隔離し、画面遷移は音声の成否に関わらず必ず効く構造に変更。<br>v7.17：端末サイズへの追従を改善。ブラウザが画面の高さを実際より大きく申告する環境（Android版Edge・アプリ内ブラウザ等）で下部がバーの裏に隠れる問題に対し、高さの基準に「実際に見えている高さ（visualViewport）」を優先するよう変更（スタンドアロン表示は従来どおり）。タイトルロゴの文字サイズを画面幅に連動させ、横幅の小さい端末でもロゴとバッジが切れないように。曲選択・キャラ選択・JUKEBOXでは、縦長画面でカードの縦位置がステージの高さに連動して下寄りになり、余白の配分が画面の高さに比例して変わるように（カード自体の大きさは不変）。<br>
+    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>v7.15：JUKEBOXの曲切替を改善（カルーセル移動中は曲データの読み込みを始めず、止まった曲だけを読み込んで再生。通過しただけの曲の大きな音声データは読まない。再生が始まって落ち着いた後、次曲を低優先度で先読み）。あわせて曲データの保持に上限を設け（デコード済み音声は新しい順に3曲まで、古い曲はデータごと解放）、曲送りを繰り返すとメモリ超過でページが落ちる問題に対策。<br>v7.16：JUKEBOXで次へを連打するとタイトルに戻る（ページ落ち）問題を深掘りし、メモリ保持を全体に上限化。キャラシートは新しい順に3キャラまで、色バリエーションcanvasは総画素数に上限を設けて古いものから解放。JUKEBOX閲覧中（未確定）の曲はキャラシートを読まず顔画像で代替し、シート読み込みと色生成は再生が確定した曲だけに限定。音声デコードは同時に1曲だけに直列化し、デコード前に保持枠を空けてピークを抑制、既に次の曲へ移った要求はデコード自体を破棄。JUKEBOXの読み込み開始までの静止判定を400msから900msに延長（ゆっくり連打では読み込みが始まらないように。自動次曲・シャッフル追従・再生ボタンは従来どおり即時）。Android版EdgeでタイトルのSTARTが反応しない問題への対策として、初回タップ時の音声初期化とSE再生を例外隔離し、画面遷移は音声の成否に関わらず必ず効く構造に変更。<br>v7.17：端末サイズへの追従を改善。ブラウザが画面の高さを実際より大きく申告する環境（Android版Edge・アプリ内ブラウザ等）で下部がバーの裏に隠れる問題に対し、高さの基準に「実際に見えている高さ（visualViewport）」を優先するよう変更（スタンドアロン表示は従来どおり）。タイトルロゴの文字サイズを画面幅に連動させ、横幅の小さい端末でもロゴとバッジが切れないように。曲選択・キャラ選択・JUKEBOXでは、縦長画面でカードの縦位置がステージの高さに連動して下寄りになり、余白の配分が画面の高さに比例して変わるように（カード自体の大きさは不変）。<br>v7.18：スコア計算を本家式（100万点満点）に統一。PERFECT 1.0／GREAT 0.7／GOOD 0.4 の配点を総ノーツ数で割り、全PERFECTでちょうど1,000,000点になる（表示は本家と同じく四捨五入）。ベストスコアは新しい記録方式に切り替えたため、以前の記録は引き継がれず再スタートになる。フルコンボ達成時は、最後のノーツを叩いた瞬間にプレイ画面へ「FULL COMBO!」の通知をポップ表示するように（リザルトまで待たない。同時押しが最後でも全ノーツの判定が揃った時点で表示）。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -305,6 +314,7 @@
 
 <div id="pauseOv"><div class="big">一時停止中</div><div class="row"><button class="bigbtn" id="btnResume" style="margin-top:0;width:auto;padding:10px 22px;">▶ 再開する</button><button class="subbtn" id="btnQuitPlay" style="margin-top:0;width:auto;padding:10px 22px;">■ プレイ終了</button></div></div>
 <div id="resumeCount"></div>
+<div id="fcPop"><div class="in">FULL COMBO!</div></div>
 <div id="resetOv"><div class="panel">
   <div style="font-size:19px;font-weight:700;margin-bottom:6px;">ハイスコアを全部消します</div>
   <div style="font-size:14px;margin-bottom:14px;">ほんとに？（全曲・全難易度が対象です）</div>
@@ -999,7 +1009,7 @@ function renderDifs(){
     el.querySelector("small").textContent = "Lv " + SONG.levels[d] + " / " + SONG.notes[d] + " notes";
     el.className = "dif" + (SET.dif === d ? (d === "easy" ? " selE" : d === "normal" ? " selN" : " selH") : "");
   });
-  const best = JSON.parse(localStorage.getItem("hrgsp_best_" + SONG.id + "_" + SET.dif) || "null");
+  const best = JSON.parse(localStorage.getItem("hrgsp_best2_" + SONG.id + "_" + SET.dif) || "null"); // v7.18：新世代キーを読む
   $("bestLine").textContent = best ? `ベスト: ${best.score.toLocaleString()}（${best.rank}）MAX ${best.combo}` : "ベスト: まだありません";
 }
 document.querySelectorAll("#difRow .dif").forEach(el =>
@@ -1663,7 +1673,7 @@ $("btnReset").addEventListener("click", () => { se("cursor"); $("resetOv").style
 $("btnResetNo").addEventListener("click", () => { se("cancel"); $("resetOv").style.display = "none"; });
 $("btnResetYes").addEventListener("click", () => {
   se("confirm");
-  Object.keys(localStorage).filter(k => k.startsWith("hrgsp_best_")).forEach(k => localStorage.removeItem(k));
+  Object.keys(localStorage).filter(k => k.startsWith("hrgsp_best")).forEach(k => localStorage.removeItem(k)); // v7.18：旧世代（hrgsp_best_）と新世代（hrgsp_best2_）の両方を消す
   $("resetOv").style.display = "none";
   renderDifs();
 });
@@ -1756,6 +1766,7 @@ async function startGame(){
   autoPtr = 0;
   score = 0; combo = 0; maxCombo = 0; gauge = 20;
   counts = { P:0, G:0, GD:0, PR:0, M:0 }; judgePops = []; hitFx = [];
+  settledCount = 0; fcShown = false; hideFcPop(); // v7.18：フルコンボ通知の状態をリセット
   laneFlash = [-1e9,-1e9,-1e9,-1e9,-1e9];
   outro = false; outroAt = 0; outroClear = false;
   laneGhost = [null, null, null, null, null];
@@ -1827,8 +1838,7 @@ function finishGame(){
   cancelResume(); showPauseOv(false);
   if (backingSrc) { try { backingSrc.stop(); } catch(e){} backingSrc = null; }
   cv.style.display = "none";
-  const total = notes.length, max = total * 300;
-  const pct = max ? score / max * 100 : 0;
+  const pct = score / 1000000 * 100; // v7.18：100万点満点に対する割合（ランク帯は従来どおり）
   const rank = pct >= 92 ? "S" : pct >= 82 ? "A" : pct >= 70 ? "B" : pct >= 55 ? "C" : "D";
   const clear = gauge >= 70;
   startResultAnim(clear);
@@ -1836,25 +1846,48 @@ function finishGame(){
   $("resRank").style.color = rank === "S" ? "#ff3fa4" : rank === "A" ? "#d0104c" : "#1b1030";
   $("resClear").textContent = clear ? "★ CLEAR! ★" : "FAILED…";
   $("resClear").style.color = clear ? "#1d9e42" : "#e02020";
-  $("resScore").textContent = score.toLocaleString();
+  $("resScore").textContent = Math.round(score).toLocaleString(); // v7.18：本家と同じく表示は四捨五入
   $("resDetail").innerHTML =
     `難易度：${SET.dif.toUpperCase()}（Lv ${SONG.levels[SET.dif]}）<br>MAX COMBO：${maxCombo}<br>` +
     `PERFECT ${counts.P} / GREAT ${counts.G} / GOOD ${counts.GD} / MISS ${counts.M}<br>ゲージ：${Math.floor(gauge)}%`;
-  const prev = JSON.parse(localStorage.getItem("hrgsp_best_" + SONG.id + "_" + SET.dif) || "null");
-  if (!prev || score > prev.score) localStorage.setItem("hrgsp_best_" + SONG.id + "_" + SET.dif, JSON.stringify({ score, rank, combo: maxCombo }));
+  // v7.18：ベストは新世代キー（hrgsp_best2_）に保存し、旧方式（300点×n スケール）の記録とは混ぜない＝実質リセット
+  const finalScore = Math.round(score);
+  const prev = JSON.parse(localStorage.getItem("hrgsp_best2_" + SONG.id + "_" + SET.dif) || "null");
+  if (!prev || finalScore > prev.score) localStorage.setItem("hrgsp_best2_" + SONG.id + "_" + SET.dif, JSON.stringify({ score: finalScore, rank, combo: maxCombo }));
   renderDifs();
   se(clear ? "confirm" : "cancel"); // 本家：リザルト表示時に CLEAR=confirm／FAILED=cancel
   show("result");
 }
 const WIN = { P:0.042, G:0.085, O:0.130 };           // 本家判定ウィンドウ
 const GAUGE_D = { P:1.3, G:1.0, O:0.3, M:-4 };       // 本家ゲージ増減
+const PTS = { P:1, G:0.7, GD:0.4 };                  // v7.18：本家スコア配点（score += 1000000 * PTS / 総ノーツ数。全PERFECT＝1,000,000）
 const gaugeMult = () => SET.dif === "hard" ? 0.75 : 1; // HARD は全増減 ×0.75（本家仕様）
+/* v7.18：フルコンボ通知。全ノーツの判定が確定した瞬間（最後のノーツを叩いた瞬間）に、MISS が
+   0 ならプレイ画面に「FULL COMBO!」をポップ表示する。同時押しが最後でも、全ノーツの判定が
+   揃った時点で発火する。オートモードでも表示する（本家に相当表示は無いためスマホ版独自仕様）。 */
+let settledCount = 0, fcShown = false, fcTimer = null;
+function noteSettled(){
+  settledCount++;
+  if (fcShown || !notes.length || settledCount < notes.length || counts.M > 0) return;
+  fcShown = true;
+  const el = $("fcPop");
+  el.classList.remove("show"); void el.offsetWidth; // アニメーションを最初から再生し直す
+  el.classList.add("show");
+  clearTimeout(fcTimer);
+  fcTimer = setTimeout(hideFcPop, 2100);
+}
+function hideFcPop(){
+  clearTimeout(fcTimer); fcTimer = null;
+  const el = document.getElementById("fcPop");
+  if (el) el.classList.remove("show");
+}
 function judge(note, delta){
   const a = Math.abs(delta), m = gaugeMult();
   let kind;
-  if (a <= WIN.P) { kind = "P"; score += 300; gauge += GAUGE_D.P * m; }
-  else if (a <= WIN.G) { kind = "G"; score += 200; gauge += GAUGE_D.G * m; }
-  else { kind = "GD"; score += 100; gauge += GAUGE_D.O * m; }
+  if (a <= WIN.P) { kind = "P"; gauge += GAUGE_D.P * m; }
+  else if (a <= WIN.G) { kind = "G"; gauge += GAUGE_D.G * m; }
+  else { kind = "GD"; gauge += GAUGE_D.O * m; }
+  if (notes.length) score += 1000000 * PTS[kind] / notes.length; // v7.18：本家式（内部は小数で保持、表示は Math.round）
   counts[kind]++;
   combo++; maxCombo = Math.max(maxCombo, combo);
   gauge = Math.max(0, Math.min(100, gauge));
@@ -1866,6 +1899,7 @@ function judge(note, delta){
     cutGhost(note.lane); // 本家 press：ヒットの前にそのレーンのゴースト（前回アドリブ）を止める
     playUnit(note.i, AC.currentTime);
   }
+  noteSettled();
 }
 function missNote(note, now){ // 通過MISS（本家 judge 'M' 相当：ゲージ-4×倍率、コンボ切断）
   counts.M++; combo = 0;
@@ -1873,6 +1907,7 @@ function missNote(note, now){ // 通過MISS（本家 judge 'M' 相当：ゲー�
   judgePops.push({ l: note.lane, j: "M", t0: now, dt: 0.2 });
   if (judgePops.length > 16) judgePops.splice(0, judgePops.length - 16);
   lastJudgeAt = now; triggerMiss(now);
+  noteSettled();
 }
 function laneFromX(x){ const g = laneGeom(1); const l = Math.floor((x - g.x0) / g.laneW); return l >= 0 && l < 5 ? l : -1; }
 function adlib(lane){ // 本家 press のアドリブ：そのレーンの最後に通過したノーツの音を通常音量で（無ければ無音）
@@ -2021,7 +2056,7 @@ function togglePause(){
   if (paused) beginResume(); else pauseGame("key");
 }
 function quitPlay(){
-  cancelResume(); showPauseOv(false);
+  cancelResume(); showPauseOv(false); hideFcPop();
   paused = false; countingDown = false; pauseSrc = null;
   playing = false; outro = false; clearInterval(schedTimer); stopPlaySources();
   if (AC && AC.state !== "running") { try { AC.resume(); } catch(e){} } // v7.14：suspended だけでなく interrupted のまま曲選択へ戻らないように
