@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.18</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.19</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff;
     --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); } /* v7.14：セーフエリア（スタンドアロン時のステータスバー／ホームインジケータ回避） */
@@ -203,7 +203,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.18</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.19</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -294,7 +294,7 @@
     <b>HOMEMADE RHYTHM GAME</b><br>
     企画・制作：じょじお<br>
     収録曲：本家と同じ全22曲・全23キャラ<br>
-    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>v7.15：JUKEBOXの曲切替を改善（カルーセル移動中は曲データの読み込みを始めず、止まった曲だけを読み込んで再生。通過しただけの曲の大きな音声データは読まない。再生が始まって落ち着いた後、次曲を低優先度で先読み）。あわせて曲データの保持に上限を設け（デコード済み音声は新しい順に3曲まで、古い曲はデータごと解放）、曲送りを繰り返すとメモリ超過でページが落ちる問題に対策。<br>v7.16：JUKEBOXで次へを連打するとタイトルに戻る（ページ落ち）問題を深掘りし、メモリ保持を全体に上限化。キャラシートは新しい順に3キャラまで、色バリエーションcanvasは総画素数に上限を設けて古いものから解放。JUKEBOX閲覧中（未確定）の曲はキャラシートを読まず顔画像で代替し、シート読み込みと色生成は再生が確定した曲だけに限定。音声デコードは同時に1曲だけに直列化し、デコード前に保持枠を空けてピークを抑制、既に次の曲へ移った要求はデコード自体を破棄。JUKEBOXの読み込み開始までの静止判定を400msから900msに延長（ゆっくり連打では読み込みが始まらないように。自動次曲・シャッフル追従・再生ボタンは従来どおり即時）。Android版EdgeでタイトルのSTARTが反応しない問題への対策として、初回タップ時の音声初期化とSE再生を例外隔離し、画面遷移は音声の成否に関わらず必ず効く構造に変更。<br>v7.17：端末サイズへの追従を改善。ブラウザが画面の高さを実際より大きく申告する環境（Android版Edge・アプリ内ブラウザ等）で下部がバーの裏に隠れる問題に対し、高さの基準に「実際に見えている高さ（visualViewport）」を優先するよう変更（スタンドアロン表示は従来どおり）。タイトルロゴの文字サイズを画面幅に連動させ、横幅の小さい端末でもロゴとバッジが切れないように。曲選択・キャラ選択・JUKEBOXでは、縦長画面でカードの縦位置がステージの高さに連動して下寄りになり、余白の配分が画面の高さに比例して変わるように（カード自体の大きさは不変）。<br>v7.18：スコア計算を本家式（100万点満点）に統一。PERFECT 1.0／GREAT 0.7／GOOD 0.4 の配点を総ノーツ数で割り、全PERFECTでちょうど1,000,000点になる（表示は本家と同じく四捨五入）。ベストスコアは新しい記録方式に切り替えたため、以前の記録は引き継がれず再スタートになる。フルコンボ達成時は、最後のノーツを叩いた瞬間にプレイ画面へ「FULL COMBO!」の通知をポップ表示するように（リザルトまで待たない。同時押しが最後でも全ノーツの判定が揃った時点で表示）。<br>
+    スマホ版 v7.5：本家の曲・キー音データとキャラ素材、プレイ画面・ノーツの見た目を流用。譜面はスマホ向けに変換（同時押し最大2／近場ペアのみ／密度調整）。音声はAAC化。<br>本家仕様を移植：8秒アウトロ＋アドリブ／空打ちはゲージ減のみ／判定窓 ±42・85・130ms／ゲージ開始20・CLEAR 70／デクリック／ハイスピード倍率（×1.0〜×3.5）／キャラのカラーバリエーション（ライバルが同キャラのときだけ対の色）／ポーズ再開カウントダウン／JUKEBOXフル再生。<br>v7.1追加：開始リードイン（約2秒）／オートモード／ノーツ音のみ／キャラ選択で全カードアニメ表示。<br>v7.2：曲カードの右端に担当キャラの顔を表示（下部のライバルアニメ表示は廃止）。<br>v7.3：キャラ毎フォント（曲名・キャラ名・ネームプレートに本家CHARAFONTを適用）と、カラーバリエーションの肌色ガード（タイフーン／ダッパーBの個別設定含む）を本家仕様に統一。<br>v7.4：キャラ選択をカバーフロー式カルーセル（中央が大きく正面、両隣は3Dに傾いて表示、スワイプ／◀▶で回転・端でループ）に、曲選択を本家式（1曲を大きく表示＋担当キャラのfeverアニメ＋◀▶・スワイプ切替・端でループ）に作り替え。<br>v7.5：曲選択もキャラ選択と同じカバーフロー式に統一（中央カードはv7.4の1曲表示より少し小さめ。中央は担当キャラのfeverアニメ＋曲名＋メタ＋RIVAL表示、両隣は静止画＋曲名のみ）。JUKEBOXも同じカバーフローで選曲（中央カードに担当キャラを4色でアニメ表示、切替・自動次曲・シャッフルにカルーセルが追従）。音声のエンコーダ遅延補正（trim）の実測をキー音スプライト側に変更し、先頭が静かな曲でキー音の頭が切れる問題と伴奏の先行を修正。<br>v7.6：設定の判定オフセットスライダーを廃止し、変更手段を遅延調整（タップで測る）に一本化。<br>v7.7：操作時のSEを追加（本家の se サンプル＝cursor／confirm／cancel／start／shout をそのまま移植）。カバーフローの移動・決定・戻る・難易度切替・設定トグル／スライダー・JUKEBOX操作・ポーズ／再開／終了・リザルトなど主要操作で鳴る。<br>v7.8：曲選択画面の下部パネル（オート／ノーツ音のみ・難易度・プレイ・ベスト表示）を縦にコンパクト化し、空いた分をカバーフローの表示領域に回して中央カードのキャラ表示を縦に拡大。<br>v7.9：iPhone Safari の実表示領域（URLバー・ツールバー分を除いた高さ）に全画面が収まるよう、高さの基準を dvh＋JS実測に変更。曲選択・キャラ選択・JUKEBOX のカードはキャラ表示域が利用可能な高さに応じて伸縮する可変フィットになり、曲名・メタ・RIVAL がカード内に必ず収まるように。JUKEBOX の操作パネルもコンパクト化（−10s／+10s ボタンを廃止し、前へ／一時停止／シャッフル／次への4ボタン1行構成に）。<br>v7.10：試聴が鳴らない曲がある問題を修正（試聴はプレビュー専用ファイルだけを待って即再生開始し、再生が拒否された場合は次のタップ／再生準備完了で再試行する）。タイトル画面とキャラ選択画面に BGM を追加（本家の title_loop／chara_loop をそのまま移植。ループ再生で、音量は BGM 音量設定に連動）。<br>v7.11：曲選択でベストスコア表示がプレイボタンの影に重なる問題を修正（パネル全体の高さは変更なし）。<br>v7.12：ノーツを叩いた瞬間の振動フィードバックを追加（対応端末のみ。ヒット判定のたびに短くコツッと振動。設定でON/OFF可）。<br>v7.13：PWA対応（ホーム画面に追加してアプリとして起動可能に。アイコンはミュズ顔＋HRGロゴ）。<br>v7.14：スタンドアロン表示でセーフエリア（ステータスバー／ホームインジケータ）を避けて表示するよう調整し、CLEARラベルをゲージ帯の内側へ移動。アプリ切替からの自動ポーズ復帰を堅牢化（ポーズ時に音源を止めて曲時計を凍結し、再開時は AC 起動・時計の再アンカー・再スケジュールを冪等にやり直す。カウントダウン中のタップは無視）。<br>v7.15：JUKEBOXの曲切替を改善（カルーセル移動中は曲データの読み込みを始めず、止まった曲だけを読み込んで再生。通過しただけの曲の大きな音声データは読まない。再生が始まって落ち着いた後、次曲を低優先度で先読み）。あわせて曲データの保持に上限を設け（デコード済み音声は新しい順に3曲まで、古い曲はデータごと解放）、曲送りを繰り返すとメモリ超過でページが落ちる問題に対策。<br>v7.16：JUKEBOXで次へを連打するとタイトルに戻る（ページ落ち）問題を深掘りし、メモリ保持を全体に上限化。キャラシートは新しい順に3キャラまで、色バリエーションcanvasは総画素数に上限を設けて古いものから解放。JUKEBOX閲覧中（未確定）の曲はキャラシートを読まず顔画像で代替し、シート読み込みと色生成は再生が確定した曲だけに限定。音声デコードは同時に1曲だけに直列化し、デコード前に保持枠を空けてピークを抑制、既に次の曲へ移った要求はデコード自体を破棄。JUKEBOXの読み込み開始までの静止判定を400msから900msに延長（ゆっくり連打では読み込みが始まらないように。自動次曲・シャッフル追従・再生ボタンは従来どおり即時）。Android版EdgeでタイトルのSTARTが反応しない問題への対策として、初回タップ時の音声初期化とSE再生を例外隔離し、画面遷移は音声の成否に関わらず必ず効く構造に変更。<br>v7.17：端末サイズへの追従を改善。ブラウザが画面の高さを実際より大きく申告する環境（Android版Edge・アプリ内ブラウザ等）で下部がバーの裏に隠れる問題に対し、高さの基準に「実際に見えている高さ（visualViewport）」を優先するよう変更（スタンドアロン表示は従来どおり）。タイトルロゴの文字サイズを画面幅に連動させ、横幅の小さい端末でもロゴとバッジが切れないように。曲選択・キャラ選択・JUKEBOXでは、縦長画面でカードの縦位置がステージの高さに連動して下寄りになり、余白の配分が画面の高さに比例して変わるように（カード自体の大きさは不変）。<br>v7.18：スコア計算を本家式（100万点満点）に統一。PERFECT 1.0／GREAT 0.7／GOOD 0.4 の配点を総ノーツ数で割り、全PERFECTでちょうど1,000,000点になる（表示は本家と同じく四捨五入）。ベストスコアは新しい記録方式に切り替えたため、以前の記録は引き継がれず再スタートになる。フルコンボ達成時は、最後のノーツを叩いた瞬間にプレイ画面へ「FULL COMBO!」の通知をポップ表示するように（リザルトまで待たない。同時押しが最後でも全ノーツの判定が揃った時点で表示）。<br>v7.19：タイトル／キャラ選択の BGM が曲選択に進んだ後も消えないことがある問題を修正。デコード完了を待つ間に開始要求が何重にも登録され、複数のループが同時に鳴り始めて停止処理から漏れるソースが出ていた。開始要求に世代管理を入れ、再生中ソースは全件管理して停止時にすべて止めるようにし、再生可否は現在の画面から一意に決めて開始直前にも再確認するようにした。<br>
     © 2026 じょじお
   </div>
 </div>
@@ -483,7 +483,8 @@ function seSlide(){ const n = performance.now(); if (n - seSlideAt > 90) { seSli
    ループ原版は 44.1kHz で 542,769 サンプル＝継ぎ目なしに作られているため、デコード結果が AAC の
    priming 等で長くなっていたら余り（≦8192サンプル）を先頭から切り落として原版の長さ・位相にそろえる。 */
 const BGM_LEN = 542769;
-const bgm = { want: "title", name: null, src: null, g: null, vol: null, bufs: null, loading: null, unlocked: false };
+const bgm = { want: "title", name: null, src: null, g: null, vol: null, bufs: null, loading: null, unlocked: false,
+              epoch: 0, pendingFor: null, live: new Set() }; // v7.19：epoch=開始要求の世代、pendingFor=開始処理中の曲、live=再生中ソース全件（孤児対策）
 window.__bgm = bgm; // 検証用
 function seDecode(u8){ return new Promise(res => { try { seAC.decodeAudioData(u8.buffer.slice(0), b => res(b), () => res(null)); } catch (e) { res(null); } }); }
 function bgmEnsureBufs(){
@@ -506,44 +507,84 @@ function bgmEnsureBufs(){
   }).catch(() => { bgm.loading = null; return null; });
   return bgm.loading;
 }
-function bgmStop(fade){
-  if (!bgm.src) { bgm.name = null; return; }
-  const s = bgm.src, g = bgm.g, t = seAC.currentTime;
-  g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t);
-  g.gain.linearRampToValueAtTime(0, t + fade);
-  try { s.stop(t + fade + 0.05); } catch (e) {}
-  bgm.src = null; bgm.g = null; bgm.name = null;
+/* ===== v7.19：BGM の状態管理を一元化（曲選択後も BGM が消えないことがある問題の修正） =====
+   旧実装の不具合：デコード待ちの間は bgm.src が null のため、タップや画面遷移のたびに
+   bgmPlay が開始コールバックを何重にも登録し、デコード完了時に複数ソースが同時に鳴り始めた。
+   bgm.src に残った最後の1つ以外は「孤児」になって停止処理から漏れ、曲選択やプレイ画面でも
+   鳴り続けていた（デコードに時間がかかる初回ほど起きやすい＝タイミング依存）。
+   対策：(1) 開始は世代カウンタ epoch で検証し、古い開始要求は必ず破棄する。
+        (2) 再生中ソースは live セットで全件管理し、停止は全件に対して行う。
+        (3) 鳴らすべきかは bgmDesiredNow() が「現在の画面」から一意に決め、
+            開始の非同期完了時にもう一度現在画面を確認してから鳴らす。 */
+function bgmDesiredNow(){
+  if (gameShown()) return null; // プレイ中は無音
+  const on = SCREENS.find(s => $("scr-" + s).classList.contains("on"));
+  if (on === "title") return "title";
+  if (on === "chara") return "chara";
+  if (on === "songs" || on === "juke" || on === "result") return null;
+  return bgm.want; // set / calib / cred はモーダル扱いで遷移元（タイトル等）に追従
 }
-function bgmPlay(name){
-  if (!seAC || seAC.state !== "running") return;
-  if (bgm.name === name && bgm.src) return;
-  bgmStop(0.5); bgm.name = name;
+function bgmStopAll(fade){
+  bgm.epoch++; bgm.pendingFor = null; bgm.name = null; bgm.src = null; bgm.g = null;
+  if (!seAC || !bgm.live.size) { bgm.live.clear(); return; }
+  const t = seAC.currentTime;
+  for (const e of [...bgm.live]) {
+    bgm.live.delete(e);
+    try {
+      e.g.gain.cancelScheduledValues(t); e.g.gain.setValueAtTime(e.g.gain.value, t);
+      e.g.gain.linearRampToValueAtTime(0, t + fade);
+      e.s.stop(t + fade + 0.05);
+    } catch (err) {}
+    setTimeout(() => { try { e.s.disconnect(); } catch (err) {} try { e.g.disconnect(); } catch (err) {} }, (fade + 0.2) * 1000);
+  }
+}
+function bgmStart(name){
+  const ep = ++bgm.epoch; bgm.pendingFor = name;
   bgmEnsureBufs().then(bufs => {
-    if (!bufs || !bufs[name] || bgm.name !== name) return; // 途中で画面が変わっていたら破棄
+    if (bgm.pendingFor === name) bgm.pendingFor = null;
+    if (ep !== bgm.epoch) return; // その後に遷移・停止・別の開始があった＝古い要求は破棄
+    if (!bufs || !bufs[name]) return;
+    if (bgmDesiredNow() !== name) return; // 開始直前に現在画面を再確認（デコード完了が遅れても誤再生しない）
+    if (!seAC || seAC.state !== "running") return;
     if (!bgm.vol) { bgm.vol = seAC.createGain(); bgm.vol.gain.value = SET.bgm / 100; bgm.vol.connect(seGainNode); }
     const g = seAC.createGain(), t = seAC.currentTime;
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(0.75, t + 0.8); // フェードインは shout SE（約0.8秒）より前に出ないよう緩やかに
     g.connect(bgm.vol);
     const s = seAC.createBufferSource(); s.buffer = bufs[name]; s.loop = true;
+    const entry = { s, g, name };
+    s.onended = () => { bgm.live.delete(entry); if (bgm.src === s) { bgm.src = null; bgm.g = null; if (bgm.name === name) bgm.name = null; } };
     s.connect(g); s.start();
-    bgm.src = s; bgm.g = g;
+    bgm.live.add(entry);
+    bgm.src = s; bgm.g = g; bgm.name = name;
   });
 }
-function bgmApplyVol(){ if (bgm.vol) bgm.vol.gain.value = SET.bgm / 100; } // 設定スライダー連動
-function bgmKick(){
-  if (!bgm.unlocked || !seAC || seAC.state !== "running") return;
-  if (!bgm.want) { bgmStop(0.5); return; }
-  bgmPlay(bgm.want);
+function bgmSync(){
+  const want = bgmDesiredNow();
+  if (!want) { // 鳴らしてはいけない画面：再生中・開始待ちをすべて止める（AC の状態に依存しない）
+    if (bgm.live.size || bgm.pendingFor || bgm.name) bgmStopAll(0.5);
+    return;
+  }
+  if (bgm.name === want && bgm.src) return; // 希望どおり再生中
+  if (bgm.pendingFor === want) return;      // その曲の開始処理中（多重登録しない）
+  if (bgm.live.size || bgm.pendingFor || bgm.name) bgmStopAll(0.5); // 別の曲が残っていたら止めてから開始
+  if (!bgm.unlocked || !seAC) return;
+  if (seAC.state !== "running") { // resume の完了を待って再同期（開始漏れ防止）
+    try { const p = seAC.resume(); if (p && p.then) p.then(() => { try { bgmSync(); } catch (e) {} }, () => {}); } catch (e) {}
+    return;
+  }
+  bgmStart(want);
 }
+function bgmApplyVol(){ if (bgm.vol) bgm.vol.gain.value = SET.bgm / 100; } // 設定スライダー連動
+function bgmKick(){ bgmSync(); } // v7.19：旧名の互換エイリアス（実体は bgmSync に一元化）
 function bgmOnShow(name){
   if (name === "title") bgm.want = "title";
   else if (name === "chara") bgm.want = "chara";
   else if (name === "songs" || name === "juke" || name === "result") bgm.want = null;
   // set / calib / cred は遷移元（タイトル等）の BGM をそのまま継続する
-  bgmKick();
+  bgmSync();
 }
-document.addEventListener("pointerdown", () => { try { bgm.unlocked = true; bgmKick(); } catch (e) {} }, true); // iOS：最初のタップを起点に開始（v7.16：例外はタップ処理へ伝播させない）
+document.addEventListener("pointerdown", () => { try { bgm.unlocked = true; bgmSync(); } catch (e) {} }, true); // iOS：最初のタップを起点に開始（v7.16：例外はタップ処理へ伝播させない）
 
 document.querySelectorAll("[data-back]").forEach(el =>
   el.addEventListener("click", () => { try { se("cancel"); } catch (e) {} show(el.dataset.back); }));
