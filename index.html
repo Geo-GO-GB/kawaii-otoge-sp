@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.23</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.24</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff;
     --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); } /* v7.14：セーフエリア（スタンドアロン時のステータスバー／ホームインジケータ回避） */
@@ -202,12 +202,12 @@
   #scr-juke #btnJbPrev, #scr-juke #btnJbNext { flex:0.72; }
   #scr-juke #btnJukePlay { flex:1.22; }
   #scr-juke #btnJbShuffle { flex:1.42; font-size:11px; letter-spacing:-0.3px; }
-  /* v7.23：フロー画面の固定要素（ヘッダー／ナビ／カラー行／決定ボタン／ヒント・注記）をフレックス列の
+  /* v7.24：フロー画面の固定要素（ヘッダー／ナビ／カラー行／決定ボタン／ヒント・注記）をフレックス列の
      正式な一員（flex:none＝縮まない）として明示し、高さの余り・不足はステージ（flex:1 / min-height:0）
      だけが吸う構造にする。あわせて JS の fitFlowStage が実測でステージを詰め、端末差（フォント
      メトリクスの違い等）でも最下部の文が必ず表示領域に収まることを保証する */
   .scr > .hdr, .scr > .cfnav, .scr > .colorrow, .scr > .bigbtn, .scr > .flownote, .scr > #jukeNote { flex:none; }
-  /* v7.23：開始失敗などの通知トースト */
+  /* v7.24：開始失敗などの通知トースト */
   #toast { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(84px + var(--sab)); z-index:80;
     display:none; max-width:86vw; background:#fff; color:var(--k); border:4px solid var(--k);
     box-shadow:6px 6px 0 var(--p),6px 6px 0 3px var(--k); padding:12px 18px; font-size:14px; font-weight:700;
@@ -219,7 +219,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.23</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.24</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -464,7 +464,7 @@ function applyAppH(h){
   appHCur = h;
   document.documentElement.style.setProperty("--app-h", h + "px");
   try { if (typeof resize === "function") resize(); } catch(e){} // プレイ画面 canvas も同じ高さ基準に追従させる
-  if (typeof fitFlowSoon === "function") fitFlowSoon(); // v7.23：高さが変わったらフロー画面の収まりを測り直す
+  if (typeof fitFlowSoon === "function") fitFlowSoon(); // v7.24：高さが変わったらフロー画面の収まりを測り直す
 }
 function gameShown(){ const c = document.getElementById("cv"); return !!(c && c.style.display === "block"); }
 function syncAppH(){
@@ -498,7 +498,7 @@ function syncCvsSize(cvs){
   if (cvs.width !== W || cvs.height !== H) { cvs.width = W; cvs.height = H; return true; }
   return false;
 }
-/* ===== v7.23：GoatCounter イベント計測（曲別プレイ数／エラー／異常終了の推定） =====
+/* ===== v7.24：GoatCounter イベント計測（曲別プレイ数／エラー／異常終了の推定） =====
    (1) プレイ開始 play/<曲ID>/<難易度>、JUKEBOX 再生確定 jukebox/<曲ID>。
        難易度を path に含めるのは、GoatCounter の Paths 集計が path 単位でしか合算できず
        title は集計に使えないため（曲別合計は難易度別の行を足せば得られ、逆はできない）。
@@ -592,8 +592,8 @@ function show(name){
   if (name === "juke") { try { openJuke(); } catch (e) {} }
   if (typeof uiStart === "function") uiStart(); // キャラカードのアニメループ
   if (typeof bgmOnShow === "function") { try { bgmOnShow(name); } catch (e) {} } // v7.10：タイトル／キャラ選択 BGM の追従
-  if (typeof fitFlowSoon === "function") fitFlowSoon(); // v7.23：フロー画面の収まりを実測で保証する
-  gcTraceScreen(name); // v7.23：足跡（画面遷移＝安全フェーズ）
+  if (typeof fitFlowSoon === "function") fitFlowSoon(); // v7.24：フロー画面の収まりを実測で保証する
+  gcTraceScreen(name); // v7.24：足跡（画面遷移＝安全フェーズ）
 }
 /* ===== UI SE（v7.7：本家の se() を移植） =====
    本家 build の se_*.wav（extras.py で合成されたサンプル）を AAC 化して埋め込み、本家と同じ
@@ -974,7 +974,7 @@ function flowCardDY(stageEl, sampleEl){
   const share = Math.min(0.68, 0.5 + Math.max(0, H - 430) * 0.0007);
   return Math.round((share - 0.5) * surplus);
 }
-/* v7.23：フロー画面の収まり保証（実測フィット）。
+/* v7.24：フロー画面の収まり保証（実測フィット）。
    iPhone 16 実機（スタンドアロン）では、コンテナ高（--app-h）が画面高より約58px短く返るうえ、
    フォントの行高など端末側メトリクスも検証環境より大きく、固定要素の合計がコンテナを超えて
    最下部のヒント/注記が画面下端で切れた。CSS 上はステージ（flex:1 / min-height:0）が残りを吸う
@@ -1324,7 +1324,7 @@ function ensureSongScriptsFor(s){
       if (window.__SDATA && window.__SDATA[s.id]) Object.assign(s, window.__SDATA[s.id]); // units/charts/lyr を曲オブジェクトへ統合
     });
     songScriptPs[s.id] = p;
-    // v7.23：失敗した Promise をキャッシュに残すと、その曲が再試行でも即失敗し続けて二度と
+    // v7.24：失敗した Promise をキャッシュに残すと、その曲が再試行でも即失敗し続けて二度と
     // 読み込めなくなる（「たまにスタートしない」の一因）。失敗時はキャッシュを捨て、次回は読み直す
     p.catch(() => { if (songScriptPs[s.id] === p) delete songScriptPs[s.id]; });
   }
@@ -1385,7 +1385,7 @@ function ensurePreviewScriptFor(s){
     const pf = s.files.filter(f => f.indexOf("_preview") >= 0);
     const p = Promise.all(pf.map(loadScriptOnce));
     previewScriptPs[s.id] = p;
-    p.catch(() => { if (previewScriptPs[s.id] === p) delete previewScriptPs[s.id]; }); // v7.23：失敗キャッシュを残さない
+    p.catch(() => { if (previewScriptPs[s.id] === p) delete previewScriptPs[s.id]; }); // v7.24：失敗キャッシュを残さない
   }
   return previewScriptPs[s.id];
 }
@@ -1394,11 +1394,11 @@ let bgLoadTimer = 0;
 function scheduleBgLoad(){ // 本編データの先読みは「その曲に落ち着いてから」開始する（素早い曲送りで帯域を塞がない）
   clearTimeout(bgLoadTimer);
   const s = SONG;
-  bgLoadTimer = setTimeout(() => { if (SONG === s) ensureSongScriptsFor(s).catch(() => {}); }, 1200); // v7.23：先読みの失敗は握り潰す（未処理 reject を残さない）
+  bgLoadTimer = setTimeout(() => { if (SONG === s) ensureSongScriptsFor(s).catch(() => {}); }, 1200); // v7.24：先読みの失敗は握り潰す（未処理 reject を残さない）
 }
 async function setPreviewSrc(){
   const s = SONG, seq = ++previewSeq;
-  try { await ensurePreviewScriptFor(s); } catch (e) { return; } // v7.23：読込失敗時は試聴を諦める（未処理 reject を残さず、次のタップで再試行される）
+  try { await ensurePreviewScriptFor(s); } catch (e) { return; } // v7.24：読込失敗時は試聴を諦める（未処理 reject を残さず、次のタップで再試行される）
   if (seq !== previewSeq || SONG !== s) return; // 途中で曲が変わっていたら破棄
   const url = audioURL("preview");
   if (audP.src !== url) audP.src = url;
@@ -1406,7 +1406,7 @@ async function setPreviewSrc(){
 }
 async function setAudioSrcs(){ // 互換名：試聴を即時化し、本編データは背景で読み込む
   setPreviewSrc();
-  try { await ensureSongScripts(); } catch (e) {} // v7.23：背景読みの失敗は握り潰す（本読みは開始時にやり直す）
+  try { await ensureSongScripts(); } catch (e) {} // v7.24：背景読みの失敗は握り潰す（本読みは開始時にやり直す）
 }
 function startPreview(){
   previewWanted = true;
@@ -1599,27 +1599,27 @@ async function jbPlayNow(i){
   const n = SONGS.length; i = ((i % n) + n) % n;
   jb.idx = i; const song = SONGS[i];
   const myGen = ++jb.gen;
-  gcJbLoading = true; gcTrace("jukebox-load", song.id); // v7.23：足跡（JUKEBOX 読み込み中は危険フェーズ）
+  gcJbLoading = true; gcTrace("jukebox-load", song.id); // v7.24：足跡（JUKEBOX 読み込み中は危険フェーズ）
   jbStopSrcs(); jb.playing = false; jb.paused = false;
   if (jukeCards.length) { jfGoTo(i); const jc = jukeCards[i]; if (jc) jc.metaEl.textContent = "読み込み中…"; }
   $("jukeLyr").textContent = ""; $("jukeLyrTr").textContent = ""; jb.lastLyr = "";
-  loadAcquire(); // v7.23：ローディング表示は一元管理（短い待ちでは出さず、終了時に必ず消える）
+  loadAcquire(); // v7.24：ローディング表示は一元管理（短い待ちでは出さず、終了時に必ず消える）
   let aud;
   try {
     aud = await loadSongAudio(song, true);
     ensureCharaSheets(jbCharaOf(song)).catch(() => {}); // v7.15：キャラシートは表示用。遅延・失敗で再生開始を止めない（顔フォールバックで表示される）
   } catch (e) { // v7.15：読み込み失敗時は「読み込み中…」のまま固まらず、表示を戻して止まる
     if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML;
-    if (myGen === jb.gen) { gcJbLoading = false; gcTrace("juke", song.id); } // v7.23：足跡を安全フェーズへ戻す
+    if (myGen === jb.gen) { gcJbLoading = false; gcTrace("juke", song.id); } // v7.24：足跡を安全フェーズへ戻す
     return;
   } finally { loadRelease(); }
   if (myGen !== jb.gen || !$("scr-juke").classList.contains("on")) { if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML; if (myGen === jb.gen) gcJbLoading = false; return; }
-  await ensureACRunning(); // v7.23：resume が返ってこないケースでも上限時間で先へ進む
+  await ensureACRunning(); // v7.24：resume が返ってこないケースでも上限時間で先へ進む
   jb.aud = aud;
   jbStartAt(song, 0, 0.3);
-  gcJbLoading = false; // v7.23：再生確定（シーク／ポーズ復帰は jbPlayNow を通らないので再送しない）
-  gcEvent("jukebox/" + song.id, song.title); // v7.23：JUKEBOX の曲別再生数を計測
-  gcTrace("juke", song.id); // v7.23：足跡を安全フェーズへ戻す
+  gcJbLoading = false; // v7.24：再生確定（シーク／ポーズ復帰は jbPlayNow を通らないので再送しない）
+  gcEvent("jukebox/" + song.id, song.title); // v7.24：JUKEBOX の曲別再生数を計測
+  gcTrace("juke", song.id); // v7.24：足跡を安全フェーズへ戻す
   if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML;
   jb.motIdx = 0; jb.motClock = 0; jb.lastTick = performance.now();
   const ch = jbCharaOf(song);
@@ -1824,13 +1824,13 @@ function pruneAudioCache(keepId, maxN){
     if (songScriptPs[s.id] || previewScriptPs[s.id]) releaseSongData(s);
   }
 }
-/* v7.23：Promise のタイムアウト。iOS では decodeAudioData や AudioContext.resume() の
+/* v7.24：Promise のタイムアウト。iOS では decodeAudioData や AudioContext.resume() の
    コールバック/Promise が割り込み状態のまま返ってこないことがあり、素の await だと
    呼び出し側が永久に待たされる。一定時間で必ず reject させ、復帰経路に乗せるための道具 */
 function withTimeout(p, ms, msg){
   return Promise.race([p, new Promise((_, rej) => setTimeout(() => { const e = new Error(msg); e.timeout = true; rej(e); }, ms))]);
 }
-/* v7.23：ローディング表示（#load）の一元管理（参照カウント式）。
+/* v7.24：ローディング表示（#load）の一元管理（参照カウント式）。
    ・表示は 150ms 遅延：それ以内に終わる短い待ちでは出さない（画面移動のたびにチカチカさせない）
    ・消去は即時：開始・失敗・復帰のどの経路でも、最後の利用者が loadRelease した時点で必ず消える
    曲データ読込（ensureAudio）／開始準備（startGame）／JUKEBOX の読み込み（jbPlayNow）で共有する */
@@ -1846,7 +1846,7 @@ function loadRelease(){
   if (loadUsers > 0) loadUsers--;
   if (loadUsers === 0) { clearTimeout(loadShowTimer); loadShowTimer = 0; $("load").style.display = "none"; }
 }
-/* v7.23：通知トースト（開始失敗などを、固まらせずに伝える） */
+/* v7.24：通知トースト（開始失敗などを、固まらせずに伝える） */
 let toastTimer = 0;
 function showToast(msg, ms){
   const t = $("toast");
@@ -1868,7 +1868,7 @@ function loadSongAudio(song, forJuke){
   const c = audioCache[song.id];
   if (c) return Promise.resolve(c);
   if (loadInflight[song.id]) return loadInflight[song.id];
-  // v7.23：チェーンの1リンクにも上限時間を付ける。doLoadSongAudio が万一ハングしても
+  // v7.24：チェーンの1リンクにも上限時間を付ける。doLoadSongAudio が万一ハングしても
   // リンク側が30秒で reject してチェーンが前へ進む（1曲の詰まりで全曲が読み込めなくならない）
   const p = decodeChain.then(() => withTimeout(doLoadSongAudio(song, forJuke), 30000, "song load timeout: " + song.id));
   decodeChain = p.catch(() => {});
@@ -1886,7 +1886,7 @@ async function doLoadSongAudio(song, forJuke){
   pruneAudioCache(song.id, AUDIO_CACHE_MAX - 1); // デコード前に枠を空け、保持＋デコード中の合計を上限内に抑える
   const b64 = songB64For(song);
   const b = b64Bytes(b64.backing), k = b64Bytes(b64.keys);
-  // v7.23：decodeAudioData が割り込み状態の AC で返ってこないケースに備え、25秒で打ち切る
+  // v7.24：decodeAudioData が割り込み状態の AC で返ってこないケースに備え、25秒で打ち切る
   const [bb, kk] = await withTimeout(Promise.all([
     AC.decodeAudioData(b.buffer.slice(0)), AC.decodeAudioData(k.buffer.slice(0))]), 25000, "decode timeout: " + song.id);
   // AACのエンコーダ遅延（priming）補正量 trim の実測。
@@ -1933,14 +1933,14 @@ async function ensureAudio(){
   const c = audioCache[SONG.id];
   if (c) { backingBuf = c.b; keysBuf = c.k; trimSec = c.trim; audioReady = true; return; }
   audioReady = false;
-  loadAcquire(); // v7.23：ローディング表示は一元管理（遅延表示・確実な消去）
+  loadAcquire(); // v7.24：ローディング表示は一元管理（遅延表示・確実な消去）
   try {
     const e = await withTimeout(loadSongAudio(SONG), 35000, "audio load timeout: " + SONG.id);
     backingBuf = e.b; keysBuf = e.k; trimSec = e.trim; audioReady = true;
   } finally { loadRelease(); }
 }
 function playSeg(buf, when, off, dur, vol, declick){
-  if (!(off >= 0)) off = 0; // v7.23：負のオフセットで start() が例外を投げないための最終ガード
+  if (!(off >= 0)) off = 0; // v7.24：負のオフセットで start() が例外を投げないための最終ガード
   const src = AC.createBufferSource(); src.buffer = buf;
   const g = AC.createGain();
   if (declick){ // 本家 playUnit のデクリック：4msフェードイン／5msフェードアウト（ユニット毎）
@@ -2052,7 +2052,7 @@ function resetSongLoad(s){
   delete loadInflight[s.id];
   audioReady = false; backingBuf = null; keysBuf = null;
 }
-/* v7.23：開始ウォッチドッグ。開始直後に AC の時計が進んでいるかを確認し、進んでいなければ
+/* v7.24：開始ウォッチドッグ。開始直後に AC の時計が進んでいるかを確認し、進んでいなければ
    （AC が suspended/interrupted のまま起動できなかった）無音・ノーツなしで固まらせず、
    ポーズ画面へ逃がす。再開はユーザーのタップ（ジェスチャ）から completeResume がやり直し、
    それでも無理ならポーズ画面に留まるため、必ず抜けられる */
@@ -2073,9 +2073,9 @@ let startingGame = false;
 async function startGame(){
   if (startingGame) return; // 開始処理の二重実行を防ぐ（ボタンの連打対策）
   startingGame = true;
-  gcTrace("loading", SONG ? SONG.id : ""); // v7.23：足跡（読み込み中は危険フェーズ）
+  gcTrace("loading", SONG ? SONG.id : ""); // v7.24：足跡（読み込み中は危険フェーズ）
   stopPreview(); jbStopAll();
-  loadAcquire(); // v7.23：準備が整うまでローディング表示（開始と同時に loadRelease で必ず消える）
+  loadAcquire(); // v7.24：準備が整うまでローディング表示（開始と同時に loadRelease で必ず消える）
   try {
     try {
       await prepareStart();
@@ -2121,14 +2121,14 @@ async function startGame(){
     });
   }
   playing = true; paused = false;
-  gcEvent("play/" + SONG.id + "/" + SET.dif.toUpperCase(), SONG.title + " [" + SET.dif.toUpperCase() + "]"); // v7.23：プレイ開始を1回だけ計測（ポーズ復帰は startGame を通らない）
-  gcTrace("play", SONG.id); // v7.23：足跡（プレイ中は危険フェーズ）
+  gcEvent("play/" + SONG.id + "/" + SET.dif.toUpperCase(), SONG.title + " [" + SET.dif.toUpperCase() + "]"); // v7.24：プレイ開始を1回だけ計測（ポーズ復帰は startGame を通らない）
+  gcTrace("play", SONG.id); // v7.24：足跡（プレイ中は危険フェーズ）
   clearInterval(schedTimer);
   schedTimer = setInterval(scheduleAuto, 90);
   requestAnimationFrame(drawLoop);
-  armStartWatch(); // v7.23：開始直後に音の時計が進んでいるか見張る
+  armStartWatch(); // v7.24：開始直後に音の時計が進んでいるか見張る
   } catch (e) {
-    // v7.23：開始できなかった場合はプレイ画面へ進まず（または進んだ状態を戻し）、曲選択で知らせる
+    // v7.24：開始できなかった場合はプレイ画面へ進まず（または進んだ状態を戻し）、曲選択で知らせる
     playing = false; clearInterval(schedTimer); stopAutoSrcs();
     if (backingSrc) { try { backingSrc.stop(); } catch (e2) {} backingSrc = null; }
     showToast("曲の読み込みに失敗しました。もう一度お試しください");
@@ -2183,7 +2183,7 @@ function startResultAnim(clear){
 }
 function finishGame(){
   playing = false; outro = false; clearInterval(schedTimer); stopAutoSrcs();
-  clearTimeout(startWatchTimer); startWatchTimer = 0; // v7.23：開始ウォッチドッグを止める
+  clearTimeout(startWatchTimer); startWatchTimer = 0; // v7.24：開始ウォッチドッグを止める
   cancelResume(); showPauseOv(false);
   if (backingSrc) { try { backingSrc.stop(); } catch(e){} backingSrc = null; }
   cv.style.display = "none";
@@ -2341,7 +2341,7 @@ function ensureACRunning(){
   if (AC.state === "running") return Promise.resolve(true);
   let p;
   try { p = AC.resume(); } catch(e){ return Promise.resolve(false); }
-  // v7.23：iOS の割り込み状態では resume() の Promise が返ってこないことがあるため、1.5秒で見切る
+  // v7.24：iOS の割り込み状態では resume() の Promise が返ってこないことがあるため、1.5秒で見切る
   return withTimeout(Promise.resolve(p), 1500, "ac resume timeout").then(() => AC.state === "running", () => AC.state === "running");
 }
 let lastFrameAt = 0;
@@ -2350,7 +2350,7 @@ function rebuildTimeline(){
   stopPlaySources();
   const t0 = AC.currentTime + 0.12;
   startStamp = t0 - frozenPos;
-  // v7.23：リードイン中（frozenPos < 0）にポーズ→再開すると、伴奏の開始オフセットが負になって
+  // v7.24：リードイン中（frozenPos < 0）にポーズ→再開すると、伴奏の開始オフセットが負になって
   // RangeError で再構築が落ち、伴奏が戻らなかった。負の間は「開始を遅らせる＋オフセットは0側」に直す
   if (!keyOnlyMode && backingBuf) backingSrc = playSeg(backingBuf, t0 + Math.max(0, -frozenPos), trimSec + Math.max(0, frozenPos), SONG.length + 1 - Math.max(0, frozenPos), SET.bgm / 100 * 0.9);
   if (autoMode) { // オート：frozenPos より先のユニットだけを再スケジュール（ミス指定ユニットは除外したまま）
@@ -2377,7 +2377,7 @@ async function completeResume(){
   }
   paused = false; pauseSrc = null;
   showPauseOv(false); showResumeCount(0);
-  gcTrace("play", SONG ? SONG.id : ""); // v7.23：足跡（再開＝プレイ中へ戻す）
+  gcTrace("play", SONG ? SONG.id : ""); // v7.24：足跡（再開＝プレイ中へ戻す）
   rebuildTimeline();
 }
 function pauseGame(src){
@@ -2388,7 +2388,7 @@ function pauseGame(src){
   stopPlaySources(); // 音源をその場で止める：裏に回っても鳴らず、AC が勝手に再開しても音は出ない
   if (AC && AC.state === "running") { try { AC.suspend(); } catch(e){} }
   if (src === "key") showPauseOv(true);
-  gcTrace("paused", SONG ? SONG.id : ""); // v7.23：足跡（ポーズ中は安全フェーズ：裏に回って OS に落とされても異常終了に数えない）
+  gcTrace("paused", SONG ? SONG.id : ""); // v7.24：足跡（ポーズ中は安全フェーズ：裏に回って OS に落とされても異常終了に数えない）
 }
 function beginResume(){
   if (!paused || countingDown) return;
@@ -2410,7 +2410,7 @@ function togglePause(){
   if (paused) beginResume(); else pauseGame("key");
 }
 function quitPlay(){
-  clearTimeout(startWatchTimer); startWatchTimer = 0; // v7.23：開始ウォッチドッグを止める
+  clearTimeout(startWatchTimer); startWatchTimer = 0; // v7.24：開始ウォッチドッグを止める
   cancelResume(); showPauseOv(false); hideFcPop();
   paused = false; countingDown = false; pauseSrc = null;
   playing = false; outro = false; clearInterval(schedTimer); stopPlaySources();
