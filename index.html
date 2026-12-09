@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.26</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.27</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff;
     --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); } /* v7.14：セーフエリア（スタンドアロン時のステータスバー／ホームインジケータ回避） */
@@ -202,12 +202,12 @@
   #scr-juke #btnJbPrev, #scr-juke #btnJbNext { flex:0.72; }
   #scr-juke #btnJukePlay { flex:1.22; }
   #scr-juke #btnJbShuffle { flex:1.42; font-size:11px; letter-spacing:-0.3px; }
-  /* v7.26：フロー画面の固定要素（ヘッダー／ナビ／カラー行／決定ボタン／ヒント・注記）をフレックス列の
+  /* v7.27：フロー画面の固定要素（ヘッダー／ナビ／カラー行／決定ボタン／ヒント・注記）をフレックス列の
      正式な一員（flex:none＝縮まない）として明示し、高さの余り・不足はステージ（flex:1 / min-height:0）
      だけが吸う構造にする。あわせて JS の fitFlowStage が実測でステージを詰め、端末差（フォント
      メトリクスの違い等）でも最下部の文が必ず表示領域に収まることを保証する */
   .scr > .hdr, .scr > .cfnav, .scr > .colorrow, .scr > .bigbtn, .scr > .flownote, .scr > #jukeNote { flex:none; }
-  /* v7.26：開始失敗などの通知トースト */
+  /* v7.27：開始失敗などの通知トースト */
   #toast { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(84px + var(--sab)); z-index:80;
     display:none; max-width:86vw; background:#fff; color:var(--k); border:4px solid var(--k);
     box-shadow:6px 6px 0 var(--p),6px 6px 0 3px var(--k); padding:12px 18px; font-size:14px; font-weight:700;
@@ -219,7 +219,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.26</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.27</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -431,7 +431,7 @@ Darumadrop One © 2020 The Darumadrop Project Authors — SIL Open Font License 
 <script src="imgf_jojio.js"></script>
 <script src="imgf_ryokoakira.js"></script>
 <script src="imgf_elguccimorillo.js"></script>
-<script src="imgf_dummy.js"></script>
+<script src="imgf_sumadan.js"></script>
 <script src="charadata.js"></script>
 <script src="songdata.js"></script>
 <script>
@@ -464,8 +464,8 @@ function applyAppH(h){
   appHCur = h;
   document.documentElement.style.setProperty("--app-h", h + "px");
   try { if (typeof resize === "function") resize(); } catch(e){} // プレイ画面 canvas も同じ高さ基準に追従させる
-  if (typeof fitFlowSoon === "function") fitFlowSoon(); // v7.26：高さが変わったらフロー画面の収まりを測り直す
-  if (typeof fitJukeTr === "function") fitJukeTr(); // v7.26：対訳サブ行も新しい表示幅に合わせ直す
+  if (typeof fitFlowSoon === "function") fitFlowSoon(); // v7.27：高さが変わったらフロー画面の収まりを測り直す
+  if (typeof fitJukeTr === "function") fitJukeTr(); // v7.27：対訳サブ行も新しい表示幅に合わせ直す
 }
 function gameShown(){ const c = document.getElementById("cv"); return !!(c && c.style.display === "block"); }
 function syncAppH(){
@@ -499,7 +499,7 @@ function syncCvsSize(cvs){
   if (cvs.width !== W || cvs.height !== H) { cvs.width = W; cvs.height = H; return true; }
   return false;
 }
-/* ===== v7.26：GoatCounter イベント計測（曲別プレイ数／エラー／異常終了の推定） =====
+/* ===== v7.27：GoatCounter イベント計測（曲別プレイ数／エラー／異常終了の推定） =====
    (1) プレイ開始 play/<曲ID>/<難易度>、JUKEBOX 再生確定 jukebox/<曲ID>。
        難易度を path に含めるのは、GoatCounter の Paths 集計が path 単位でしか合算できず
        title は集計に使えないため（曲別合計は難易度別の行を足せば得られ、逆はできない）。
@@ -593,8 +593,8 @@ function show(name){
   if (name === "juke") { try { openJuke(); } catch (e) {} }
   if (typeof uiStart === "function") uiStart(); // キャラカードのアニメループ
   if (typeof bgmOnShow === "function") { try { bgmOnShow(name); } catch (e) {} } // v7.10：タイトル／キャラ選択 BGM の追従
-  if (typeof fitFlowSoon === "function") fitFlowSoon(); // v7.26：フロー画面の収まりを実測で保証する
-  gcTraceScreen(name); // v7.26：足跡（画面遷移＝安全フェーズ）
+  if (typeof fitFlowSoon === "function") fitFlowSoon(); // v7.27：フロー画面の収まりを実測で保証する
+  gcTraceScreen(name); // v7.27：足跡（画面遷移＝安全フェーズ）
 }
 /* ===== UI SE（v7.7：本家の se() を移植） =====
    本家 build の se_*.wav（extras.py で合成されたサンプル）を AAC 化して埋め込み、本家と同じ
@@ -797,7 +797,7 @@ if (!VIB_OK) $("rowVib").style.display = "none"; // 非対応環境では設定�
 $("chkVib").addEventListener("change", e => { se("cursor"); SET.vib = e.target.checked; saveSet(); syncVibOut(); });
 
 /* ===== キャラ別フォント（本家 CHARAFONT をそのまま移植：名前・曲名・ネームプレートに使用） ===== */
-const CHARAFONT = { ketty:"'DelaGothic',sans-serif", devibo:"'RoundJP','DelaGothic',sans-serif", nicotine:"'YuseiJP','DelaGothic',sans-serif", typhoon:"'MochiyJP','DelaGothic',sans-serif", ryoko:"'KaiseiJP','DelaGothic',sans-serif", metarot:"'YujiJP','DelaGothic',sans-serif", takurowo:"'ZenMaruJP','DelaGothic',sans-serif", obo:"'AprilJP','DelaGothic',sans-serif", muse:"'DotJP','DelaGothic',sans-serif", wakaba:"'KiwiJP','DelaGothic',sans-serif", gayatto:"'ReggaeJP','DelaGothic',sans-serif", ako:"'KurenaidoJP','DelaGothic',sans-serif", akofes:"'RocknRollJP','DelaGothic',sans-serif", shizuka:"'ShipporiJP','DelaGothic',sans-serif", noriko:"'TrainOneJP','DelaGothic',sans-serif", theophilus:"'ZenOldMinchoJP','ShipporiJP',serif", hanta:"'HinaMinchoJP','ShipporiJP',serif", nemuru:"'ZenMaruBlackJP','DelaGothic',sans-serif", dapperb:"'DarumadropJP','DelaGothic',sans-serif", jojio:"'MPLUSRoundedJP','DelaGothic',sans-serif", ryokoakira:"'KaiseiJP','DelaGothic',sans-serif", elguccimorillo:"'KaiseiDecolJP','DelaGothic',sans-serif", dummy:"'DelaGothic',sans-serif" };
+const CHARAFONT = { ketty:"'DelaGothic',sans-serif", devibo:"'RoundJP','DelaGothic',sans-serif", nicotine:"'YuseiJP','DelaGothic',sans-serif", typhoon:"'MochiyJP','DelaGothic',sans-serif", ryoko:"'KaiseiJP','DelaGothic',sans-serif", metarot:"'YujiJP','DelaGothic',sans-serif", takurowo:"'ZenMaruJP','DelaGothic',sans-serif", obo:"'AprilJP','DelaGothic',sans-serif", muse:"'DotJP','DelaGothic',sans-serif", wakaba:"'KiwiJP','DelaGothic',sans-serif", gayatto:"'ReggaeJP','DelaGothic',sans-serif", ako:"'KurenaidoJP','DelaGothic',sans-serif", akofes:"'RocknRollJP','DelaGothic',sans-serif", shizuka:"'ShipporiJP','DelaGothic',sans-serif", noriko:"'TrainOneJP','DelaGothic',sans-serif", theophilus:"'ZenOldMinchoJP','ShipporiJP',serif", hanta:"'HinaMinchoJP','ShipporiJP',serif", nemuru:"'ZenMaruBlackJP','DelaGothic',sans-serif", dapperb:"'DarumadropJP','DelaGothic',sans-serif", jojio:"'MPLUSRoundedJP','DelaGothic',sans-serif", ryokoakira:"'KaiseiJP','DelaGothic',sans-serif", elguccimorillo:"'KaiseiDecolJP','DelaGothic',sans-serif", sumadan:"'YujiBokuJP','DelaGothic',sans-serif" };
 const songFont = s => CHARAFONT[s.vocal] || CHARAFONT[s.chara] || "'DelaGothic',sans-serif";
 
 /* ===== カラーバリエーション（本家移植：色相LUT 0/120/180/300、肌色保護、対の色 PAIRV） ===== */
@@ -821,6 +821,10 @@ function skinW(r, g, b, who){ // 0..1: 1 = 元の色を保持（明るい肌色�
                    band(h,330,362,10)*cl((v-0.66)/0.12)*cl((0.68-sat)/0.15));
   if (who === "typhoon") w = Math.max(w, band(h,10,50,10)*cl((sat-0.45)/0.20)*cl((v-0.40)/0.15)); // 本家個別設定：褐色肌向けに帯域を拡大
   if (who === "dapperb") w = Math.max(w, band(h,10,50,10)*cl((sat-0.45)/0.20)); // 本家個別設定：彩度の帯域を拡大
+  if (who === "sumadan"){ // 須磨弾：肌(#FFD5D5)と汗(#5FBCD3/#A8D8EE)は固定（実素材の色ブレ込みで近傍色も完全保護）
+    const dd = (R,G,B) => (r-R)*(r-R)+(g-G)*(g-G)+(b-B)*(b-B);
+    if (dd(255,213,213) <= 400 || dd(95,188,211) <= 1600 || dd(168,216,238) <= 1600) return 1;
+  }
   return w;
 }
 const varCanvasCache = {}, varURLCache = {}, stillImgs = {};
@@ -975,7 +979,7 @@ function flowCardDY(stageEl, sampleEl){
   const share = Math.min(0.68, 0.5 + Math.max(0, H - 430) * 0.0007);
   return Math.round((share - 0.5) * surplus);
 }
-/* v7.26：フロー画面の収まり保証（実測フィット）。
+/* v7.27：フロー画面の収まり保証（実測フィット）。
    iPhone 16 実機（スタンドアロン）では、コンテナ高（--app-h）が画面高より約58px短く返るうえ、
    フォントの行高など端末側メトリクスも検証環境より大きく、固定要素の合計がコンテナを超えて
    最下部のヒント/注記が画面下端で切れた。CSS 上はステージ（flex:1 / min-height:0）が残りを吸う
@@ -1120,7 +1124,7 @@ function buildSongCards(){
   const stage = $("sfStage"); stage.innerHTML = ""; songCards.length = 0;
   SONGS.forEach((s, i) => {
     const voc = s.hasVocal ? (CHARAS.find(c => c.id === s.vocal) || {}).name : "なし";
-    const riv = (CHARAS.find(c => c.id === (s.chara || "dummy")) || {}).name || "";
+    const riv = (CHARAS.find(c => c.id === (s.chara || "muse")) || {}).name || "";
     const d = document.createElement("div");
     d.className = "sfcard" + (i === sfIndex() ? " sel" : "");
     d.innerHTML = `<canvas class="songcv" width="632" height="408"></canvas><div class="stitle">${s.title}</div><div class="smeta">${s.genre}<br>BPM ${s.bpm} ・ ${fmtLen(s.length)} ・ VOCAL：${voc}</div><div class="srival">RIVAL：${riv}</div>`;
@@ -1181,7 +1185,7 @@ function sfLayout(){
   }
 }
 function drawSongFaceFallback(x, card){ // シート未ロード時のプレースホルダ（担当キャラの顔画像）
-  const face = stillImg((card.song.chara || "dummy") + "_face");
+  const face = stillImg((card.song.chara || "muse") + "_face");
   if (face && face.complete && face.naturalWidth) {
     let dw = card.cvs.width - 16, dh = dw * face.naturalHeight / face.naturalWidth;
     if (dh > card.cvs.height - 8) { dh = card.cvs.height - 8; dw = dh * face.naturalWidth / face.naturalHeight; }
@@ -1203,7 +1207,7 @@ function drawSongFlow(now){
     const o = cycOff(card.idx, sf.pos, SONGS.length), ao = Math.abs(o);
     if (ao > 2.2) { card.wasCenter = false; continue; }
     if (syncCvsSize(card.cvs)) card.staticState = "__rs"; // 可変フィット：サイズ変化時は静止画を描き直す
-    const cid = card.song.chara || "dummy";
+    const cid = card.song.chara || "muse";
     if (ao < 1.6) ensureCharaSheets(cid); // 中央と両隣のシートを先読み
     const x = card.cvs.getContext("2d");
     if (card.idx === ci && ao < 0.5) { // 中央：担当キャラのfeverループ（時刻ベース）。中央入り直後は静止画から0.15秒クロスフェード
@@ -1325,7 +1329,7 @@ function ensureSongScriptsFor(s){
       if (window.__SDATA && window.__SDATA[s.id]) Object.assign(s, window.__SDATA[s.id]); // units/charts/lyr を曲オブジェクトへ統合
     });
     songScriptPs[s.id] = p;
-    // v7.26：失敗した Promise をキャッシュに残すと、その曲が再試行でも即失敗し続けて二度と
+    // v7.27：失敗した Promise をキャッシュに残すと、その曲が再試行でも即失敗し続けて二度と
     // 読み込めなくなる（「たまにスタートしない」の一因）。失敗時はキャッシュを捨て、次回は読み直す
     p.catch(() => { if (songScriptPs[s.id] === p) delete songScriptPs[s.id]; });
   }
@@ -1346,8 +1350,8 @@ function charaProtectIds(){
   try {
     if (jb.playing && jbSong()) p.add(jbCharaOf(jbSong()));
     if ($("scr-chara").classList.contains("on")) p.add(CHARAS[SET.chara].id);
-    if ($("scr-songs").classList.contains("on") && SONG) p.add(SONG.chara || "dummy");
-    if ((playing || paused || countingDown) && SONG) { p.add(CHARAS[SET.chara].id); p.add(SONG.chara || "dummy"); }
+    if ($("scr-songs").classList.contains("on") && SONG) p.add(SONG.chara || "muse");
+    if ((playing || paused || countingDown) && SONG) { p.add(CHARAS[SET.chara].id); p.add(SONG.chara || "muse"); }
   } catch (e) {}
   return p;
 }
@@ -1386,7 +1390,7 @@ function ensurePreviewScriptFor(s){
     const pf = s.files.filter(f => f.indexOf("_preview") >= 0);
     const p = Promise.all(pf.map(loadScriptOnce));
     previewScriptPs[s.id] = p;
-    p.catch(() => { if (previewScriptPs[s.id] === p) delete previewScriptPs[s.id]; }); // v7.26：失敗キャッシュを残さない
+    p.catch(() => { if (previewScriptPs[s.id] === p) delete previewScriptPs[s.id]; }); // v7.27：失敗キャッシュを残さない
   }
   return previewScriptPs[s.id];
 }
@@ -1395,11 +1399,11 @@ let bgLoadTimer = 0;
 function scheduleBgLoad(){ // 本編データの先読みは「その曲に落ち着いてから」開始する（素早い曲送りで帯域を塞がない）
   clearTimeout(bgLoadTimer);
   const s = SONG;
-  bgLoadTimer = setTimeout(() => { if (SONG === s) ensureSongScriptsFor(s).catch(() => {}); }, 1200); // v7.26：先読みの失敗は握り潰す（未処理 reject を残さない）
+  bgLoadTimer = setTimeout(() => { if (SONG === s) ensureSongScriptsFor(s).catch(() => {}); }, 1200); // v7.27：先読みの失敗は握り潰す（未処理 reject を残さない）
 }
 async function setPreviewSrc(){
   const s = SONG, seq = ++previewSeq;
-  try { await ensurePreviewScriptFor(s); } catch (e) { return; } // v7.26：読込失敗時は試聴を諦める（未処理 reject を残さず、次のタップで再試行される）
+  try { await ensurePreviewScriptFor(s); } catch (e) { return; } // v7.27：読込失敗時は試聴を諦める（未処理 reject を残さず、次のタップで再試行される）
   if (seq !== previewSeq || SONG !== s) return; // 途中で曲が変わっていたら破棄
   const url = audioURL("preview");
   if (audP.src !== url) audP.src = url;
@@ -1407,7 +1411,7 @@ async function setPreviewSrc(){
 }
 async function setAudioSrcs(){ // 互換名：試聴を即時化し、本編データは背景で読み込む
   setPreviewSrc();
-  try { await ensureSongScripts(); } catch (e) {} // v7.26：背景読みの失敗は握り潰す（本読みは開始時にやり直す）
+  try { await ensureSongScripts(); } catch (e) {} // v7.27：背景読みの失敗は握り潰す（本読みは開始時にやり直す）
 }
 function startPreview(){
   previewWanted = true;
@@ -1425,7 +1429,7 @@ document.addEventListener("pointerdown", () => { if (previewWanted && audP.pause
 const JB_MOTIONS = ["fever","idle","good","miss","win","lose"];
 const jb = { idx:-1, playing:false, paused:false, shuffle:false, gen:0, startId:0, T0:0, timer:null, srcs:[], back:null, motIdx:0, motClock:0, lastTick:0, lastLyr:"", aud:null };
 function jbFmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0"); }
-function jbCharaOf(song){ return song.vocal || song.chara || "dummy"; } // JUKEBOX表示キャラはボーカル優先（本家仕様）
+function jbCharaOf(song){ return song.vocal || song.chara || "muse"; } // JUKEBOX表示キャラはボーカル優先（本家仕様）
 function jbSong(){ return SONGS[jb.idx] || null; }
 function jbStopSrcs(){
   jb.srcs.forEach(s => { try { s.stop(); } catch(e){} });
@@ -1600,31 +1604,31 @@ async function jbPlayNow(i){
   const n = SONGS.length; i = ((i % n) + n) % n;
   jb.idx = i; const song = SONGS[i];
   const myGen = ++jb.gen;
-  gcJbLoading = true; gcTrace("jukebox-load", song.id); // v7.26：足跡（JUKEBOX 読み込み中は危険フェーズ）
+  gcJbLoading = true; gcTrace("jukebox-load", song.id); // v7.27：足跡（JUKEBOX 読み込み中は危険フェーズ）
   jbStopSrcs(); jb.playing = false; jb.paused = false;
   if (jukeCards.length) { jfGoTo(i); const jc = jukeCards[i]; if (jc) jc.metaEl.textContent = "読み込み中…"; }
   $("jukeLyr").textContent = ""; $("jukeLyrTr").textContent = ""; jb.lastLyr = "";
-  loadAcquire(); // v7.26：ローディング表示は一元管理（短い待ちでは出さず、終了時に必ず消える）
+  loadAcquire(); // v7.27：ローディング表示は一元管理（短い待ちでは出さず、終了時に必ず消える）
   let aud;
   try {
     aud = await loadSongAudio(song, true);
     ensureCharaSheets(jbCharaOf(song)).catch(() => {}); // v7.15：キャラシートは表示用。遅延・失敗で再生開始を止めない（顔フォールバックで表示される）
   } catch (e) { // v7.15：読み込み失敗時は「読み込み中…」のまま固まらず、表示を戻して止まる
     if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML;
-    if (myGen === jb.gen) { gcJbLoading = false; gcTrace("juke", song.id); } // v7.26：足跡を安全フェーズへ戻す
+    if (myGen === jb.gen) { gcJbLoading = false; gcTrace("juke", song.id); } // v7.27：足跡を安全フェーズへ戻す
     return;
   } finally { loadRelease(); }
   if (myGen !== jb.gen || !$("scr-juke").classList.contains("on")) { if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML; if (myGen === jb.gen) gcJbLoading = false; return; }
-  await ensureACRunning(); // v7.26：resume が返ってこないケースでも上限時間で先へ進む
-  if (myGen !== jb.gen) { if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML; return; } // v7.26：AC 起動待ちの間に曲切替された場合は開始しない（二重開始防止）
+  await ensureACRunning(); // v7.27：resume が返ってこないケースでも上限時間で先へ進む
+  if (myGen !== jb.gen) { if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML; return; } // v7.27：AC 起動待ちの間に曲切替された場合は開始しない（二重開始防止）
   jb.aud = aud;
   jbStartAt(song, 0, 0.3);
-  gcJbLoading = false; // v7.26：再生確定（シーク／ポーズ復帰は jbPlayNow を通らないので再送しない）
-  gcEvent("jukebox/" + song.id, song.title); // v7.26：JUKEBOX の曲別再生数を計測
-  gcTrace("juke", song.id); // v7.26：足跡を安全フェーズへ戻す
+  gcJbLoading = false; // v7.27：再生確定（シーク／ポーズ復帰は jbPlayNow を通らないので再送しない）
+  gcEvent("jukebox/" + song.id, song.title); // v7.27：JUKEBOX の曲別再生数を計測
+  gcTrace("juke", song.id); // v7.27：足跡を安全フェーズへ戻す
   if (jukeCards[i]) jukeCards[i].metaEl.innerHTML = jukeCards[i].metaHTML;
   jb.motIdx = 0; jb.motClock = 0; jb.lastTick = performance.now();
-  // v7.26：jbTick 用タイマの再起動を保証する。裏回しで jbStopAll がタイマを止めた後、
+  // v7.27：jbTick 用タイマの再起動を保証する。裏回しで jbStopAll がタイマを止めた後、
   // openJuke を経ない再生再開（曲切替・再生ボタン）ではタイマが戻らず、motClock が進まないため
   // キャラアニメーションが止まったままになっていた（音は jbStartAt 側で鳴るので気づきにくい）。
   if (!jb.timer) jb.timer = setInterval(jbTick, 50);
@@ -1676,7 +1680,7 @@ function jbSeek(to){
 function jbPauseToggle(){
   if (!jb.playing) { // v7.15：読み込み予約中なら待たずに即開始する
     if (jb.navTimer) { clearTimeout(jb.navTimer); jb.navTimer = 0; jbPlayNow(jb.idx); }
-    else jbPlayNow(jb.idx >= 0 ? jb.idx : SET.song); // v7.26：裏回しで jbStopAll された後は選択中の曲を最初から再生し直す（旧仕様は idx>=0 で何も起きず「その曲だけ壊れた」ように見えた）
+    else jbPlayNow(jb.idx >= 0 ? jb.idx : SET.song); // v7.27：裏回しで jbStopAll された後は選択中の曲を最初から再生し直す（旧仕様は idx>=0 で何も起きず「その曲だけ壊れた」ように見えた）
     return;
   }
   if (jb.paused) { AC.resume(); jb.paused = false; $("btnJukePlay").textContent = "⏸ 一時停止"; }
@@ -1710,7 +1714,7 @@ function jbDrawStrip(now){ // 中央カードのキャンバスに担当キャ�
     x.drawImage(img, f * meta.fw, 0, meta.fw, meta.fh, cx - dw / 2, cvs.height - 6 - dh, dw, dh);
   }
 }
-/* v7.26：対訳サブ行の縮小フィット。長い対訳が省略で切れないよう、1行のまま表示幅に
+/* v7.27：対訳サブ行の縮小フィット。長い対訳が省略で切れないよう、1行のまま表示幅に
    収まるまでフォントサイズを段階的に下げる（従来サイズ 12px → 下限 8px、0.5px 刻み）。
    短い行は従来サイズのまま。下限でも収まらない場合は CSS の ellipsis が最終 fallback。 */
 function fitJukeTr(){
@@ -1845,13 +1849,13 @@ function pruneAudioCache(keepId, maxN){
     if (songScriptPs[s.id] || previewScriptPs[s.id]) releaseSongData(s);
   }
 }
-/* v7.26：Promise のタイムアウト。iOS では decodeAudioData や AudioContext.resume() の
+/* v7.27：Promise のタイムアウト。iOS では decodeAudioData や AudioContext.resume() の
    コールバック/Promise が割り込み状態のまま返ってこないことがあり、素の await だと
    呼び出し側が永久に待たされる。一定時間で必ず reject させ、復帰経路に乗せるための道具 */
 function withTimeout(p, ms, msg){
   return Promise.race([p, new Promise((_, rej) => setTimeout(() => { const e = new Error(msg); e.timeout = true; rej(e); }, ms))]);
 }
-/* v7.26：ローディング表示（#load）の一元管理（参照カウント式）。
+/* v7.27：ローディング表示（#load）の一元管理（参照カウント式）。
    ・表示は 150ms 遅延：それ以内に終わる短い待ちでは出さない（画面移動のたびにチカチカさせない）
    ・消去は即時：開始・失敗・復帰のどの経路でも、最後の利用者が loadRelease した時点で必ず消える
    曲データ読込（ensureAudio）／開始準備（startGame）／JUKEBOX の読み込み（jbPlayNow）で共有する */
@@ -1867,7 +1871,7 @@ function loadRelease(){
   if (loadUsers > 0) loadUsers--;
   if (loadUsers === 0) { clearTimeout(loadShowTimer); loadShowTimer = 0; $("load").style.display = "none"; }
 }
-/* v7.26：通知トースト（開始失敗などを、固まらせずに伝える） */
+/* v7.27：通知トースト（開始失敗などを、固まらせずに伝える） */
 let toastTimer = 0;
 function showToast(msg, ms){
   const t = $("toast");
@@ -1889,7 +1893,7 @@ function loadSongAudio(song, forJuke){
   const c = audioCache[song.id];
   if (c) return Promise.resolve(c);
   if (loadInflight[song.id]) return loadInflight[song.id];
-  // v7.26：チェーンの1リンクにも上限時間を付ける。doLoadSongAudio が万一ハングしても
+  // v7.27：チェーンの1リンクにも上限時間を付ける。doLoadSongAudio が万一ハングしても
   // リンク側が30秒で reject してチェーンが前へ進む（1曲の詰まりで全曲が読み込めなくならない）
   const p = decodeChain.then(() => withTimeout(doLoadSongAudio(song, forJuke), 30000, "song load timeout: " + song.id));
   decodeChain = p.catch(() => {});
@@ -1907,7 +1911,7 @@ async function doLoadSongAudio(song, forJuke){
   pruneAudioCache(song.id, AUDIO_CACHE_MAX - 1); // デコード前に枠を空け、保持＋デコード中の合計を上限内に抑える
   const b64 = songB64For(song);
   const b = b64Bytes(b64.backing), k = b64Bytes(b64.keys);
-  // v7.26：decodeAudioData が割り込み状態の AC で返ってこないケースに備え、25秒で打ち切る
+  // v7.27：decodeAudioData が割り込み状態の AC で返ってこないケースに備え、25秒で打ち切る
   const [bb, kk] = await withTimeout(Promise.all([
     AC.decodeAudioData(b.buffer.slice(0)), AC.decodeAudioData(k.buffer.slice(0))]), 25000, "decode timeout: " + song.id);
   // AACのエンコーダ遅延（priming）補正量 trim の実測。
@@ -1954,14 +1958,14 @@ async function ensureAudio(){
   const c = audioCache[SONG.id];
   if (c) { backingBuf = c.b; keysBuf = c.k; trimSec = c.trim; audioReady = true; return; }
   audioReady = false;
-  loadAcquire(); // v7.26：ローディング表示は一元管理（遅延表示・確実な消去）
+  loadAcquire(); // v7.27：ローディング表示は一元管理（遅延表示・確実な消去）
   try {
     const e = await withTimeout(loadSongAudio(SONG), 35000, "audio load timeout: " + SONG.id);
     backingBuf = e.b; keysBuf = e.k; trimSec = e.trim; audioReady = true;
   } finally { loadRelease(); }
 }
 function playSeg(buf, when, off, dur, vol, declick){
-  if (!(off >= 0)) off = 0; // v7.26：負のオフセットで start() が例外を投げないための最終ガード
+  if (!(off >= 0)) off = 0; // v7.27：負のオフセットで start() が例外を投げないための最終ガード
   const src = AC.createBufferSource(); src.buffer = buf;
   const g = AC.createGain();
   if (declick){ // 本家 playUnit のデクリック：4msフェードイン／5msフェードアウト（ユニット毎）
@@ -2064,7 +2068,7 @@ async function prepareStart(){
   await ensureAudio();
   // キャラシートは表示用：読み込みに失敗しても開始自体は止めない（描画側にフォールバックがある）
   await ensureCharaSheets(CHARAS[SET.chara].id).catch(() => {});
-  await ensureCharaSheets(SONG.chara || "dummy").catch(() => {});
+  await ensureCharaSheets(SONG.chara || "muse").catch(() => {});
   await ensureACRunning(); // v7.14：suspended だけでなく interrupted の場合も起動し直す
 }
 function resetSongLoad(s){
@@ -2073,7 +2077,7 @@ function resetSongLoad(s){
   delete loadInflight[s.id];
   audioReady = false; backingBuf = null; keysBuf = null;
 }
-/* v7.26：開始ウォッチドッグ。開始直後に AC の時計が進んでいるかを確認し、進んでいなければ
+/* v7.27：開始ウォッチドッグ。開始直後に AC の時計が進んでいるかを確認し、進んでいなければ
    （AC が suspended/interrupted のまま起動できなかった）無音・ノーツなしで固まらせず、
    ポーズ画面へ逃がす。再開はユーザーのタップ（ジェスチャ）から completeResume がやり直し、
    それでも無理ならポーズ画面に留まるため、必ず抜けられる */
@@ -2094,9 +2098,9 @@ let startingGame = false;
 async function startGame(){
   if (startingGame) return; // 開始処理の二重実行を防ぐ（ボタンの連打対策）
   startingGame = true;
-  gcTrace("loading", SONG ? SONG.id : ""); // v7.26：足跡（読み込み中は危険フェーズ）
+  gcTrace("loading", SONG ? SONG.id : ""); // v7.27：足跡（読み込み中は危険フェーズ）
   stopPreview(); jbStopAll();
-  loadAcquire(); // v7.26：準備が整うまでローディング表示（開始と同時に loadRelease で必ず消える）
+  loadAcquire(); // v7.27：準備が整うまでローディング表示（開始と同時に loadRelease で必ず消える）
   try {
     try {
       await prepareStart();
@@ -2127,7 +2131,7 @@ async function startGame(){
   outro = false; outroAt = 0; outroClear = false;
   laneGhost = [null, null, null, null, null];
   cancelResume(); showPauseOv(false);
-  playerActor = makeActor(CHARAS[SET.chara].id); rivalActor = makeActor(SONG.chara || "dummy");
+  playerActor = makeActor(CHARAS[SET.chara].id); rivalActor = makeActor(SONG.chara || "muse");
   playerActor.vi = SET.charaColor || 0;
   // ライバル規則（本家 v302）：対の色はライバルがプレイヤーと同キャラのときだけ。それ以外はカラー1
   rivalActor.vi = (rivalActor.id === playerActor.id) ? PAIRV[playerActor.vi] : 0;
@@ -2142,14 +2146,14 @@ async function startGame(){
     });
   }
   playing = true; paused = false;
-  gcEvent("play/" + SONG.id + "/" + SET.dif.toUpperCase(), SONG.title + " [" + SET.dif.toUpperCase() + "]"); // v7.26：プレイ開始を1回だけ計測（ポーズ復帰は startGame を通らない）
-  gcTrace("play", SONG.id); // v7.26：足跡（プレイ中は危険フェーズ）
+  gcEvent("play/" + SONG.id + "/" + SET.dif.toUpperCase(), SONG.title + " [" + SET.dif.toUpperCase() + "]"); // v7.27：プレイ開始を1回だけ計測（ポーズ復帰は startGame を通らない）
+  gcTrace("play", SONG.id); // v7.27：足跡（プレイ中は危険フェーズ）
   clearInterval(schedTimer);
   schedTimer = setInterval(scheduleAuto, 90);
   requestAnimationFrame(drawLoop);
-  armStartWatch(); // v7.26：開始直後に音の時計が進んでいるか見張る
+  armStartWatch(); // v7.27：開始直後に音の時計が進んでいるか見張る
   } catch (e) {
-    // v7.26：開始できなかった場合はプレイ画面へ進まず（または進んだ状態を戻し）、曲選択で知らせる
+    // v7.27：開始できなかった場合はプレイ画面へ進まず（または進んだ状態を戻し）、曲選択で知らせる
     playing = false; clearInterval(schedTimer); stopAutoSrcs(); stopSchedSrcs();
     if (backingSrc) { try { backingSrc.stop(); } catch (e2) {} backingSrc = null; }
     showToast("曲の読み込みに失敗しました。もう一度お試しください");
@@ -2162,7 +2166,7 @@ async function startGame(){
 $("btnPlay").addEventListener("click", () => { try { se("start"); } catch (e) {} startGame(); });
 $("btnRetry").addEventListener("click", () => { try { se("start"); } catch (e) {} startGame(); });
 
-let schedSrcs = []; // v7.26：scheduleAuto が先行予約したキー音源（ポーズ時に止めるため保持する）
+let schedSrcs = []; // v7.27：scheduleAuto が先行予約したキー音源（ポーズ時に止めるため保持する）
 function stopSchedSrcs(){ schedSrcs.forEach(s => { try { s.stop(); } catch(e){} }); schedSrcs = []; }
 function scheduleAuto(){
   if (!playing || paused || autoMode) return; // オート時は全ユニット先行スケジュール済み
@@ -2174,7 +2178,7 @@ function scheduleAuto(){
     if (u.t - u.pre >= p - 0.1) {
       const idx = SONG.units.indexOf(u);
       const s = playSeg(keysBuf, startStamp + u.t - u.pre, u.off + trimSec, u.len, SET.key / 100 * 0.75, true);
-      s.__end = startStamp + u.t - u.pre + u.len + 0.1; schedSrcs.push(s); // v7.26：旧仕様は戻り値を捨てており、ポーズしても予約済み音源が止められず、再開時の再予約と重なって二重に鳴る（ノイズ感）ことがあった
+      s.__end = startStamp + u.t - u.pre + u.len + 0.1; schedSrcs.push(s); // v7.27：旧仕様は戻り値を捨てており、ポーズしても予約済み音源が止められず、再開時の再予約と重なって二重に鳴る（ノイズ感）ことがあった
     }
     autoPtr++;
   }
@@ -2208,7 +2212,7 @@ function startResultAnim(clear){
 }
 function finishGame(){
   playing = false; outro = false; clearInterval(schedTimer); stopAutoSrcs();
-  clearTimeout(startWatchTimer); startWatchTimer = 0; // v7.26：開始ウォッチドッグを止める
+  clearTimeout(startWatchTimer); startWatchTimer = 0; // v7.27：開始ウォッチドッグを止める
   cancelResume(); showPauseOv(false);
   if (backingSrc) { try { backingSrc.stop(); } catch(e){} backingSrc = null; }
   cv.style.display = "none";
@@ -2360,14 +2364,14 @@ function countBeep(last){
 function stopPlaySources(){
   if (backingSrc) { try { backingSrc.stop(); } catch(e){} backingSrc = null; }
   stopAutoSrcs();
-  stopSchedSrcs(); // v7.26：通常モードの先行予約分も止める（再開は rebuildTimeline が frozenPos から再予約する）
+  stopSchedSrcs(); // v7.27：通常モードの先行予約分も止める（再開は rebuildTimeline が frozenPos から再予約する）
 }
 function ensureACRunning(){
   if (!AC) return Promise.resolve(false);
   if (AC.state === "running") return Promise.resolve(true);
   let p;
   try { p = AC.resume(); } catch(e){ return Promise.resolve(false); }
-  // v7.26：iOS の割り込み状態では resume() の Promise が返ってこないことがあるため、1.5秒で見切る
+  // v7.27：iOS の割り込み状態では resume() の Promise が返ってこないことがあるため、1.5秒で見切る
   return withTimeout(Promise.resolve(p), 1500, "ac resume timeout").then(() => AC.state === "running", () => AC.state === "running");
 }
 let lastFrameAt = 0;
@@ -2376,7 +2380,7 @@ function rebuildTimeline(){
   stopPlaySources();
   const t0 = AC.currentTime + 0.12;
   startStamp = t0 - frozenPos;
-  // v7.26：リードイン中（frozenPos < 0）にポーズ→再開すると、伴奏の開始オフセットが負になって
+  // v7.27：リードイン中（frozenPos < 0）にポーズ→再開すると、伴奏の開始オフセットが負になって
   // RangeError で再構築が落ち、伴奏が戻らなかった。負の間は「開始を遅らせる＋オフセットは0側」に直す
   if (!keyOnlyMode && backingBuf) backingSrc = playSeg(backingBuf, t0 + Math.max(0, -frozenPos), trimSec + Math.max(0, frozenPos), SONG.length + 1 - Math.max(0, frozenPos), SET.bgm / 100 * 0.9);
   if (autoMode) { // オート：frozenPos より先のユニットだけを再スケジュール（ミス指定ユニットは除外したまま）
@@ -2403,7 +2407,7 @@ async function completeResume(){
   }
   paused = false; pauseSrc = null;
   showPauseOv(false); showResumeCount(0);
-  gcTrace("play", SONG ? SONG.id : ""); // v7.26：足跡（再開＝プレイ中へ戻す）
+  gcTrace("play", SONG ? SONG.id : ""); // v7.27：足跡（再開＝プレイ中へ戻す）
   rebuildTimeline();
 }
 function pauseGame(src){
@@ -2414,7 +2418,7 @@ function pauseGame(src){
   stopPlaySources(); // 音源をその場で止める：裏に回っても鳴らず、AC が勝手に再開しても音は出ない
   if (AC && AC.state === "running") { try { AC.suspend(); } catch(e){} }
   if (src === "key") showPauseOv(true);
-  gcTrace("paused", SONG ? SONG.id : ""); // v7.26：足跡（ポーズ中は安全フェーズ：裏に回って OS に落とされても異常終了に数えない）
+  gcTrace("paused", SONG ? SONG.id : ""); // v7.27：足跡（ポーズ中は安全フェーズ：裏に回って OS に落とされても異常終了に数えない）
 }
 function beginResume(){
   if (!paused || countingDown) return;
@@ -2436,7 +2440,7 @@ function togglePause(){
   if (paused) beginResume(); else pauseGame("key");
 }
 function quitPlay(){
-  clearTimeout(startWatchTimer); startWatchTimer = 0; // v7.26：開始ウォッチドッグを止める
+  clearTimeout(startWatchTimer); startWatchTimer = 0; // v7.27：開始ウォッチドッグを止める
   cancelResume(); showPauseOv(false); hideFcPop();
   paused = false; countingDown = false; pauseSrc = null;
   playing = false; outro = false; clearInterval(schedTimer); stopPlaySources();
@@ -2615,7 +2619,7 @@ function drawLyricsPlay(p){
   const text = ph ? ph.evs.map(e => e[1]).join("") : "♪";
   let fs = 17, tw = ctx.measureText(text).width;
   while (tw > W * 0.86 && fs > 10){ fs--; ctx.font = `700 ${fs}px 'MPlusRounded',sans-serif`; tw = ctx.measureText(text).width; }
-  // v7.26：対訳サブ行（lyr_tr がある曲・フレーズのみ原語行の下に表示。本家プレイ画面に合わせる）。
+  // v7.27：対訳サブ行（lyr_tr がある曲・フレーズのみ原語行の下に表示。本家プレイ画面に合わせる）。
   // JUKEBOX の fitJukeTr と同じ縮小フィット（12px→下限8px、0.5px刻み、省略で切らない）。
   // バーは対訳がある時だけ縦に広げ、レーン／判定ライン等の座標には一切触れない（重ね表示の範囲内）。
   const trRaw = ph ? lyrTr(ph) : null;
@@ -2708,7 +2712,7 @@ function drawActor(a, cx, topY, now, label){
   ctx.fillStyle = "#fff"; ctx.fillText(label, cx, topY + dh + 13);
   return !st.loop && el >= st.n / st.fps;
 }
-let playerActor = makeActor("muse"), rivalActor = makeActor("dummy");
+let playerActor = makeActor("muse"), rivalActor = makeActor("muse");
 function rivalName(){ const c = CHARAS.find(c => c.id === rivalActor.id); return c ? c.name : "ライバル"; }
 function triggerMiss(now){ if (playerActor.state !== "miss") actorSet(playerActor, "miss", now); }
 function drawLoop(){
@@ -2821,7 +2825,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) onHidden();
   else { if (playing && paused && pauseSrc === "tab") beginResume(); scheduleUiWatchdog(); }
 });
-/* v7.26：フロー画面（選曲／キャラ／JUKEBOX）の rAF チェーン復帰ウォッチドッグ。
+/* v7.27：フロー画面（選曲／キャラ／JUKEBOX）の rAF チェーン復帰ウォッチドッグ。
    裏回しで rAF が止まった後、ブラウザによっては保留コールバックが破棄されチェーンが
    死ぬことがある。復帰直後は保留分が数フレームで再開するのが通常なので、700ms 待ってから
    「まだ1フレームも進んでいない」場合だけ立て直す（二重チェーン防止）。 */
