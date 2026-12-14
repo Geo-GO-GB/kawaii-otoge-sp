@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HOMEMADE RHYTHM GAME - スマホ版 v7.27</title>
+<title>HOMEMADE RHYTHM GAME - スマホ版 v7.28</title>
 <style>
   :root{ --y:#ffe23a; --p:#ff3fa4; --c:#2ed8ff; --o:#ff8a1f; --l:#9be22d; --k:#1b1030; --w:#ffffff;
     --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); } /* v7.14：セーフエリア（スタンドアロン時のステータスバー／ホームインジケータ回避） */
@@ -219,7 +219,7 @@
 
 <div class="scr on" id="scr-title">
   <div class="hrgwrap"><div class="hrgburst"></div><div class="hrglogo"><div class="hrgbadge">HRG!</div><div class="l1"><span class="h">H</span>OMEMADE</div><div class="l2"><span class="r">R</span>HYTHM <span class="g">G</span>AME</div><div class="jp">ホームメイドリズムゲーム</div></div></div>
-  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.27</div>
+  <div class="sub">5KEY POP RHYTHM ・ スマホ版 v7.28</div>
   <div class="menu">
     <div class="mbtn main" id="btnStart">▶ START</div>
     <div class="mbtn" id="btnJuke">JUKEBOX</div>
@@ -2007,7 +2007,7 @@ $("btnCalibGo").addEventListener("click", async () => {
   await ensureAudio(); await ensureACRunning();
   $("btnCalibGo").style.display = "none"; $("btnTap").style.display = "block";
   const t0 = AC.currentTime + 0.6, iv = 0.5, n = 10;
-  calib = { beats: [], taps: [], t0, iv, n };
+  calib = { beats: [], diffs: [], used: new Set(), rawTaps: 0, t0, iv, n }; // v7.28：タップ列ではなく「拍との差」列と対応済み拍を持つ（高3）
   for (let i = 0; i < n; i++) {
     const t = t0 + i * iv; calib.beats.push(t);
     const o = AC.createOscillator(), g = AC.createGain();
@@ -2018,13 +2018,26 @@ $("btnCalibGo").addEventListener("click", async () => {
   }
   $("calibMsg").textContent = "音に合わせてタップ！";
 });
-$("btnTap").addEventListener("click", () => {
+/* v7.28（高3）：測定タップはプレイ判定と同じ pointerdown で記録する（旧：click＝指を離した
+   時刻＋ハンドラ実行時刻で測っていた）。時刻は本家 calibTap と同じく e.timeStamp を AC の
+   時計へ変換したものを使い、拍との対応づけも本家と同じ「一番近い拍」方式にする。
+   最初の拍は聞き取り用で対象外、対応済みの拍は再利用しないため、途中で1拍飛ばしても
+   後続の対応が全部1拍ずれることはない（旧：タップの並び順で beats[i+1] と固定対応）。 */
+$("btnTap").addEventListener("pointerdown", e => {
   if (!calib) return;
-  calib.taps.push(AC.currentTime);
-  if (calib.taps.length >= 8) {
-    const diffs = calib.taps.map((tp, i) => tp - calib.beats[i + 1]).filter(x => Math.abs(x) < 0.3);
-    if (diffs.length >= 4) {
-      const avg = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+  e.preventDefault();
+  const tap = AC.currentTime + (e.timeStamp - performance.now()) / 1000;
+  calib.rawTaps++;
+  let bi = -1, bd = 1e9;
+  for (let i = 1; i < calib.beats.length; i++) {
+    if (calib.used.has(i)) continue;
+    const d = Math.abs(tap - calib.beats[i]);
+    if (d < bd) { bd = d; bi = i; }
+  }
+  if (bi >= 0 && bd <= calib.iv * 0.45) { calib.used.add(bi); calib.diffs.push(tap - calib.beats[bi]); }
+  if (calib.diffs.length >= 8 || calib.rawTaps >= 12) {
+    if (calib.diffs.length >= 4) {
+      const avg = calib.diffs.reduce((a, b) => a + b, 0) / calib.diffs.length;
       SET.off = Math.round(avg * 1000); saveSet(); se("confirm"); // 本家 calibApply と同じく confirm
       $("calibMsg").textContent = `判定オフセットを ${SET.off}ms に設定しました`;
     } else $("calibMsg").textContent = "うまく測れませんでした。もう一度どうぞ";
